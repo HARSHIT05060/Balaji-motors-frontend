@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" width="1200" height="800">
+  <defs>
+    <radialGradient id="bgk" cx="50%" cy="48%" r="68%">
+      <stop offset="0%" stop-color="#194B40"/>
+      <stop offset="100%" stop-color="#061814"/>
+    </radialGradient>
+    <filter id="bk"><feGaussianBlur stdDeviation="16"/></filter>
+  </defs>
+  <rect width="1200" height="800" fill="url(#bgk)"/>
+  <g transform="translate(600, 400)">
+    <!-- Handlebar arms -->
+    <rect x="-460" y="-28" width="920" height="56" rx="28" fill="#17201E"/>
+    <rect x="-470" y="-36" width="160" height="72" rx="34" fill="#0E1413"/>
+    <rect x="310" y="-36" width="160" height="72" rx="34" fill="#0E1413"/>
+    <!-- Central smart TFT console -->
+    <rect x="-240" y="-145" width="480" height="290" rx="44" fill="#0C1311" stroke="#4D625C" stroke-width="5"/>
+    <rect x="-214" y="-120" width="428" height="240" rx="30" fill="#0A211C"/>
+    <circle cx="0" cy="-10" r="110" fill="#C7F000" opacity="0.08" filter="url(#bk)"/>
+    <text x="-170" y="-68" font-family="sans-serif" font-size="18" fill="#89A59D" letter-spacing="3">READY · ECO MODE</text>
+    <text x="-170" y="34" font-family="Georgia, serif" font-size="96" fill="#FFFFFF">68</text>
+    <text x="-45" y="34" font-family="sans-serif" font-size="22" fill="#A4ACA7">km/h</text>
+    <rect x="-170" y="64" width="340" height="10" rx="5" fill="#15352E"/>
+    <rect x="-170" y="64" width="272" height="10" rx="5" fill="#C7F000"/>
+    <text x="170" y="-68" text-anchor="end" font-family="sans-serif" font-size="22" fill="#C7F000">84%</text>
+    <text x="-170" y="96" font-family="sans-serif" font-size="15" fill="#89A59D">EST. RANGE</text>
+    <text x="170" y="96" text-anchor="end" font-family="sans-serif" font-size="15" fill="#FFFFFF">CONNECTED · GPS</text>
+  </g>
+</svg>

@@ -1,0 +1,516 @@
+@import "tailwindcss";
+
+/* Display sizes one notch tighter than Tailwind defaults. Overall density is set by the root size below. */
+@theme {
+  --text-xs: 0.75rem;     --text-xs--line-height: 1.5;
+  --text-sm: 0.875rem;    --text-sm--line-height: 1.55;
+  --text-base: 1rem;      --text-base--line-height: 1.6;
+  --text-lg: 1.0625rem;   --text-lg--line-height: 1.6;
+  --text-xl: 1.1875rem;   --text-xl--line-height: 1.5;
+  --text-2xl: 1.375rem;   --text-2xl--line-height: 1.35;
+  --text-3xl: 1.75rem;    --text-3xl--line-height: 1.2;
+  --text-4xl: 2.125rem;   --text-4xl--line-height: 1.12;
+  --text-5xl: 2.625rem;   --text-5xl--line-height: 1.05;
+  --text-6xl: 3.25rem;    --text-6xl--line-height: 1;
+  --text-7xl: 4rem;       --text-7xl--line-height: 1;
+  --text-8xl: 5.25rem;    --text-8xl--line-height: 1;
+}
+
+/* Interface density. Everything in rem (type, spacing, radii) follows the root size:
+   15px by default, 14px on laptop screens with little height (e.g. 1366×650, 1536×730
+   at 125% Windows scaling), 16px only on large, tall monitors. */
+@layer base {
+  html { font-size: 93.75%; }
+  @media (min-width: 1024px) and (max-height: 820px) { html { font-size: 87.5%; } }
+  @media (min-width: 1800px) and (min-height: 940px) { html { font-size: 100%; } }
+}
+
+/* ==========================================================================
+   BALAJI EV MOTORS — design tokens
+   Brand: Electric Red / Energy Yellow / Deep Black / Electric Green / Warm Off-White
+   Legacy token names (--forest, --lime …) are kept as aliases so inner pages keep working.
+   ========================================================================== */
+:root {
+  --bev-red: #D71920;
+  --bev-yellow: #F5A900;
+  --bev-yellow-hi: #FFBB2E;
+  --bev-black: #101719;
+  --bev-ink: #0A0F10;
+  --bev-green: #087B45;
+  --bev-green-hi: #12A35E;
+  --bev-cream: #F4F1E9;
+  --bev-cream-deep: #EAE5D8;
+  --bev-steel: #8E989B;
+
+  --forest: var(--bev-black);
+  --emerald: var(--bev-green);
+  --emerald-soft: #253033;
+  --ivory: var(--bev-cream);
+  --ivory-deep: var(--bev-cream-deep);
+  --lime: var(--bev-yellow);
+  --lime-hover: var(--bev-yellow-hi);
+  --charcoal: var(--bev-black);
+  --muted: #A3A9AB;
+  --muted-dark: #5E6466;
+
+  --font-serif: var(--font-archivo), system-ui, sans-serif; /* legacy name: now the display face */
+  --font-sans: var(--font-manrope), system-ui, -apple-system, sans-serif;
+  --font-display: var(--font-manrope), system-ui, sans-serif;
+
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-io: cubic-bezier(0.65, 0, 0.35, 1);
+}
+
+@layer base {
+  html {
+    background-color: var(--ivory);
+    color: var(--charcoal);
+    font-family: var(--font-sans);
+  }
+
+  body {
+    overflow-x: clip;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1, h2, h3, .font-serif-display {
+    font-family: var(--font-serif);
+    font-stretch: 100%;
+    letter-spacing: -0.03em;
+  }
+
+  ::selection {
+    background: var(--bev-yellow);
+    color: var(--bev-black);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--bev-yellow);
+    outline-offset: 3px;
+    border-radius: 6px;
+  }
+}
+
+@layer components {
+/* Expanded automotive display cut */
+.display-x {
+  font-family: var(--font-serif);
+  font-stretch: 125%;
+  font-weight: 700;
+  letter-spacing: -0.035em;
+  text-transform: uppercase;
+  line-height: 0.92;
+}
+.display-wide {
+  font-family: var(--font-serif);
+  font-stretch: 112%;
+  font-weight: 600;
+  letter-spacing: -0.03em;
+}
+
+.font-label {
+  font-family: var(--font-display);
+}
+
+.text-gradient-energy {
+  background: linear-gradient(92deg, var(--bev-yellow) 0%, #FF7A1A 55%, var(--bev-red) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* ---------- Buttons (legacy class names, new identity) ---------- */
+.btn-lime,
+.btn-outline-light,
+.btn-forest,
+.btn-outline-dark {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 0.875rem;
+  letter-spacing: 0.01em;
+  padding: 0.82rem 1.5rem;
+  border-radius: 9999px;
+  cursor: pointer;
+  isolation: isolate;
+  overflow: hidden;
+  transition: transform 0.35s var(--ease-out), background-color 0.25s ease, color 0.25s ease, box-shadow 0.35s ease, border-color 0.25s ease;
+}
+.btn-lime svg,
+.btn-outline-light svg,
+.btn-forest svg,
+.btn-outline-dark svg {
+  transition: transform 0.35s var(--ease-out);
+}
+.btn-lime:hover svg,
+.btn-outline-light:hover svg,
+.btn-forest:hover svg,
+.btn-outline-dark:hover svg {
+  transform: translate(2px, -2px);
+}
+
+.btn-lime {
+  background: var(--bev-yellow);
+  color: var(--bev-black);
+  box-shadow: 0 0 0 0 rgba(245, 169, 0, 0);
+}
+.btn-lime::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(100deg, transparent 20%, rgba(255, 255, 255, 0.55) 50%, transparent 80%);
+  transform: translateX(-120%);
+  transition: transform 0.7s var(--ease-out);
+}
+.btn-lime:hover {
+  background: var(--bev-yellow-hi);
+  box-shadow: 0 14px 34px -12px rgba(245, 169, 0, 0.7);
+}
+.btn-lime:hover::before {
+  transform: translateX(120%);
+}
+
+.btn-outline-light {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  color: #FFFFFF;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+.btn-outline-light:hover {
+  background: rgba(255, 255, 255, 0.12);
+  border-color: rgba(245, 169, 0, 0.6);
+}
+
+.btn-forest {
+  background: var(--bev-black);
+  color: #FFFFFF;
+}
+.btn-forest:hover {
+  background: #1F292C;
+  box-shadow: 0 14px 30px -12px rgba(16, 23, 25, 0.5);
+}
+
+.btn-outline-dark {
+  background: transparent;
+  border: 1px solid rgba(16, 23, 25, 0.22);
+  color: var(--bev-black);
+}
+.btn-outline-dark:hover {
+  border-color: var(--bev-black);
+  background: rgba(16, 23, 25, 0.05);
+}
+
+/* ---------- Surfaces ---------- */
+.glass-dark {
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.07), rgba(255, 255, 255, 0.015));
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+
+.glass-light {
+  background: rgba(255, 255, 255, 0.78);
+  border: 1px solid rgba(16, 23, 25, 0.08);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+/* Cursor-following light: JS sets --mx / --my on hover (desktop only) */
+.spotlight {
+  position: relative;
+  isolation: isolate;
+}
+.spotlight::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.4s ease;
+  background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 50%), rgba(245, 169, 0, 0.13), transparent 45%);
+  z-index: 0;
+}
+.spotlight:hover::after {
+  opacity: 1;
+}
+.spotlight-border {
+  position: relative;
+}
+.spotlight-border::before {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  padding: 1px;
+  pointer-events: none;
+  background: radial-gradient(260px circle at var(--mx, 50%) var(--my, 50%), rgba(245, 169, 0, 0.85), transparent 60%);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  opacity: 0;
+  transition: opacity 0.4s ease;
+}
+.spotlight-border:hover::before {
+  opacity: 1;
+}
+
+/* Fine grain to keep dark gradients from banding */
+.grain::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.05;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  z-index: 1;
+}
+
+/* Brand tri-stripe accent */
+.tri-stripe {
+  display: inline-flex;
+  gap: 3px;
+}
+.tri-stripe > i {
+  display: block;
+  width: 14px;
+  height: 3px;
+  border-radius: 2px;
+}
+.tri-stripe > i:nth-child(1) { background: var(--bev-red); }
+.tri-stripe > i:nth-child(2) { background: var(--bev-yellow); }
+.tri-stripe > i:nth-child(3) { background: var(--bev-green); }
+
+/* ---------- Legacy IO-based reveal (inner pages) ---------- */
+.reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.8s var(--ease-out), transform 0.8s var(--ease-out);
+}
+.reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ---------- Motion pre-states (only when JS + motion allowed) ----------
+   Elements are hidden before first paint so GSAP can play their entrances
+   without a flash. A CSS failsafe un-hides them if scripts never run. */
+html[data-motion] [data-hero-anim] {
+  opacity: 0;
+  animation: bev-failsafe-show 0.4s ease 6.5s forwards;
+}
+@keyframes bev-failsafe-show {
+  to { opacity: 1; }
+}
+
+/* ---------- Intro loader ---------- */
+.bev-loader {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  background: radial-gradient(110% 80% at 50% 62%, #0E1A17 0%, #080D0E 55%, #050708 100%);
+  color: #fff;
+  overflow: hidden;
+  /* failsafe: never trap the user if the script fails */
+  animation: bev-loader-failsafe 0.4s ease 7s forwards;
+}
+html[data-intro="seen"] .bev-loader,
+html:not([data-js]) .bev-loader {
+  display: none;
+}
+@keyframes bev-loader-failsafe {
+  to { opacity: 0; visibility: hidden; pointer-events: none; }
+}
+html.bev-loading,
+html.bev-loading body {
+  overflow: hidden;
+}
+
+/* ---------- Scroll progress ---------- */
+.scroll-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  z-index: 70;
+  transform-origin: 0 50%;
+  transform: scaleX(0);
+  background: linear-gradient(90deg, var(--bev-red), var(--bev-yellow), var(--bev-green));
+  pointer-events: none;
+}
+
+/* ---------- Marquee ---------- */
+.marquee {
+  display: flex;
+  width: max-content;
+  animation: bev-marquee 38s linear infinite;
+}
+.marquee:hover {
+  animation-play-state: paused;
+}
+@keyframes bev-marquee {
+  to { transform: translateX(-50%); }
+}
+
+/* Native horizontal scroller (mobile / reduced motion) */
+.h-scroller {
+  scroll-snap-type: x mandatory;
+  scroll-padding-inline: 1.25rem;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+}
+.h-scroller::-webkit-scrollbar {
+  display: none;
+}
+@media (min-width: 640px) {
+  .h-scroller { scroll-padding-inline: 2rem; }
+}
+.h-scroller > * {
+  scroll-snap-align: start;
+}
+
+/* Floating hero chips */
+@keyframes bev-float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+}
+.float-y {
+  animation: bev-float 6s ease-in-out infinite;
+}
+
+@keyframes bev-pulse-ring {
+  0% { transform: scale(0.8); opacity: 0.8; }
+  100% { transform: scale(2.4); opacity: 0; }
+}
+.pulse-dot::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 9999px;
+  background: currentColor;
+  animation: bev-pulse-ring 2.2s var(--ease-out) infinite;
+}
+
+/* Lenis */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis:not(.lenis-autoToggle).lenis-stopped {
+  overflow: clip;
+}
+.lenis [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+  .marquee,
+  .float-y,
+  .pulse-dot::after {
+    animation: none;
+  }
+  .bev-loader {
+    display: none;
+  }
+}
+
+/* Editorial scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: var(--ivory);
+}
+::-webkit-scrollbar-thumb {
+  background: #9AA2A4;
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--bev-black);
+}
+
+/* Form controls (shared with admin) */
+.admin-input {
+  width: 100%;
+  border-radius: 0.75rem;
+  border: 1px solid #D6DBD7;
+  background: #FFFFFF;
+  color: #101719;
+  padding: 0.625rem 0.875rem;
+  font-size: 0.875rem;
+  outline: none;
+  transition: border-color 0.18s ease, box-shadow 0.18s ease;
+}
+.admin-input:focus {
+  border-color: #087B45;
+  box-shadow: 0 0 0 3px rgba(8, 123, 69, 0.14);
+}
+
+.admin-label {
+  display: block;
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: #49544F;
+  margin-bottom: 0.375rem;
+}
+
+/* Dark field used on the homepage booking panel */
+.field-dark {
+  width: 100%;
+  border-radius: 0.9rem;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(255, 255, 255, 0.04);
+  color: #fff;
+  padding: 0.85rem 1rem;
+  font-size: 0.9rem;
+  outline: none;
+  transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+.field-dark::placeholder {
+  color: rgba(255, 255, 255, 0.4);
+}
+.field-dark:focus {
+  border-color: var(--bev-yellow);
+  background: rgba(255, 255, 255, 0.07);
+}
+.field-dark option {
+  color: #101719;
+}
+.field-dark[type="date"]::-webkit-calendar-picker-indicator {
+  filter: invert(1);
+  opacity: 0.6;
+}
+
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  font-family: var(--font-display);
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: none; }
+}
+} /* end @layer components */

@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" width="1200" height="800">
+  <defs>
+    <radialGradient id="bgc" cx="45%" cy="45%" r="70%">
+      <stop offset="0%" stop-color="#1E5B4D"/>
+      <stop offset="100%" stop-color="#051612"/>
+    </radialGradient>
+    <filter id="bc"><feGaussianBlur stdDeviation="20"/></filter>
+  </defs>
+  <rect width="1200" height="800" fill="url(#bgc)"/>
+  <!-- Charger Body -->
+  <path d="M560 0 L920 0 L920 800 L480 800 C430 620, 460 280, 560 0 Z" fill="#E3E8E5"/>
+  <path d="M560 0 L680 0 C610 260, 590 560, 620 800 L480 800 C430 620, 460 280, 560 0 Z" fill="#B6C2BC"/>
+  <!-- Glowing charging port ring -->
+  <circle cx="520" cy="400" r="110" fill="#C7F000" opacity="0.2" filter="url(#bc)"/>
+  <circle cx="520" cy="400" r="76" fill="#121A18" stroke="#C7F000" stroke-width="6"/>
+  <!-- Cable & plug -->
+  <path d="M-40 520 C 160 520, 260 400, 445 400" fill="none" stroke="#18201E" stroke-width="58" stroke-linecap="round"/>
+  <path d="M-40 510 C 160 510, 260 390, 445 390" fill="none" stroke="#313D39" stroke-width="10" stroke-linecap="round"/>
+  <rect x="380" y="344" width="142" height="112" rx="22" fill="#192220" stroke="#4D5C57" stroke-width="3"/>
+  <rect x="415" y="388" width="54" height="18" rx="9" fill="#C7F000"/>
+  <text x="64" y="96" font-family="Georgia, serif" font-size="38" fill="#FFFFFF" opacity="0.88">0–80% Smart Fast Charging</text>
+</svg>
