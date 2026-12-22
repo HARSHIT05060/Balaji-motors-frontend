@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" width="1200" height="800">
+  <defs>
+    <radialGradient id="bgb" cx="50%" cy="42%" r="72%">
+      <stop offset="0%" stop-color="#1A4F43"/>
+      <stop offset="100%" stop-color="#061915"/>
+    </radialGradient>
+    <linearGradient id="pack" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#3B4542"/>
+      <stop offset="50%" stop-color="#1E2523"/>
+      <stop offset="100%" stop-color="#0D1211"/>
+    </linearGradient>
+    <filter id="bb"><feGaussianBlur stdDeviation="24"/></filter>
+  </defs>
+  <rect width="1200" height="800" fill="url(#bgb)"/>
+  <ellipse cx="600" cy="650" rx="280" ry="34" fill="#000" opacity="0.58" filter="url(#bb)"/>
+  <ellipse cx="600" cy="390" rx="240" ry="200" fill="#C7F000" opacity="0.08" filter="url(#bb)"/>
+  <g transform="translate(600, 410)">
+    <!-- Handle -->
+    <path d="M-95 -200 L-95 -244 C-95 -264, -78 -276, -58 -276 L58 -276 C78 -276, 95 -264, 95 -244 L95 -200" fill="none" stroke="#9AA5A0" stroke-width="24" stroke-linecap="round"/>
+    <!-- Case -->
+    <rect x="-155" y="-200" width="310" height="390" rx="34" fill="url(#pack)" stroke="#53615C" stroke-width="3"/>
+    <rect x="-125" y="-168" width="250" height="326" rx="22" fill="#141B19"/>
+    <!-- Cooling ribs -->
+    <rect x="-102" y="-60" width="204" height="8" rx="4" fill="#26312E"/><rect x="-102" y="-36" width="204" height="8" rx="4" fill="#26312E"/><rect x="-102" y="-12" width="204" height="8" rx="4" fill="#26312E"/><rect x="-102" y="12" width="204" height="8" rx="4" fill="#26312E"/><rect x="-102" y="36" width="204" height="8" rx="4" fill="#26312E"/><rect x="-102" y="60" width="204" height="8" rx="4" fill="#26312E"/><rect x="-102" y="84" width="204" height="8" rx="4" fill="#26312E"/><rect x="-102" y="108" width="204" height="8" rx="4" fill="#26312E"/>
+    <!-- Charge LED indicator strip -->
+    <rect x="-64" y="-134" width="128" height="14" rx="7" fill="#0B2924"/>
+    <rect x="-58" y="-131" width="96" height="8" rx="4" fill="#C7F000"/>
+    <!-- Terminal plug -->
+    <circle cx="0" cy="-200" r="18" fill="#111"/>
+    <circle cx="0" cy="-200" r="8" fill="#C7F000"/>
+    <text x="0" y="142" text-anchor="middle" font-family="sans-serif" font-size="16" letter-spacing="6" fill="#A4ACA7">LFP · SMART BMS</text>
+  </g>
+</svg>

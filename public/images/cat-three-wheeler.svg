@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" width="1200" height="800">
+  <defs>
+    <radialGradient id="bg3" cx="55%" cy="35%" r="70%">
+      <stop offset="0%" stop-color="#194B40"/>
+      <stop offset="100%" stop-color="#071D19"/>
+    </radialGradient>
+    <linearGradient id="cab" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#F5F2E9"/>
+      <stop offset="100%" stop-color="#C8C3B5"/>
+    </linearGradient>
+    <linearGradient id="greenBody" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#1E6A58"/>
+      <stop offset="100%" stop-color="#0A2822"/>
+    </linearGradient>
+    <filter id="b3"><feGaussianBlur stdDeviation="20"/></filter>
+  </defs>
+  <rect width="1200" height="800" fill="url(#bg3)"/>
+  <ellipse cx="600" cy="640" rx="400" ry="38" fill="#000" opacity="0.55" filter="url(#b3)"/>
+  <g transform="translate(600, 440)">
+    <!-- Roof -->
+    <path d="M-240 -190 C-210 -222, 110 -226, 200 -184 L225 -40 L-230 -40 Z" fill="url(#cab)"/>
+    <!-- Pillars & windows -->
+    <path d="M-212 -166 L-120 -166 L-114 -38 L-216 -38 Z" fill="#0D221E" opacity="0.88"/>
+    <path d="M-100 -166 L70 -166 L76 -38 L-96 -38 Z" fill="#13332C" opacity="0.82"/>
+    <path d="M92 -166 L186 -164 L208 -38 L96 -38 Z" fill="#1B463C" opacity="0.85"/>
+    <!-- Main body -->
+    <path d="M-244 -42 L226 -42 C258 -38, 272 20, 268 118 L-248 118 C-262 60, -258 -6, -244 -42 Z" fill="url(#greenBody)"/>
+    <path d="M-248 28 L266 28" stroke="#C7F000" stroke-width="5"/>
+    <!-- LED Headlight bar -->
+    <rect x="218" y="46" width="46" height="14" rx="7" fill="#F5FFE0"/>
+    <!-- Passenger bench -->
+    <rect x="-190" y="-12" width="120" height="58" rx="10" fill="#141A18"/>
+    <!-- Wheels -->
+    <g transform="translate(-165, 128)"><circle r="68" fill="#111615"/><circle r="40" fill="#2A3330"/><circle r="18" fill="#C7F000"/></g>
+    <g transform="translate(185, 134)"><circle r="64" fill="#111615"/><circle r="38" fill="#2A3330"/><circle r="16" fill="#C7F000"/></g>
+  </g>
+</svg>
