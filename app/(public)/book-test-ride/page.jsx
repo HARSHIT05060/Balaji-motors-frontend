@@ -19,7 +19,7 @@ export default async function BookTestRidePage({ searchParams }) {
   } catch (_) {}
 
   return (
-    <div className="min-h-screen bg-[#101719] text-white pt-32 pb-20">
+    <div className="min-h-screen bg-[#101719] text-white pt-[calc(8rem+var(--bev-bar))] pb-20">
       <div className="max-w-6xl mx-auto px-5 sm:px-8 grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
         <div className="lg:col-span-5 space-y-6">
           <p className="eyebrow text-[#F5A900]">SHOWROOM EXPERIENCE</p>

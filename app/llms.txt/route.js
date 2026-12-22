@@ -38,12 +38,12 @@ export async function GET() {
 
   const body = `# ${b.name}
 
-> ${b.name} is an authorised Tunwal E-Motors dealer in India selling Tunwal electric scooters, electric three-wheelers and utility EVs, with test rides, registration help, after-sales service, batteries and accessories.
+> ${b.name} is an authorised distributor of Tunwal E-Motors Limited, in Surat, India, selling Tunwal electric scooters, electric three-wheelers and utility EVs, with test rides, registration help, after-sales service, batteries and accessories.
 
 Key facts:
 - Every current Tunwal model is a low-speed EV with a 25 km/h top speed; in India these need no driving licence or registration.
-- Most models offer a lead-acid battery; some also offer lithium-ion (faster 4–5 hour charging).
-- Prices below are the manufacturer's ex-showroom prices; on-road price varies — ask the showroom.
+- The models sold here run on lead-acid batteries that charge from a household socket in about 7–8 hours.
+${products.some((p) => priceFrom(p)) ? "- Prices below are the manufacturer's ex-showroom prices; on-road price varies — ask the showroom." : '- For prices and current offers, call, WhatsApp or visit the showroom.'}
 - Range figures are manufacturer claims.
 ${b.phone ? `- Phone: ${b.phone}\n` : ''}${b.email ? `- Email: ${b.email}\n` : ''}${b.address ? `- Showroom: ${b.address}\n` : ''}
 ## Models

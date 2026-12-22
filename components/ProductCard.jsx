@@ -3,7 +3,7 @@ import Link from 'next/link';
 import { ArrowUpRight, BatteryCharging, Gauge, PlugZap, Route, Scale } from 'lucide-react';
 import { useCompare } from '@/context/CompareContext';
 import ProductStage from './ProductStage';
-import { batteryText, chargeText, mainImage, priceLabel, priceText, rangeText, speedText } from '@/utils/product';
+import { batteryText, chargeText, hasPrice, mainImage, priceLabel, priceText, rangeText, speedText } from '@/utils/product';
 
 export default function ProductCard({ product, dark = false, onEnquire, priority = false }) {
   const compare = useCompare();
@@ -77,8 +77,17 @@ export default function ProductCard({ product, dark = false, onEnquire, priority
 
         <div className="mt-auto flex flex-wrap items-end justify-between gap-3">
           <div>
-            <span className={`block text-[10px] uppercase tracking-[0.14em] ${muted}`}>{priceLabel(product)}</span>
-            <span className="font-label text-xl font-bold">{priceText(product)}</span>
+            {hasPrice(product) ? (
+              <>
+                <span className={`block text-[10px] uppercase tracking-[0.14em] ${muted}`}>{priceLabel(product)}</span>
+                <span className="font-label text-xl font-bold">{priceText(product)}</span>
+              </>
+            ) : (
+              <>
+                <span className={`block text-[10px] uppercase tracking-[0.14em] ${muted}`}>Price</span>
+                <span className="font-label text-[15px] font-bold">Ask the showroom</span>
+              </>
+            )}
           </div>
           <div className="flex items-center gap-2">
             {onEnquire && (

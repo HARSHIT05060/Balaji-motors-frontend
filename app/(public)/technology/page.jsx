@@ -9,7 +9,7 @@ import { ArrowUpRight } from 'lucide-react';
 export const metadata = {
   ...pageMeta({
     title: "EV Technology",
-    description: "How Tunwal electric scooters work: BLDC hub motors, lead-acid and lithium-ion battery options, charging from a home socket and low-speed licence-free riding.",
+    description: "How Tunwal electric scooters work: BLDC hub motors, lead-acid batteries, charging from a home socket and low-speed licence-free riding.",
     path: '/technology'
   })
 };

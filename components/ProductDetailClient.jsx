@@ -100,7 +100,7 @@ export default function ProductDetailClient({ product, related = [] }) {
   return (
     <div className="bg-[#F4F1E9] min-h-screen">
       {/* ── hero ─────────────────────────────────────────────── */}
-      <section className="relative bg-[#0A0F10] text-white pt-24 sm:pt-28 pb-14 sm:pb-20 overflow-hidden">
+      <section className="relative bg-[#0A0F10] text-white pt-[calc(6rem+var(--bev-bar))] sm:pt-[calc(7rem+var(--bev-bar))] pb-14 sm:pb-20 overflow-hidden">
         <div aria-hidden="true" className="absolute -left-40 top-10 w-[50vw] h-[50vw] rounded-full bg-[#087B45]/[0.10] blur-[140px]" />
         <div className="relative max-w-[1400px] mx-auto px-5 sm:px-8">
           <nav aria-label="Breadcrumb" className="mb-6">
@@ -124,13 +124,17 @@ export default function ProductDetailClient({ product, related = [] }) {
               <h1 className="display-x text-[clamp(2.2rem,4.4vw,3.8rem)] leading-[0.95] mt-3">{product.name}</h1>
               <p className="text-white/70 text-[15px] mt-3">{product.shortDescription}</p>
 
-              <div className="mt-6 flex items-end gap-3 flex-wrap">
-                <div>
-                  <p className="text-[10px] font-label uppercase tracking-[0.2em] text-white/50">{build && builds.length > 1 ? `${build.name} · ex-showroom` : 'Ex-showroom price'}</p>
-                  <p className="display-wide text-3xl sm:text-4xl mt-1">{formatINR(price)}</p>
+              {price > 0 ? (
+                <div className="mt-6 flex items-end gap-3 flex-wrap">
+                  <div>
+                    <p className="text-[10px] font-label uppercase tracking-[0.2em] text-white/50">{build && builds.length > 1 ? `${build.name} · ex-showroom` : 'Ex-showroom price'}</p>
+                    <p className="display-wide text-3xl sm:text-4xl mt-1">{formatINR(price)}</p>
+                  </div>
+                  <p className="text-xs text-white/45 pb-1.5">On-road price varies — ask us</p>
                 </div>
-                <p className="text-xs text-white/45 pb-1.5">On-road price varies — ask us</p>
-              </div>
+              ) : (
+                <p className="mt-6 text-sm text-white/60">Call, WhatsApp or visit the showroom for the current price and offers.</p>
+              )}
 
               {builds.length > 1 && (
                 <div className="mt-6" role="radiogroup" aria-label="Choose a build">
@@ -146,7 +150,7 @@ export default function ProductDetailClient({ product, related = [] }) {
                         className={`text-left rounded-2xl border px-4 py-3 transition ${i === buildIdx ? 'border-[#F5A900] bg-[#F5A900]/10' : 'border-white/12 hover:border-white/30'}`}
                       >
                         <span className="block text-sm font-semibold">{c.name}</span>
-                        <span className="block text-xs text-white/55 mt-0.5">{c.batteryType} {c.batteryCapacity} · {c.rangeKm} km · {formatINR(c.exShowroomPrice)}</span>
+                        <span className="block text-xs text-white/55 mt-0.5">{c.batteryType} {c.batteryCapacity} · {c.rangeKm} km{c.exShowroomPrice ? ` · ${formatINR(c.exShowroomPrice)}` : ''}</span>
                       </button>
                     ))}
                   </div>
@@ -179,7 +183,7 @@ export default function ProductDetailClient({ product, related = [] }) {
 
               <p className="flex items-start gap-2 mt-6 pt-5 border-t border-white/10 text-xs text-white/50">
                 <Store className="w-4 h-4 shrink-0 text-[#087B45]" />
-                Sold, registered for warranty and serviced by Balaji EV Motors — authorised Tunwal E-Motors dealer.
+                Sold, registered for warranty and serviced by Balaji EV Motors — authorised distributor of Tunwal E-Motors Limited.
               </p>
             </div>
           </div>
@@ -244,11 +248,11 @@ export default function ProductDetailClient({ product, related = [] }) {
 
           {builds.length > 1 && (
             <div className="mt-12">
-              <h3 className="font-label text-[11px] uppercase tracking-[0.2em] text-[#5E6466] mb-3">Builds &amp; ex-showroom prices</h3>
+              <h3 className="font-label text-[11px] uppercase tracking-[0.2em] text-[#5E6466] mb-3">{builds.some((c) => c.exShowroomPrice) ? 'Builds & ex-showroom prices' : 'Builds'}</h3>
               <div className="overflow-x-auto rounded-2xl border border-[#101719]/[0.08]">
                 <table className="w-full text-sm min-w-[560px]">
                   <thead className="bg-[#F4F1E9] text-left text-[11px] font-label uppercase tracking-[0.14em] text-[#5E6466]">
-                    <tr>{['Build', 'Battery', 'Range (claimed)', 'Charging', 'Ex-showroom'].map((h) => <th key={h} className="px-4 py-3 font-semibold">{h}</th>)}</tr>
+                    <tr>{['Build', 'Battery', 'Range (claimed)', 'Charging', ...(builds.some((c) => c.exShowroomPrice) ? ['Ex-showroom'] : [])].map((h) => <th key={h} className="px-4 py-3 font-semibold">{h}</th>)}</tr>
                   </thead>
                   <tbody className="divide-y divide-[#101719]/[0.06]">
                     {builds.map((c) => (
@@ -257,7 +261,7 @@ export default function ProductDetailClient({ product, related = [] }) {
                         <td className="px-4 py-3">{c.batteryType} {c.batteryCapacity}</td>
                         <td className="px-4 py-3">{c.rangeKm} km</td>
                         <td className="px-4 py-3">{c.chargingTime}</td>
-                        <td className="px-4 py-3 font-semibold">{formatINR(c.exShowroomPrice)}</td>
+                        {builds.some((x) => x.exShowroomPrice) && <td className="px-4 py-3 font-semibold">{formatINR(c.exShowroomPrice)}</td>}
                       </tr>
                     ))}
                   </tbody>
@@ -267,7 +271,7 @@ export default function ProductDetailClient({ product, related = [] }) {
           )}
 
           <p className="text-xs text-[#5E6466] mt-8 max-w-3xl leading-relaxed">
-            Specifications and ex-showroom prices as published by {source.manufacturer || 'the manufacturer'}
+            Specifications{price > 0 ? ' and ex-showroom prices' : ''} as published by {source.manufacturer || 'the manufacturer'}
             {source.verifiedOn ? `, checked ${formatDate(source.verifiedOn)}` : ''}. Range is a manufacturer claim; real-world range depends on load, road, speed and battery care. Specifications may change — please confirm at the showroom.
           </p>
         </div>

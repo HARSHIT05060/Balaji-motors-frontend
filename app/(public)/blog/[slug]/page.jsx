@@ -19,7 +19,7 @@ export default async function BlogDetailPage({ params }) {
 
   return (
     <article className="min-h-screen bg-[#F4F1E9]">
-      <section className="bg-[#101719] text-white pt-32 pb-16">
+      <section className="bg-[#101719] text-white pt-[calc(8rem+var(--bev-bar))] pb-16">
         <div className="max-w-4xl mx-auto px-5 sm:px-8">
           <Link href="/blog" className="inline-flex items-center gap-2 text-xs text-[#F5A900] mb-6 hover:underline">
             <ArrowLeft className="w-3.5 h-3.5" /> Back to Journal

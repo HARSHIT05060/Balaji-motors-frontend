@@ -12,10 +12,10 @@ export async function generateMetadata() {
   } catch (_) {}
   return {
     ...pageMeta({
-      description: seo.defaultDescription || 'Authorised Tunwal E-Motors dealer: electric scooters, three-wheelers and utility EVs with ex-showroom prices, comparison, test rides and after-sales service.',
+      description: seo.defaultDescription || 'Authorised Distributor of Tunwal E-Motors Limited: Tunwal electric scooters, three-wheelers and utility EVs in Surat, with comparison, test rides and after-sales service.',
       path: '/'
     }),
-    title: { absolute: seo.siteTitle || 'Balaji EV Motors | Authorised Tunwal E-Motors Dealer' }
+    title: { absolute: seo.siteTitle || 'Balaji EV Motors | Authorised Distributor of Tunwal E-Motors' }
   };
 }
 

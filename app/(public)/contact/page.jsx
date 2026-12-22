@@ -4,11 +4,12 @@ import { publicApi } from '@/services/publicApi';
 import ContactForm from '@/components/ContactForm';
 import { getWhatsAppUrl } from '@/utils/format';
 import PageHero from '@/components/PageHero';
+import { SHOWROOM_ADDRESS, showroomMapsUrl } from '@/lib/brand';
 
 export const metadata = {
   ...pageMeta({
     title: "Contact Us",
-    description: "Call, WhatsApp or visit Balaji EV Motors, authorised Tunwal E-Motors dealer, for prices, test rides, service and battery support.",
+    description: "Call, WhatsApp or visit Balaji EV Motors in Pandesara, Surat — authorised distributor of Tunwal E-Motors Limited — for prices, test rides, service and battery support.",
     path: '/contact'
   })
 };
@@ -33,7 +34,10 @@ export default async function ContactPage() {
               <MapPin className="w-5 h-5 text-[#F5A900] shrink-0 mt-0.5" />
               <div>
                 <div className="text-xs uppercase tracking-wider text-white/50 mb-1">Address</div>
-                <p className="text-sm text-white/90">{settings.address || 'Configure showroom address in Admin > Settings'}</p>
+                <p className="text-sm text-white/90">{settings.address || SHOWROOM_ADDRESS}</p>
+                <a href={showroomMapsUrl(settings)} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 mt-2 text-[13px] font-semibold text-[#F5A900] hover:underline">
+                  Get directions — visit the showroom
+                </a>
               </div>
             </div>
             <div className="flex items-start gap-3.5">
@@ -61,11 +65,17 @@ export default async function ContactPage() {
               <MessageCircle className="w-4 h-4" /> Chat on WhatsApp
             </a>
           </div>
-          {settings.googleMapsEmbedUrl && (
-            <div className="rounded-[24px] overflow-hidden border border-[#101719]/15 h-64">
-              <iframe src={settings.googleMapsEmbedUrl} width="100%" height="100%" style={{ border: 0 }} loading="lazy" title="Showroom Map" />
-            </div>
-          )}
+          <div className="rounded-[24px] overflow-hidden border border-[#101719]/15 h-64">
+            <iframe
+              src={settings.googleMapsEmbedUrl || `https://maps.google.com/maps?q=${encodeURIComponent(`Bhagirath Residency, Pandesara, Surat`)}&z=16&output=embed`}
+              width="100%"
+              height="100%"
+              style={{ border: 0 }}
+              loading="lazy"
+              referrerPolicy="no-referrer-when-downgrade"
+              title="Balaji EV Motors showroom on Google Maps"
+            />
+          </div>
         </div>
         <div className="lg:col-span-7">
           <ContactForm />

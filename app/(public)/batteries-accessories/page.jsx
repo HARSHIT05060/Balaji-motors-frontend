@@ -1,6 +1,6 @@
 import Link from 'next/link';
 import { pageMeta } from '@/lib/seo';
-import { ArrowUpRight, BatteryCharging, MessageCircle, Phone, PlugZap, Puzzle, RefreshCw, ScanSearch } from 'lucide-react';
+import { ArrowUpRight, MessageCircle, Phone, PlugZap, Puzzle, RefreshCw, ScanSearch } from 'lucide-react';
 import { publicApi } from '@/services/publicApi';
 import PageHero from '@/components/PageHero';
 import ContactForm from '@/components/ContactForm';
@@ -10,14 +10,13 @@ import { getWhatsAppUrl } from '@/utils/format';
 export const metadata = {
   ...pageMeta({
     title: "Batteries, Chargers & Accessories",
-    description: "Replacement batteries, lithium-ion upgrades, chargers, battery health checks and genuine accessories for Tunwal electric vehicles at Balaji EV Motors.",
+    description: "Replacement batteries, chargers, battery health checks and genuine accessories for Tunwal electric vehicles at Balaji EV Motors.",
     path: '/batteries-accessories'
   })
 };
 
 const OFFER = [
-  { icon: RefreshCw, title: 'Replacement batteries', text: 'Lead-acid and lithium-ion packs matched to your vehicle’s system voltage and capacity — fitted and checked by our technicians.' },
-  { icon: BatteryCharging, title: 'Lithium-ion builds', text: 'Several Tunwal models are offered with a 30 Ah lithium-ion pack that charges in about 4–5 hours. Ask which applies to your model.' },
+  { icon: RefreshCw, title: 'Replacement batteries', text: 'Lead-acid packs matched to your vehicle’s system voltage and capacity — fitted and checked by our technicians.' },
   { icon: ScanSearch, title: 'Battery health check', text: 'A check of your pack and charger, with honest advice on whether it needs care, repair or replacement.' },
   { icon: PlugZap, title: 'Chargers', text: 'The right charger for your battery, and guidance on safe home charging from a standard socket.' },
   { icon: Puzzle, title: 'Genuine accessories', text: 'Accessories fitted so they don’t affect your warranty or safety — ask what’s available for your model.' }
@@ -38,7 +37,7 @@ export default async function BatteriesAccessoriesPage() {
       <PageHero
         eyebrow="Energy & add-ons"
         title="Batteries, chargers & accessories"
-        subtitle="Replacement packs, lithium-ion upgrades, chargers and genuine accessories for your Tunwal — with advice from the people who service it."
+        subtitle="Replacement packs, chargers and genuine accessories for your Tunwal — with advice from the people who service it."
         image="/assets/lifestyle/tunwal-rider-home.webp"
         crumbs={[{ label: 'Batteries & Accessories' }]}
       >

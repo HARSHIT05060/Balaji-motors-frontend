@@ -11,8 +11,7 @@ import { priceFrom } from '@/utils/product';
 
 const BATTERY = [
   { value: '', label: 'Any battery' },
-  { value: 'lead', label: 'Lead-acid' },
-  { value: 'lithium', label: 'Lithium-ion' }
+  { value: 'lead', label: 'Lead-acid' }
 ];
 const PRICE = [
   { value: '', label: 'Any price' },
@@ -76,7 +75,7 @@ export default function VehicleCatalogClient({
   initialCategory = '',
   eyebrow = 'Tunwal E-Motors range',
   heading = 'Electric vehicles',
-  subtitle = 'The full Tunwal range we sell, service and support — compare models, check ex-showroom prices and book a test ride.'
+  subtitle = 'The full Tunwal range we sell, service and support — compare models, check specifications and book a test ride.'
 }) {
   const router = useRouter();
   const pathname = usePathname();
@@ -88,6 +87,10 @@ export default function VehicleCatalogClient({
   const [price, setPrice] = useState(params.get('price') || '');
   const [sort, setSort] = useState(params.get('sort') || 'featured');
   const [enquire, setEnquire] = useState(null);
+  // Only offer filters the data can answer (no price filter while prices are hidden)
+  const anyPrice = useMemo(() => vehicles.some((p) => priceFrom(p)), [vehicles]);
+  const batteryOptions = useMemo(() => BATTERY.filter((o) => !o.value || vehicles.some((p) => chemistries(p).includes(o.value))), [vehicles]);
+  const sortOptions = anyPrice ? SORT : SORT.filter((o) => !o.value.startsWith('price'));
 
   // keep filters in the URL so a filtered view can be shared or bookmarked
   useEffect(() => {
@@ -144,9 +147,9 @@ export default function VehicleCatalogClient({
             ))}
           </div>
           <div className="flex flex-wrap items-center gap-2">
-            <Select label="Battery type" value={battery} onChange={setBattery} options={BATTERY} />
-            <Select label="Price range" value={price} onChange={setPrice} options={PRICE} />
-            <Select label="Sort by" value={sort} onChange={setSort} options={SORT} />
+            {batteryOptions.length > 2 && <Select label="Battery type" value={battery} onChange={setBattery} options={batteryOptions} />}
+            {anyPrice && <Select label="Price range" value={price} onChange={setPrice} options={PRICE} />}
+            <Select label="Sort by" value={sort} onChange={setSort} options={sortOptions} />
             {filtered && (
               <button type="button" onClick={reset} className="inline-flex items-center gap-1 text-[13px] text-[#087B45] font-semibold px-2 py-2 hover:underline">
                 <X className="w-3.5 h-3.5" /> Clear
@@ -194,7 +197,7 @@ export default function VehicleCatalogClient({
         </div>
 
         <p className="text-xs text-[#5E6466] mt-8 max-w-3xl leading-relaxed">
-          Prices are Tunwal E-Motors&apos; ex-showroom prices; your on-road price depends on the build, insurance and accessories. Range figures are manufacturer claims and vary with load, road and riding style.
+          {anyPrice ? 'Prices are Tunwal E-Motors’ ex-showroom prices; your on-road price depends on the build, insurance and accessories. ' : 'For prices and current offers, call, WhatsApp or visit the showroom. '}Range figures are manufacturer claims and vary with load, road and riding style.
         </p>
       </div>
 
