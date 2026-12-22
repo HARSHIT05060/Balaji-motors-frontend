@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import { pageMeta } from '@/lib/seo';
 import { ArrowUpRight, BatteryCharging, CalendarCheck, CircleGauge, Clock, Cpu, Disc3, MessageCircle, Phone, PlugZap, Puzzle, ScanSearch, Wrench } from 'lucide-react';
 import { publicApi } from '@/services/publicApi';
 import PageHero from '@/components/PageHero';
@@ -6,10 +7,12 @@ import ContactForm from '@/components/ContactForm';
 import { CmsSection, RichText } from '@/components/DynamicCmsPage';
 import { getWhatsAppUrl } from '@/utils/format';
 
-export const dynamic = 'force-dynamic';
 export const metadata = {
-  title: 'Service & Support',
-  description: 'EV servicing, battery health checks, brake and tyre care, diagnostics and accessory fitting at Balaji EV Motors.'
+  ...pageMeta({
+    title: "Service & Support",
+    description: "EV servicing, battery health checks, brake and tyre care, diagnostics and accessory fitting for Tunwal electric vehicles at Balaji EV Motors.",
+    path: '/service-support'
+  })
 };
 
 const SERVICES = [

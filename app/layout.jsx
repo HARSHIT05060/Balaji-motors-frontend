@@ -19,17 +19,40 @@ const manrope = Manrope({
   display: 'swap'
 });
 
+const SITE = (process.env.NEXT_PUBLIC_SITE_URL || 'http://localhost:3000').replace(/\/$/, '');
+const DESCRIPTION = 'Authorised Tunwal E-Motors dealer: electric scooters, three-wheelers and utility EVs with ex-showroom prices, comparison, test rides and after-sales service.';
+
 export const metadata = {
+  metadataBase: new URL(SITE),
   title: {
-    default: 'Balaji EV Motors | Electric Mobility Dealership',
+    default: 'Balaji EV Motors | Authorised Tunwal E-Motors Dealer',
     template: '%s | Balaji EV Motors'
   },
-  description: 'Explore electric scooters, electric bikes, three-wheelers, batteries, EV accessories, and servicing at Balaji EV Motors.',
+  description: DESCRIPTION,
+  applicationName: 'Balaji EV Motors',
+  category: 'automotive',
+  alternates: { canonical: '/' },
   openGraph: {
-    title: 'Balaji EV Motors',
-    description: 'The future moves electric. Premium electric mobility dealership.',
-    type: 'website'
-  }
+    type: 'website',
+    siteName: 'Balaji EV Motors',
+    locale: 'en_IN',
+    url: '/',
+    title: 'Balaji EV Motors | Authorised Tunwal E-Motors Dealer',
+    description: DESCRIPTION,
+    images: [{ url: '/assets/banners/tunwal-range-desktop.webp', width: 2400, height: 1200, alt: 'The Tunwal electric scooter range at Balaji EV Motors' }]
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'Balaji EV Motors | Authorised Tunwal E-Motors Dealer',
+    description: DESCRIPTION,
+    images: ['/assets/banners/tunwal-range-desktop.webp']
+  },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: { index: true, follow: true, 'max-image-preview': 'large', 'max-snippet': -1, 'max-video-preview': -1 }
+  },
+  icons: { icon: '/images/brand/emblem.png', apple: '/images/brand/emblem.png' }
 };
 
 export const viewport = {

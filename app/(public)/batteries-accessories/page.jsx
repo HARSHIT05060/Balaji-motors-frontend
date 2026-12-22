@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import { pageMeta } from '@/lib/seo';
 import { ArrowUpRight, BatteryCharging, MessageCircle, Phone, PlugZap, Puzzle, RefreshCw, ScanSearch } from 'lucide-react';
 import { publicApi } from '@/services/publicApi';
 import PageHero from '@/components/PageHero';
@@ -6,10 +7,12 @@ import ContactForm from '@/components/ContactForm';
 import ProductCard from '@/components/ProductCard';
 import { getWhatsAppUrl } from '@/utils/format';
 
-export const dynamic = 'force-dynamic';
 export const metadata = {
-  title: 'Batteries, Chargers & Accessories',
-  description: 'Replacement batteries, lithium-ion upgrades, chargers, battery health checks and genuine accessories for Tunwal electric vehicles at Balaji EV Motors.'
+  ...pageMeta({
+    title: "Batteries, Chargers & Accessories",
+    description: "Replacement batteries, lithium-ion upgrades, chargers, battery health checks and genuine accessories for Tunwal electric vehicles at Balaji EV Motors.",
+    path: '/batteries-accessories'
+  })
 };
 
 const OFFER = [

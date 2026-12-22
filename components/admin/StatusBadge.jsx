@@ -9,6 +9,8 @@ const STYLES = {
   contacted: 'bg-sky-100 text-sky-800 border-sky-200',
   in_progress: 'bg-amber-100 text-amber-800 border-amber-200',
   pending: 'bg-amber-100 text-amber-800 border-amber-200',
+  under_discussion: 'bg-violet-100 text-violet-800 border-violet-200',
+  rejected: 'bg-red-100 text-red-700 border-red-200',
   interested: 'bg-lime-100 text-lime-900 border-lime-300',
   new: 'bg-[#0B2924] text-[#C7F000] border-[#0B2924]',
   draft: 'bg-stone-100 text-stone-700 border-stone-200',

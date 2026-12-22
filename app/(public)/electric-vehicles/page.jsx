@@ -1,11 +1,15 @@
 import { Suspense } from 'react';
+import { breadcrumbJsonLd, itemListJsonLd, pageMeta } from '@/lib/seo';
+import JsonLd from '@/components/JsonLd';
 import { publicApi } from '@/services/publicApi';
 import VehicleCatalogClient from '@/components/VehicleCatalogClient';
 
-export const dynamic = 'force-dynamic';
 export const metadata = {
-  title: 'Tunwal Electric Scooters, Three-Wheelers & Utility EVs',
-  description: 'The full Tunwal E-Motors range at Balaji EV Motors, an authorised Tunwal dealer: ex-showroom prices, range, battery options, comparison and test rides.'
+  ...pageMeta({
+    title: "Tunwal Electric Scooters, Three-Wheelers & Utility EVs",
+    description: "The full Tunwal E-Motors range at Balaji EV Motors, an authorised Tunwal dealer: ex-showroom prices, range, battery options, comparison and test rides.",
+    path: '/electric-vehicles'
+  })
 };
 
 export default async function ElectricVehiclesPage() {
@@ -18,8 +22,11 @@ export default async function ElectricVehiclesPage() {
   } catch (_) {}
 
   return (
-    <Suspense>
-      <VehicleCatalogClient initialProducts={products} categories={categories} />
-    </Suspense>
+    <>
+      <JsonLd data={[itemListJsonLd(products, 'Tunwal E-Motors range'), breadcrumbJsonLd([{ name: 'Electric vehicles', path: '/electric-vehicles' }])]} />
+      <Suspense>
+        <VehicleCatalogClient initialProducts={products} categories={categories} />
+      </Suspense>
+    </>
   );
 }

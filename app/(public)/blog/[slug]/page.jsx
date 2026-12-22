@@ -4,7 +4,6 @@ import { ArrowLeft } from 'lucide-react';
 import { publicApi } from '@/services/publicApi';
 import { formatDate } from '@/utils/format';
 
-export const dynamic = 'force-dynamic';
 
 export default async function BlogDetailPage({ params }) {
   const { slug } = await params;

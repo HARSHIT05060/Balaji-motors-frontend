@@ -1,11 +1,17 @@
 import { Clock, Mail, MapPin, MessageCircle, Phone } from 'lucide-react';
+import { pageMeta } from '@/lib/seo';
 import { publicApi } from '@/services/publicApi';
 import ContactForm from '@/components/ContactForm';
 import { getWhatsAppUrl } from '@/utils/format';
 import PageHero from '@/components/PageHero';
 
-export const dynamic = 'force-dynamic';
-export const metadata = { title: 'Contact Us' };
+export const metadata = {
+  ...pageMeta({
+    title: "Contact Us",
+    description: "Call, WhatsApp or visit Balaji EV Motors, authorised Tunwal E-Motors dealer, for prices, test rides, service and battery support.",
+    path: '/contact'
+  })
+};
 
 export default async function ContactPage() {
   let settings = {};

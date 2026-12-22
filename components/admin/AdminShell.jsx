@@ -3,82 +3,48 @@ import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { usePathname, useRouter } from 'next/navigation';
 import {
-  Activity,
-  BookOpen,
   CalendarCheck,
   ExternalLink,
-  FileText,
   FolderTree,
-  HelpCircle,
-  Image as ImageIcon,
   Inbox,
   Layers,
   LayoutDashboard,
-  LayoutGrid,
   LogOut,
   Menu,
-  MessageSquareQuote,
-  Navigation,
   Package,
   Palette,
-  Search,
-  Settings,
-  ShieldCheck,
-  Sparkles,
   Tag,
-  X
-} from 'lucide-react';
+  X, Handshake } from 'lucide-react';
 import { useAuth } from '@/context/AuthContext';
 import BrandLogo from '@/components/BrandLogo';
+import AdminHelp from '@/components/admin/AdminHelp';
 
+// Kept deliberately short: day-to-day work only. Site structure, pages, SEO and settings
+// are managed by the developers (their screens redirect to the dashboard — see middleware.js).
 const NAV_GROUPS = [
   {
     label: 'Overview',
     items: [{ label: 'Dashboard', href: '/admin', icon: LayoutDashboard }]
   },
   {
-    label: 'Website Content',
-    items: [
-      { label: 'Homepage Sections', href: '/admin/homepage-sections', icon: LayoutGrid },
-      { label: 'Banners', href: '/admin/banners', icon: Layers },
-      { label: 'Features', href: '/admin/features', icon: Sparkles },
-      { label: 'Testimonials', href: '/admin/testimonials', icon: MessageSquareQuote },
-      { label: 'Gallery', href: '/admin/gallery', icon: ImageIcon },
-      { label: 'FAQs', href: '/admin/faqs', icon: HelpCircle }
-    ]
+    label: 'Website',
+    items: [{ label: 'Homepage Banners', href: '/admin/banners', icon: Layers }]
   },
   {
-    label: 'Catalog',
+    label: 'Catalogue',
     items: [
-      { label: 'All Products', href: '/admin/products', icon: Package },
+      { label: 'Products', href: '/admin/products', icon: Package },
       { label: 'Categories', href: '/admin/categories', icon: FolderTree },
       { label: 'Brands', href: '/admin/brands', icon: Tag },
       { label: 'Colour Variants', href: '/admin/variants', icon: Palette }
     ]
   },
   {
-    label: 'Leads & Bookings',
+    label: 'Leads',
     items: [
       { label: 'Enquiries', href: '/admin/enquiries', icon: Inbox },
-      { label: 'Test Ride Bookings', href: '/admin/bookings', icon: CalendarCheck }
-    ]
-  },
-  {
-    label: 'CMS & Publishing',
-    items: [
-      { label: 'Blogs', href: '/admin/blogs', icon: BookOpen },
-      { label: 'Website Pages', href: '/admin/pages', icon: FileText },
-      { label: 'Navigation Menus', href: '/admin/navigation', icon: Navigation },
-      { label: 'Media Library', href: '/admin/media', icon: ImageIcon }
-    ]
-  },
-  {
-    label: 'System',
-    items: [
-      { label: 'SEO Management', href: '/admin/seo', icon: Search },
-      { label: 'Website Settings', href: '/admin/settings', icon: Settings },
-      { label: 'Admin Users', href: '/admin/users', icon: ShieldCheck },
-      { label: 'Activity Logs', href: '/admin/activity-logs', icon: Activity }
+      { label: 'Test Ride Bookings', href: '/admin/bookings', icon: CalendarCheck },
+      { label: 'Dealer Applications', href: '/admin/dealer-enquiries', icon: Handshake }
     ]
   }
 ];
@@ -203,7 +169,10 @@ export default function AdminShell({ title, subtitle, actions, children }) {
               {subtitle && <p className="text-xs text-[#5C6661] truncate">{subtitle}</p>}
             </div>
           </div>
-          {actions && <div className="flex flex-wrap items-center gap-2">{actions}</div>}
+          <div className="flex flex-wrap items-center gap-2">
+            {actions}
+            <AdminHelp />
+          </div>
         </header>
 
         <main className="flex-1 p-4 sm:p-8 max-w-[1440px] w-full mx-auto">{children}</main>

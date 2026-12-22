@@ -64,6 +64,20 @@ export const adminApi = {
     }
   },
   bookings: makeResource('bookings'),
+  dealerEnquiries: {
+    ...makeResource('dealer-enquiries'),
+    downloadCsv: async (params = {}) => {
+      const base = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:5000/api';
+      const token = getStoredToken();
+      const qs = new URLSearchParams(Object.entries(params).filter(([, v]) => v)).toString();
+      const res = await fetch(`${base}/admin/dealer-enquiries/export${qs ? `?${qs}` : ''}`, {
+        credentials: 'include',
+        headers: token ? { Authorization: `Bearer ${token}` } : {}
+      });
+      if (!res.ok) throw new Error('CSV export failed');
+      return res.blob();
+    }
+  },
   media: {
     list: (params = {}) => {
       const qs = new URLSearchParams();

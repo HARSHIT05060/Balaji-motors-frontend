@@ -1,8 +1,14 @@
 import { publicApi } from '@/services/publicApi';
+import { pageMeta } from '@/lib/seo';
 import TestRideForm from '@/components/TestRideForm';
 
-export const dynamic = 'force-dynamic';
-export const metadata = { title: 'Book a Test Ride' };
+export const metadata = {
+  ...pageMeta({
+    title: "Book a Test Ride",
+    description: "Book a free test ride of any Tunwal electric scooter, three-wheeler or utility EV at Balaji EV Motors. Pick a model and a time — an advisor confirms by phone.",
+    path: '/book-test-ride'
+  })
+};
 
 export default async function BookTestRidePage({ searchParams }) {
   const sp = await searchParams;

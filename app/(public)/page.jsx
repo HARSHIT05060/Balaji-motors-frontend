@@ -1,20 +1,22 @@
 import { publicApi } from '@/services/publicApi';
 import HomepageRenderer from '@/sections/HomepageRenderer';
 import IntroLoader from '@/components/intro/IntroLoader';
+import JsonLd from '@/components/JsonLd';
+import { faqJsonLd, itemListJsonLd, pageMeta } from '@/lib/seo';
 
-export const dynamic = 'force-dynamic';
 
 export async function generateMetadata() {
+  let seo = {};
   try {
-    const res = await publicApi.getSettings();
-    const seo = res?.data?.settings?.seo || {};
-    return {
-      title: seo.siteTitle || 'Balaji EV Motors | Electric Mobility Dealership',
-      description: seo.defaultDescription || 'Explore electric scooters, bikes, three-wheelers, batteries, accessories, and EV servicing.'
-    };
-  } catch (_) {
-    return { title: 'Balaji EV Motors | Electric Mobility Dealership' };
-  }
+    seo = (await publicApi.getSettings())?.data?.settings?.seo || {};
+  } catch (_) {}
+  return {
+    ...pageMeta({
+      description: seo.defaultDescription || 'Authorised Tunwal E-Motors dealer: electric scooters, three-wheelers and utility EVs with ex-showroom prices, comparison, test rides and after-sales service.',
+      path: '/'
+    }),
+    title: { absolute: seo.siteTitle || 'Balaji EV Motors | Authorised Tunwal E-Motors Dealer' }
+  };
 }
 
 export default async function HomePage() {
@@ -26,19 +28,13 @@ export default async function HomePage() {
     console.warn('Home API fetch fallback:', err.message);
   }
 
-  const orgJsonLd = {
-    '@context': 'https://schema.org',
-    '@type': 'AutoDealer',
-    name: data.settings?.businessName || 'Balaji EV Motors',
-    description: data.settings?.seo?.defaultDescription,
-    telephone: data.settings?.contactPhone,
-    email: data.settings?.contactEmail,
-    address: data.settings?.address
-  };
+  // the dealer and website entities come from the layout; here: the range and the FAQs
+  const vehicles = (data.featuredProducts?.length ? data.featuredProducts : data.showcaseProducts) || [];
+  const structured = [vehicles.length && itemListJsonLd(vehicles, 'Featured Tunwal models'), faqJsonLd(data.faqs)];
 
   return (
     <>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(orgJsonLd) }} />
+      <JsonLd data={structured} />
       <IntroLoader />
       <HomepageRenderer data={data} />
     </>

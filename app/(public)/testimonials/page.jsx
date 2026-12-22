@@ -1,9 +1,15 @@
 import { publicApi } from '@/services/publicApi';
+import { pageMeta } from '@/lib/seo';
 import TestimonialsSection from '@/sections/TestimonialsSection';
 import PageHero from '@/components/PageHero';
 
-export const dynamic = 'force-dynamic';
-export const metadata = { title: 'Customer Testimonials' };
+export const metadata = {
+  ...pageMeta({
+    title: "Customer Stories",
+    description: "What riders say about buying and servicing their Tunwal electric vehicle at Balaji EV Motors.",
+    path: '/testimonials'
+  }), robots: { index: false, follow: true }
+};
 
 export default async function TestimonialsPage() {
   let items = [];

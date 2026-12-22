@@ -1,5 +1,7 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
+  // lets a production build sit beside the dev server (NEXT_DIST_DIR=.next-prod)
+  distDir: process.env.NEXT_DIST_DIR || '.next',
   images: {
     unoptimized: true
   },

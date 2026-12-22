@@ -14,7 +14,8 @@ export default function Footer() {
     { label: 'About Us', url: '/about' },
     { label: 'Gallery', url: '/gallery' },
     { label: 'Blog', url: '/blog' },
-    { label: 'FAQs', url: '/faqs' }
+    { label: 'FAQs', url: '/faqs' },
+    { label: 'Become a Dealer', url: '/become-a-dealer' }
   ];
 
   const legalMenu = menus.find((m) => m.location === 'footer_legal')?.items?.filter((i) => i.isEnabled !== false) || [

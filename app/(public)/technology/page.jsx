@@ -1,12 +1,18 @@
 import { publicApi } from '@/services/publicApi';
+import { pageMeta } from '@/lib/seo';
 import TechnologyFeaturesSection from '@/sections/TechnologyFeaturesSection';
 import CurvedDivider from '@/components/CurvedDivider';
 import PageHero from '@/components/PageHero';
 import Link from 'next/link';
 import { ArrowUpRight } from 'lucide-react';
 
-export const dynamic = 'force-dynamic';
-export const metadata = { title: 'EV Technology' };
+export const metadata = {
+  ...pageMeta({
+    title: "EV Technology",
+    description: "How Tunwal electric scooters work: BLDC hub motors, lead-acid and lithium-ion battery options, charging from a home socket and low-speed licence-free riding.",
+    path: '/technology'
+  })
+};
 
 export default async function TechnologyPage() {
   let features = [];
