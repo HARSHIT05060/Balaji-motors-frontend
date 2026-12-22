@@ -1,6 +1,6 @@
 'use client';
 import { useEffect, useState } from 'react';
-import { Edit, Plus, Save, Trash2, X } from 'lucide-react';
+import { Edit, ImageOff, Plus, Save, Trash2, X } from 'lucide-react';
 import AdminShell from '@/components/admin/AdminShell';
 import ImageUploader from '@/components/admin/ImageUploader';
 import StatusBadge from '@/components/admin/StatusBadge';
@@ -24,9 +24,14 @@ const EMPTY = {
   startDate: '',
   endDate: '',
   status: 'published',
+  heroStyle: 'photo',
   desktopImage: { url: '', alt: '' },
   mobileImage: { url: '', alt: '' }
 };
+
+// The homepage shows the first published hero banner (lowest display order).
+const liveHeroId = (items) =>
+  items.filter((b) => b.placement === 'hero' && b.status === 'published').sort((a, b) => (a.displayOrder ?? 0) - (b.displayOrder ?? 0))[0]?._id;
 
 export default function BannersAdminPage() {
   const toast = useToast();
@@ -71,20 +76,36 @@ export default function BannersAdminPage() {
         </button>
       }
     >
+      <p className="text-sm text-[#5C6661] mb-5 max-w-3xl">
+        The homepage shows <strong>one</strong> hero banner: the published one with the lowest display order. To swap campaigns, publish the other banner and give it a lower order, or set the current one to Draft.
+      </p>
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
         {items.map((b) => (
           <div key={b._id} className="rounded-2xl bg-white border border-[#0B2924]/10 overflow-hidden shadow-sm">
             <div className="aspect-[16/8] bg-[#0B2924] relative">
-              <img src={b.desktopImage?.url || '/images/hero-scooter.svg'} alt={b.title} className="w-full h-full object-cover opacity-85" />
-              <div className="absolute top-3 left-3 flex gap-2">
+              {b.desktopImage?.url ? (
+                <img src={b.desktopImage.url} alt={b.desktopImage.alt || b.title} className="w-full h-full object-cover" />
+              ) : (
+                <div className="w-full h-full flex flex-col items-center justify-center gap-2 text-white/55 text-sm">
+                  <ImageOff className="w-6 h-6" /> No image yet — edit to upload one
+                </div>
+              )}
+              <div className="absolute top-3 left-3 flex flex-wrap gap-2">
                 <span className="px-2.5 py-0.5 rounded-full bg-[#C7F000] text-[#0B2924] text-[10px] font-bold uppercase">{b.placement}</span>
                 <StatusBadge status={b.status} />
+                {b._id === liveHeroId(items) && <span className="px-2.5 py-0.5 rounded-full bg-[#F5A900] text-[#0B2924] text-[10px] font-bold uppercase">Live on homepage</span>}
+                {b.placement === 'hero' && (
+                  <span className="px-2.5 py-0.5 rounded-full bg-black/55 text-white text-[10px] font-bold uppercase backdrop-blur">
+                    {b.heroStyle === 'studio' ? 'Rotating models' : 'Full photo'}
+                  </span>
+                )}
               </div>
             </div>
             <div className="p-5 flex items-start justify-between gap-3">
               <div>
                 <h3 className="font-serif-display text-xl text-[#0B2924]">{b.heading}</h3>
                 <p className="text-xs text-[#5C6661] mt-0.5">{b.title} · Order: {b.displayOrder}</p>
+                {b.eyebrow && <p className="text-xs text-[#0B2924]/70 mt-2">{b.eyebrow}</p>}
               </div>
               <div className="flex gap-1.5">
                 <button onClick={() => setEditing({ ...b, startDate: b.startDate ? b.startDate.slice(0, 10) : '', endDate: b.endDate ? b.endDate.slice(0, 10) : '' })} className="p-2 rounded-lg hover:bg-[#F5F2E9] text-[#123B32]"><Edit className="w-4 h-4" /></button>
@@ -119,6 +140,15 @@ export default function BannersAdminPage() {
                 </select>
               </div>
             </div>
+            {editing.placement === 'hero' && (
+              <div>
+                <label className="admin-label">Homepage hero style</label>
+                <select className="admin-input" value={editing.heroStyle || 'photo'} onChange={(e) => setEditing({ ...editing, heroStyle: e.target.value })}>
+                  <option value="studio">Rotating models — the featured vehicles with their specs (image is only the preview)</option>
+                  <option value="photo">Full photo — the desktop / mobile image fills the hero</option>
+                </select>
+              </div>
+            )}
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div><label className="admin-label">Eyebrow</label><input className="admin-input" value={editing.eyebrow || ''} onChange={(e) => setEditing({ ...editing, eyebrow: e.target.value })} /></div>
               <div><label className="admin-label">Heading *</label><input required className="admin-input" value={editing.heading} onChange={(e) => setEditing({ ...editing, heading: e.target.value })} /></div>
