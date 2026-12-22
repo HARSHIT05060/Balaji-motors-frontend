@@ -1,13 +1,16 @@
 import Link from 'next/link';
+import { pageMeta } from '@/lib/seo';
 import { ArrowUpRight, BatteryCharging, Bike, Clock, MapPin, Phone, Wrench, Zap } from 'lucide-react';
 import { publicApi } from '@/services/publicApi';
 import PageHero from '@/components/PageHero';
 import { CmsSection, RichText } from '@/components/DynamicCmsPage';
 
-export const dynamic = 'force-dynamic';
 export const metadata = {
-  title: 'About Us',
-  description: 'Balaji EV Motors — electric vehicles, batteries, service and auto solutions with honest, test-ride-first advice.'
+  ...pageMeta({
+    title: "About Balaji EV Motors",
+    description: "Balaji EV Motors is an authorised Tunwal E-Motors dealer: the full Tunwal range, honest test-ride-first advice, registration help and after-sales service.",
+    path: '/about'
+  })
 };
 
 const LINES = [

@@ -1,7 +1,8 @@
 import { publicApi } from '@/services/publicApi';
+import { SITE_URL } from '@/lib/seo';
 
 export default async function sitemap() {
-  const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'http://localhost:3000';
+  const siteUrl = SITE_URL;
   const staticRoutes = [
     '',
     '/electric-vehicles',
@@ -11,10 +12,10 @@ export default async function sitemap() {
     '/about',
     '/service-support',
     '/gallery',
-    '/testimonials',
     '/blog',
     '/faqs',
     '/contact',
+    '/become-a-dealer',
     '/book-test-ride',
     '/privacy-policy',
     '/terms-and-conditions',

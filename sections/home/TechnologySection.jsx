@@ -3,7 +3,7 @@ import { useRef } from 'react';
 import Link from 'next/link';
 import { ArrowRight, ArrowUpRight, Battery, Gauge, Leaf, Lock, ShieldCheck, Wrench, Zap } from 'lucide-react';
 import { gsap, useGSAP, MOTION_OK } from '@/lib/gsap';
-import ScooterArt from '@/components/intro/ScooterArt';
+import ScooterArt, { UNDRAWN } from '@/components/intro/ScooterArt';
 import { isCutout } from '@/utils/product';
 
 const ICONS = { battery: Battery, zap: Zap, gauge: Gauge, wrench: Wrench, leaf: Leaf, lock: Lock, shield: ShieldCheck };
@@ -38,8 +38,8 @@ export default function TechnologySection({ section = {}, features = [] }) {
       const q = gsap.utils.selector(root);
 
       mm.add(MOTION_OK, () => {
-        const lines = q('.tech-art .sc-trace, .tech-art .sc-wheel, .tech-art .sc-detail, .tech-art .sc-led, .tech-art .sc-tail');
-        gsap.set(lines, { strokeDasharray: '1 1', strokeDashoffset: 1 });
+        const lines = q('.tech-art .sc-wheel, .tech-art .sc-detail, .tech-art .sc-led, .tech-art .sc-tail, .tech-art .sc-spoke');
+        gsap.set(lines, UNDRAWN);
         gsap.set(q('.tech-art .sc-spokes-r, .tech-art .sc-spokes-f'), { opacity: 1 });
         return () => gsap.set(lines, { clearProps: 'strokeDasharray,strokeDashoffset' });
       });
@@ -62,7 +62,7 @@ export default function TechnologySection({ section = {}, features = [] }) {
             anticipatePin: 1
           }
         });
-        gsap.to(q('.tech-art .sc-trace, .tech-art .sc-wheel, .tech-art .sc-detail, .tech-art .sc-led, .tech-art .sc-tail'), {
+        gsap.to(q('.tech-art .sc-wheel, .tech-art .sc-detail, .tech-art .sc-led, .tech-art .sc-tail, .tech-art .sc-spoke'), {
           strokeDashoffset: 0,
           ease: 'none',
           stagger: 0.02,
@@ -78,7 +78,7 @@ export default function TechnologySection({ section = {}, features = [] }) {
 
       // Touch / small screens: draw the line art when it enters
       mm.add(`(max-width: 1023px) and ${MOTION_OK}`, () => {
-        gsap.to(q('.tech-art .sc-trace, .tech-art .sc-wheel, .tech-art .sc-detail, .tech-art .sc-led, .tech-art .sc-tail'), {
+        gsap.to(q('.tech-art .sc-wheel, .tech-art .sc-detail, .tech-art .sc-led, .tech-art .sc-tail, .tech-art .sc-spoke'), {
           strokeDashoffset: 0, duration: 2.2, stagger: 0.03, ease: 'power2.inOut',
           scrollTrigger: { trigger: root.current, start: 'top 70%', once: true }
         });

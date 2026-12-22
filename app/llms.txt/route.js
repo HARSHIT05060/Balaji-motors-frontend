@@ -1,0 +1,70 @@
+import { publicApi } from '@/services/publicApi';
+import { SITE_URL, businessFacts } from '@/lib/seo';
+import { priceFrom } from '@/utils/product';
+
+// https://llmstxt.org — a short, factual Markdown summary of the site for AI assistants
+// and generative search. Built from the same data as the pages; cached like them.
+export const revalidate = 300;
+
+const inr = (n) => `₹${Number(n).toLocaleString('en-IN')}`;
+
+export async function GET() {
+  let products = [], categories = [], settings = {};
+  try {
+    const [p, c, s] = await Promise.all([
+      publicApi.getProducts({ productType: 'vehicle', limit: 60 }),
+      publicApi.getCategories(),
+      publicApi.getSettings()
+    ]);
+    products = p.data || [];
+    categories = c.data || [];
+    settings = s.data?.settings || {};
+  } catch (_) {}
+  const b = businessFacts(settings);
+
+  const model = (p) => {
+    const ks = p.keySpecs || {};
+    const builds = (p.configurations || []).filter((c) => c.exShowroomPrice);
+    const facts = [
+      priceFrom(p) && `${builds.length > 1 ? 'from ' : ''}${inr(priceFrom(p))} ex-showroom`,
+      (ks.rangeLabel || ks.rangeKm) && `${ks.rangeLabel || ks.rangeKm + ' km'} claimed range`,
+      ks.maxSpeed && `${ks.maxSpeed} km/h top speed`,
+      ks.batteryType && `${ks.batteryType} battery`,
+      ks.chargingTime && `${ks.chargingTime} charge`
+    ].filter(Boolean).join('; ');
+    const buildLines = builds.length > 1 ? builds.map((c) => `  - ${c.name}: ${inr(c.exShowroomPrice)}${c.rangeKm ? `, ${c.rangeKm} km` : ''}`).join('\n') + '\n' : '';
+    return `- [Tunwal ${p.name}](${SITE_URL}/electric-vehicles/${p.slug}): ${p.category?.name ? p.category.name.replace(/s$/, '').toLowerCase() + '. ' : ''}${facts}.\n${buildLines}`;
+  };
+
+  const body = `# ${b.name}
+
+> ${b.name} is an authorised Tunwal E-Motors dealer in India selling Tunwal electric scooters, electric three-wheelers and utility EVs, with test rides, registration help, after-sales service, batteries and accessories.
+
+Key facts:
+- Every current Tunwal model is a low-speed EV with a 25 km/h top speed; in India these need no driving licence or registration.
+- Most models offer a lead-acid battery; some also offer lithium-ion (faster 4–5 hour charging).
+- Prices below are the manufacturer's ex-showroom prices; on-road price varies — ask the showroom.
+- Range figures are manufacturer claims.
+${b.phone ? `- Phone: ${b.phone}\n` : ''}${b.email ? `- Email: ${b.email}\n` : ''}${b.address ? `- Showroom: ${b.address}\n` : ''}
+## Models
+
+${products.map(model).join('')}
+## Categories
+
+${categories.map((c) => `- [${c.name}](${SITE_URL}/categories/${c.slug})${c.description ? `: ${c.description}` : ''}`).join('\n')}
+
+## Pages
+
+- [All electric vehicles](${SITE_URL}/electric-vehicles): the full range with filters
+- [Compare models](${SITE_URL}/compare): side-by-side specifications
+- [Book a test ride](${SITE_URL}/book-test-ride)
+- [Service & support](${SITE_URL}/service-support)
+- [Batteries, chargers & accessories](${SITE_URL}/batteries-accessories)
+- [FAQs](${SITE_URL}/faqs): licence rules, range, charging, warranty
+- [About](${SITE_URL}/about)
+- [Contact](${SITE_URL}/contact)
+- [Become a Dealer](${SITE_URL}/become-a-dealer): dealership enquiries for electric scooters, three-wheelers and commercial EVs
+`;
+
+  return new Response(body, { headers: { 'Content-Type': 'text/plain; charset=utf-8' } });
+}

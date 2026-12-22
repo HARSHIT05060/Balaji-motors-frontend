@@ -4,7 +4,7 @@ import ProductForm from '@/components/admin/ProductForm';
 export default async function EditProductPage({ params }) {
   const { id } = await params;
   return (
-    <AdminShell title="Edit Product" subtitle="Update specs, pricing, images, colour variants, and SEO">
+    <AdminShell title="Edit Product" subtitle="Update specs, pricing, images, and colour variants">
       <ProductForm productId={id} />
     </AdminShell>
   );

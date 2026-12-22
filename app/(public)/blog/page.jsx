@@ -1,11 +1,17 @@
 import Link from 'next/link';
+import { pageMeta } from '@/lib/seo';
 import { ArrowUpRight } from 'lucide-react';
 import { publicApi } from '@/services/publicApi';
 import { formatDate } from '@/utils/format';
 import PageHero from '@/components/PageHero';
 
-export const dynamic = 'force-dynamic';
-export const metadata = { title: 'EV Journal & Blog' };
+export const metadata = {
+  ...pageMeta({
+    title: "EV Guides & Articles",
+    description: "Practical guides on electric scooters: range, charging at home, batteries, licence rules for low-speed EVs and running costs.",
+    path: '/blog'
+  })
+};
 
 export default async function BlogListPage() {
   let blogs = [];

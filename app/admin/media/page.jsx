@@ -35,7 +35,7 @@ export default function MediaLibraryPage() {
   };
 
   return (
-    <AdminShell title="Media Library" subtitle="Upload images, videos, and PDF brochures hosted on Cloudinary or local fallback">
+    <AdminShell title="Media Library" subtitle="Upload images, videos and PDF brochures — stored on our own server">
       <div className="space-y-6">
         <ImageUploader
           multiple

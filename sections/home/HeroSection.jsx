@@ -45,7 +45,8 @@ export default function HeroSection({ banner, products = [] }) {
     return () => ro.disconnect();
   }, []);
   const b = { ...DEFAULT_BANNER, ...(banner || {}) };
-  const photo = b.desktopImage?.url;
+  // studio style stages the featured models; photo style (or no models to show) uses the image
+  const photo = b.desktopImage?.url && (b.heroStyle !== 'studio' || !(products || []).length) ? b.desktopImage.url : '';
   const models = products.filter((p) => mainImage(p)).slice(0, 4);
   const [idx, setIdx] = useState(0);
   const [paused, setPaused] = useState(false);

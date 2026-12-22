@@ -2,11 +2,12 @@
 import { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { ArrowUpRight, ChevronDown, Mail, MessageCircle, Phone, X } from 'lucide-react';
+import { ArrowUpRight, ChevronDown, Handshake, Mail, MessageCircle, Phone, X } from 'lucide-react';
 import BrandLogo from './BrandLogo';
 import { useSite } from '@/context/SiteContext';
 import { gsap, useGSAP } from '@/lib/gsap';
 import { getWhatsAppUrl } from '@/utils/format';
+import { DEALER_PATH } from '@/lib/dealer';
 
 const FALLBACK_NAV = [
   { label: 'Home', url: '/', isEnabled: true, children: [] },
@@ -121,6 +122,7 @@ export default function Header() {
         const q = gsap.utils.selector(drawerRef);
         gsap.timeline()
           .from(drawerRef.current, { clipPath: 'circle(0% at 92% 4%)', duration: 0.8, ease: 'expo.inOut' })
+          .from(q('.m-cta'), { y: 16, autoAlpha: 0, duration: 0.5, ease: 'power3.out' }, '-=0.4')
           .from(q('.m-link'), { yPercent: 110, duration: 0.8, stagger: 0.05, ease: 'expo.out' }, '-=0.35')
           .from(q('.m-foot'), { y: 20, autoAlpha: 0, duration: 0.6, stagger: 0.08 }, '-=0.6');
       });
@@ -221,6 +223,14 @@ export default function Header() {
           </nav>
 
           <div className="flex items-center gap-2.5">
+            <Link
+              href={DEALER_PATH}
+              className="btn-dealer hidden lg:inline-flex"
+              aria-current={pathname === DEALER_PATH ? 'page' : undefined}
+            >
+              <Handshake className="w-4 h-4" aria-hidden="true" />
+              Become a Dealer
+            </Link>
             <Link href={ctaUrl} data-magnetic="0.3" className="btn-lime hidden md:inline-flex whitespace-nowrap !py-2.5 !px-5 !text-[13px]">
               {ctaText}
               <ArrowUpRight className="w-4 h-4" />
@@ -267,6 +277,20 @@ export default function Header() {
           </div>
 
           <nav className="relative flex-1 overflow-y-auto px-5 sm:px-8 py-6 flex flex-col" aria-label="Mobile navigation">
+            <Link
+              href={DEALER_PATH}
+              className="m-cta mb-4 flex items-center gap-4 rounded-2xl border border-[#F5A900]/45 bg-[#F5A900]/[0.08] px-4 py-3.5 active:scale-[0.99] transition-transform"
+              aria-current={pathname === DEALER_PATH ? 'page' : undefined}
+            >
+              <span className="w-11 h-11 rounded-full bg-[#F5A900] text-[#101719] flex items-center justify-center shrink-0">
+                <Handshake className="w-5 h-5" aria-hidden="true" />
+              </span>
+              <span className="flex-1 min-w-0">
+                <span className="block font-label font-bold text-base text-white">Become a Dealer</span>
+                <span className="block text-xs text-white/55">Explore EV dealership opportunities</span>
+              </span>
+              <ArrowUpRight className="w-5 h-5 text-[#F5A900] shrink-0" aria-hidden="true" />
+            </Link>
             {navItems.map((item, idx) => {
               const children = (item.children || []).filter((c) => c.isEnabled !== false);
               const hasChildren = children.length > 0;

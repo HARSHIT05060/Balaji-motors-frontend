@@ -121,6 +121,44 @@
 }
 
 /* ---------- Buttons (legacy class names, new identity) ---------- */
+/* "Become a Dealer" header CTA: dark glass pill with a gold rim and a light sweep on hover. */
+.btn-dealer {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 13px;
+  padding: 0.62rem 1.1rem;
+  border-radius: 9999px;
+  color: #fff;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(245, 169, 0, 0.55);
+  isolation: isolate;
+  overflow: hidden;
+  white-space: nowrap;
+  transition: border-color 0.3s ease, background-color 0.3s ease, box-shadow 0.35s ease, transform 0.35s var(--ease-out);
+}
+.btn-dealer::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(100deg, transparent 25%, rgba(245, 169, 0, 0.28) 50%, transparent 75%);
+  transform: translateX(-120%);
+  transition: transform 0.8s var(--ease-out);
+}
+.btn-dealer svg { color: var(--bev-yellow); transition: transform 0.35s var(--ease-out); }
+.btn-dealer:hover { border-color: var(--bev-yellow); background: rgba(245, 169, 0, 0.1); box-shadow: 0 10px 30px -14px rgba(245, 169, 0, 0.8); }
+.btn-dealer:hover::before { transform: translateX(120%); }
+.btn-dealer:hover svg { transform: rotate(-8deg) scale(1.08); }
+.btn-dealer:focus-visible { outline: 2px solid var(--bev-yellow); outline-offset: 3px; }
+.btn-dealer[aria-current="page"] { background: rgba(245, 169, 0, 0.16); border-color: var(--bev-yellow); }
+@media (prefers-reduced-motion: reduce) {
+  .btn-dealer, .btn-dealer::before, .btn-dealer svg { transition: none; }
+}
+
 .btn-lime,
 .btn-outline-light,
 .btn-forest,
@@ -329,6 +367,11 @@ html:not([data-js]) .bev-loader {
 @keyframes bev-loader-failsafe {
   to { opacity: 0; visibility: hidden; pointer-events: none; }
 }
+/* nothing of the outline is visible until the intro script has taken over (no static frame) */
+.bev-loader .sc-lines,
+.bev-loader .ld-particle { visibility: hidden; }
+.bev-loader.is-live .sc-lines,
+.bev-loader.is-live .ld-particle { visibility: visible; }
 html.bev-loading,
 html.bev-loading body {
   overflow: hidden;
@@ -514,3 +557,19 @@ html.lenis body {
   to { opacity: 1; transform: none; }
 }
 } /* end @layer components */
+
+/* ---------- Dealer popup ---------- */
+.dealer-pop-backdrop { animation: dealer-pop-fade 0.45s ease both; }
+.dealer-pop-card { animation: dealer-pop-in 0.6s cubic-bezier(.22, 1, .36, 1) both; }
+.dealer-pop.is-leaving .dealer-pop-backdrop { animation: dealer-pop-fade 0.22s ease reverse both; }
+.dealer-pop.is-leaving .dealer-pop-card { animation: dealer-pop-out 0.22s ease both; }
+@keyframes dealer-pop-fade { from { opacity: 0; } }
+@keyframes dealer-pop-in { from { opacity: 0; transform: translateY(28px) scale(0.98); } }
+@keyframes dealer-pop-out { to { opacity: 0; transform: translateY(16px) scale(0.98); } }
+@media (max-width: 639px) {
+  @keyframes dealer-pop-in { from { transform: translateY(100%); } }
+  @keyframes dealer-pop-out { to { transform: translateY(100%); } }
+}
+@media (prefers-reduced-motion: reduce) {
+  .dealer-pop-backdrop, .dealer-pop-card { animation: none; }
+}

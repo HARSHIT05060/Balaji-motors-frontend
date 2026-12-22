@@ -1,10 +1,13 @@
 import { publicApi } from '@/services/publicApi';
+import { pageMeta } from '@/lib/seo';
 import GallerySection from '@/sections/GallerySection';
 
-export const dynamic = 'force-dynamic';
 export const metadata = {
-  title: 'Gallery',
-  description: 'Photos of every Tunwal E-Motors electric scooter, three-wheeler and utility EV sold at Balaji EV Motors — every angle, details up close and out on the road.'
+  ...pageMeta({
+    title: "Gallery",
+    description: "Photos of every Tunwal E-Motors electric scooter, three-wheeler and utility EV sold at Balaji EV Motors — every angle, details up close and out on the road.",
+    path: '/gallery'
+  })
 };
 
 export default async function GalleryPage() {

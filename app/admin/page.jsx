@@ -6,11 +6,9 @@ import {
   CalendarCheck,
   FolderTree,
   Inbox,
-  MessageSquareQuote,
   Package,
   Plus,
-  Sparkles
-} from 'lucide-react';
+  Sparkles, Tag, Handshake } from 'lucide-react';
 import AdminShell from '@/components/admin/AdminShell';
 import StatusBadge from '@/components/admin/StatusBadge';
 import { adminApi } from '@/services/adminApi';
@@ -34,17 +32,18 @@ export default function AdminDashboardPage() {
     { label: 'Categories', value: stats.totalCategories ?? '—', sub: 'Active vehicle groups', icon: FolderTree, href: '/admin/categories' },
     { label: 'Total Enquiries', value: stats.totalEnquiries ?? '—', sub: `${stats.newEnquiries ?? 0} new awaiting follow-up`, icon: Inbox, href: '/admin/enquiries' },
     { label: 'Test Rides', value: stats.totalBookings ?? '—', sub: `${stats.scheduledBookings ?? 0} scheduled slots`, icon: CalendarCheck, href: '/admin/bookings' },
-    { label: 'Testimonials', value: stats.totalTestimonials ?? '—', sub: 'Customer reviews', icon: MessageSquareQuote, href: '/admin/testimonials' },
-    { label: 'Banners & Blogs', value: `${stats.publishedBanners ?? 0} / ${stats.publishedBlogs ?? 0}`, sub: 'Published banners / posts', icon: Sparkles, href: '/admin/banners' }
+    { label: 'Dealer Applications', value: stats.totalDealerEnquiries ?? '—', sub: `${stats.newDealerEnquiries ?? 0} new to review`, icon: Handshake, href: '/admin/dealer-enquiries' },
+    { label: 'Homepage Banners', value: stats.publishedBanners ?? '—', sub: 'Ready to show', icon: Sparkles, href: '/admin/banners' },
+    { label: 'Brands', value: stats.totalBrands ?? '—', sub: 'Manufacturers', icon: Tag, href: '/admin/brands' }
   ];
 
   return (
     <AdminShell
       title="Dashboard"
-      subtitle="Live overview of your dealership catalog, leads, and CMS activity"
+      subtitle="Your catalogue and the latest leads at a glance"
       actions={
         <>
-          <Link href="/admin/homepage-sections" className="btn-outline-dark !py-2 !px-4 !text-xs">Manage Homepage</Link>
+          <Link href="/admin/banners" className="btn-outline-dark !py-2 !px-4 !text-xs">Homepage Banners</Link>
           <Link href="/admin/products/new" className="btn-forest !py-2 !px-4 !text-xs">
             <Plus className="w-3.5 h-3.5" /> Add Product
           </Link>
@@ -125,9 +124,8 @@ export default function AdminDashboardPage() {
       <div className="rounded-2xl bg-white border border-[#0B2924]/10 overflow-hidden">
         <div className="px-6 py-4 border-b border-[#0B2924]/10 flex items-center justify-between">
           <h2 className="font-serif-display text-xl text-[#0B2924] inline-flex items-center gap-2">
-            <Activity className="w-4 h-4" /> Recent CMS Activity
+            <Activity className="w-4 h-4" /> Recent changes
           </h2>
-          <Link href="/admin/activity-logs" className="text-xs font-semibold text-[#123B32] hover:underline">Full log</Link>
         </div>
         <div className="divide-y divide-[#0B2924]/8">
           {(data?.recentActivity || []).length === 0 ? (
