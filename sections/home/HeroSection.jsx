@@ -1,21 +1,26 @@
 'use client';
 import { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
-import { ArrowDown, ArrowUpRight, BatteryCharging, Gauge, PlugZap, Route } from 'lucide-react';
+import { ArrowDown, ArrowUpRight, BatteryCharging, Gauge, MapPin, PlugZap, Route } from 'lucide-react';
 import { gsap, useGSAP, MOTION_OK } from '@/lib/gsap';
 import { onIntroReveal } from '@/lib/intro';
 import { energyAt } from './homeUtils';
-import { batteryText, chargeText, mainImage, priceText, rangeText, speedText } from '@/utils/product';
+import { batteryText, chargeText, hasPrice, mainImage, priceText, rangeText, speedText } from '@/utils/product';
+import TunwalMark from '@/components/TunwalMark';
+import { DISTRIBUTOR_LINE, SHOWROOM_MAPS_URL } from '@/lib/brand';
 
 const DEFAULT_BANNER = {
-  eyebrow: 'Authorised Tunwal E-Motors dealer',
+  eyebrow: DISTRIBUTOR_LINE,
   heading: 'The Future Moves Electric.',
   subtitle: 'The full Tunwal range of electric scooters, three-wheelers and utility EVs — with test rides, honest advice and service under one roof.',
   buttonOneText: 'Explore Vehicles',
   buttonOneUrl: '/electric-vehicles',
-  buttonTwoText: 'Book a Test Ride',
-  buttonTwoUrl: '/book-test-ride'
+  buttonTwoText: 'Visit Showroom',
+  buttonTwoUrl: SHOWROOM_MAPS_URL
 };
+
+const EXTERNAL = /^https?:\/\//i;
+const PLACE = /showroom|visit|map|direction|locat/i;
 
 const CHIP_POS = ['lg:top-[24%] lg:right-[38%]', 'lg:top-[34%] lg:right-[3%]', 'lg:bottom-[30%] lg:right-[40%]', 'lg:bottom-[22%] lg:right-[6%]'];
 const ROTATE_MS = 6500;
@@ -179,12 +184,16 @@ export default function HeroSection({ banner, products = [] }) {
       {/* content */}
       <div className="hero-content relative z-10 h-full max-w-[1400px] mx-auto px-5 sm:px-8 flex flex-col justify-end lg:justify-center pb-36 md:pb-44 lg:pb-16 pt-24">
         <div ref={copy} className="max-w-[min(980px,92vw)] md:max-w-[560px] lg:max-w-[46%]">
-          {b.eyebrow && (
-            <p data-hero-anim className="hero-eyebrow eyebrow text-white/80 mb-5 sm:mb-6">
-              <span className="tri-stripe"><i /><i /><i /></span>
-              {b.eyebrow}
-            </p>
-          )}
+          {/* Tunwal first: the brand customers know, then the banner's own line if it says something else */}
+          <div data-hero-anim className="hero-eyebrow mb-5 sm:mb-7">
+            <TunwalMark size="lg" />
+            {b.eyebrow && !/tunwal/i.test(b.eyebrow) && (
+              <p className="eyebrow text-white/75 mt-4">
+                <span className="tri-stripe"><i /><i /><i /></span>
+                {b.eyebrow}
+              </p>
+            )}
+          </div>
           <h1 data-hero-anim aria-label={b.heading} className="hero-title display-x text-[clamp(2.1rem,min(4.2vw,8vh),4.75rem)] leading-[0.95] mb-6 sm:mb-7 [text-shadow:0_2px_30px_rgba(0,0,0,0.35)]">
             {words.map((w, wi) => (
               <span key={wi} aria-hidden="true" className="hero-word inline-block whitespace-nowrap overflow-hidden align-bottom pb-[0.06em] -mb-[0.06em]">
@@ -204,11 +213,17 @@ export default function HeroSection({ banner, products = [] }) {
                 {b.buttonOneText} <ArrowUpRight className="w-4 h-4" />
               </Link>
             )}
-            {b.buttonTwoText && (
+            {b.buttonTwoText && (EXTERNAL.test(b.buttonTwoUrl || '') ? (
+              <a data-hero-anim data-magnetic href={b.buttonTwoUrl} target="_blank" rel="noopener noreferrer" className="hero-cta btn-outline-light !py-3.5 !px-6">
+                {PLACE.test(b.buttonTwoText) && <MapPin className="w-4 h-4 text-[#F5A900]" aria-hidden="true" />}
+                {b.buttonTwoText}
+              </a>
+            ) : (
               <Link data-hero-anim data-magnetic href={b.buttonTwoUrl || '/book-test-ride'} className="hero-cta btn-outline-light !py-3.5 !px-6">
+                {PLACE.test(b.buttonTwoText) && <MapPin className="w-4 h-4 text-[#F5A900]" aria-hidden="true" />}
                 {b.buttonTwoText}
               </Link>
-            )}
+            ))}
           </div>
         </div>
       </div>
@@ -247,7 +262,7 @@ export default function HeroSection({ banner, products = [] }) {
               <Link href={`/electric-vehicles/${product.slug}`} className="group flex items-center gap-2 text-white/60 hover:text-white transition normal-case tracking-normal text-[13px] font-sans">
                 <span>
                   <span className="font-semibold text-white">Tunwal {product.name}</span>
-                  <span className="text-white/45"> · from {priceText(product)}</span>
+                  {hasPrice(product) && <span className="text-white/45"> · from {priceText(product)}</span>}
                 </span>
                 <ArrowUpRight className="w-4 h-4 text-[#F5A900] transition-transform group-hover:rotate-45" />
               </Link>

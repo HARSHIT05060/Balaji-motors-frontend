@@ -4,6 +4,8 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { ArrowUpRight, ChevronDown, Handshake, Mail, MessageCircle, Phone, X } from 'lucide-react';
 import BrandLogo from './BrandLogo';
+import TunwalMark from './TunwalMark';
+import { DISTRIBUTOR_LINE } from '@/lib/brand';
 import { useSite } from '@/context/SiteContext';
 import { gsap, useGSAP } from '@/lib/gsap';
 import { getWhatsAppUrl } from '@/utils/format';
@@ -148,7 +150,11 @@ export default function Header() {
         }`}
       >
         <div className="max-w-[1400px] mx-auto px-5 sm:px-8 flex items-center justify-between gap-4">
-          <BrandLogo logoUrl={settings?.logo?.url} businessName={settings?.businessName || 'Balaji EV Motors'} variant="light" />
+          <div className="flex items-center gap-3 sm:gap-4 xl:gap-3 2xl:gap-4 shrink-0">
+            <BrandLogo logoUrl={settings?.logo?.url} businessName={settings?.businessName || 'Balaji EV Motors'} variant="light" />
+            <span aria-hidden="true" className="h-8 w-px bg-white/15 shrink-0" />
+            <TunwalMark labelClass="hidden sm:block xl:hidden 2xl:block" />
+          </div>
 
           {/* Desktop navigation */}
           <nav
@@ -162,7 +168,7 @@ export default function Header() {
               const children = (item.children || []).filter((c) => c.isEnabled !== false);
               const hasChildren = children.length > 0;
               const active = isActive(item.url);
-              const cls = `relative z-10 inline-flex items-center gap-1 px-3.5 py-2 rounded-full text-[13px] font-semibold font-label transition-colors ${
+              const cls = `relative z-10 inline-flex items-center gap-1 px-2.5 2xl:px-3.5 py-2 rounded-full text-[13px] font-semibold font-label whitespace-nowrap transition-colors ${
                 active ? 'text-[#F5A900]' : 'text-white/80 hover:text-white'
               }`;
 
@@ -265,7 +271,7 @@ export default function Header() {
           <div className="relative flex items-center justify-between px-5 sm:px-8 py-5">
             <div>
               <BrandLogo logoUrl={settings?.logo?.url} businessName={settings?.businessName} variant="light" />
-              <p className="mt-1.5 font-label text-[10px] uppercase tracking-[0.2em] text-white/45">{settings?.tagline || 'Authorised Tunwal E-Motors dealer'}</p>
+              <p className="mt-1.5 font-label text-[10px] uppercase tracking-[0.2em] text-white/45">{settings?.tagline || DISTRIBUTOR_LINE}</p>
             </div>
             <button
               onClick={() => setDrawerOpen(false)}

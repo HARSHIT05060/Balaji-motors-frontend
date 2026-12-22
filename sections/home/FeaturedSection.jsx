@@ -5,7 +5,7 @@ import { ArrowUpRight, BatteryCharging, Gauge, Package, PlugZap, Route, Zap } fr
 import { gsap, ScrollTrigger, useGSAP, MOTION_OK } from '@/lib/gsap';
 import { useReveal } from '@/components/motion/useReveal';
 import ProductStage from '@/components/ProductStage';
-import { mainImage, priceLabel, priceText, rangeText } from '@/utils/product';
+import { hasPrice, mainImage, priceLabel, priceText, rangeText } from '@/utils/product';
 import { cleanName, isVerifiedSpec } from './homeUtils';
 
 function buildChapters(product) {
@@ -141,10 +141,12 @@ export default function FeaturedSection({ section = {}, products = [], onEnquire
                   <div className="glass-dark rounded-2xl px-4 py-3 text-[12px] text-white/70 max-w-[60%]">
                     {(product.configurations || []).length > 1 ? `${product.configurations.length} builds available` : product.keySpecs?.batteryCapacity ? `${product.keySpecs.batteryCapacity} battery` : 'Ask us about builds'}
                   </div>
-                  <div className="text-right">
-                    <p className="text-[10px] font-label uppercase tracking-[0.2em] text-white/55">{priceLabel(product)}</p>
-                    <p className="display-wide text-xl sm:text-2xl">{priceText(product)}</p>
-                  </div>
+                  {hasPrice(product) && (
+                    <div className="text-right">
+                      <p className="text-[10px] font-label uppercase tracking-[0.2em] text-white/55">{priceLabel(product)}</p>
+                      <p className="display-wide text-xl sm:text-2xl">{priceText(product)}</p>
+                    </div>
+                  )}
                 </div>
               </div>
             </div>
@@ -180,7 +182,9 @@ export default function FeaturedSection({ section = {}, products = [], onEnquire
 
             <div className="lg:pl-10 pt-8 lg:pt-4 lg:pb-10">
               <p className="text-sm text-[#5E6466] mb-5 max-w-sm">
-                Ex-showroom price from Tunwal E-Motors. Your on-road price and current offers are confirmed by our advisors.
+                {hasPrice(product)
+                  ? 'Ex-showroom price from Tunwal E-Motors. Your on-road price and current offers are confirmed by our advisors.'
+                  : 'Ask us for the price and current offers — our advisors confirm everything at the showroom.'}
               </p>
               <div className="flex flex-wrap gap-3">
                 <Link data-magnetic href={`/electric-vehicles/${product.slug}`} className="btn-forest !py-3.5 !px-6">

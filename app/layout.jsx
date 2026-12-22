@@ -20,12 +20,12 @@ const manrope = Manrope({
 });
 
 const SITE = (process.env.NEXT_PUBLIC_SITE_URL || 'http://localhost:3000').replace(/\/$/, '');
-const DESCRIPTION = 'Authorised Tunwal E-Motors dealer: electric scooters, three-wheelers and utility EVs with ex-showroom prices, comparison, test rides and after-sales service.';
+const DESCRIPTION = 'Authorised Distributor of Tunwal E-Motors Limited: Tunwal electric scooters, three-wheelers and utility EVs in Surat, with comparison, test rides and after-sales service.';
 
 export const metadata = {
   metadataBase: new URL(SITE),
   title: {
-    default: 'Balaji EV Motors | Authorised Tunwal E-Motors Dealer',
+    default: 'Balaji EV Motors | Authorised Distributor of Tunwal E-Motors',
     template: '%s | Balaji EV Motors'
   },
   description: DESCRIPTION,
@@ -37,13 +37,13 @@ export const metadata = {
     siteName: 'Balaji EV Motors',
     locale: 'en_IN',
     url: '/',
-    title: 'Balaji EV Motors | Authorised Tunwal E-Motors Dealer',
+    title: 'Balaji EV Motors | Authorised Distributor of Tunwal E-Motors',
     description: DESCRIPTION,
     images: [{ url: '/assets/banners/tunwal-range-desktop.webp', width: 2400, height: 1200, alt: 'The Tunwal electric scooter range at Balaji EV Motors' }]
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Balaji EV Motors | Authorised Tunwal E-Motors Dealer',
+    title: 'Balaji EV Motors | Authorised Distributor of Tunwal E-Motors',
     description: DESCRIPTION,
     images: ['/assets/banners/tunwal-range-desktop.webp']
   },

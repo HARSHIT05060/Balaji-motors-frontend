@@ -12,6 +12,9 @@ export const isCutout = (url = '') => url.startsWith('/assets/products/');
 
 export const priceFrom = (p) => p?.pricing?.startingPrice || p?.pricing?.exShowroomPrice || p?.pricing?.offerPrice || p?.pricing?.regularPrice || null;
 
+/** False while the website hides prices (the public API then sends none). */
+export const hasPrice = (p) => !!priceFrom(p);
+
 export function priceText(p, fallback = 'Price on request') {
   const v = priceFrom(p);
   return v ? formatINR(v) : fallback;

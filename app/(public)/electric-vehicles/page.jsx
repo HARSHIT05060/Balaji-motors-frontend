@@ -7,7 +7,7 @@ import VehicleCatalogClient from '@/components/VehicleCatalogClient';
 export const metadata = {
   ...pageMeta({
     title: "Tunwal Electric Scooters, Three-Wheelers & Utility EVs",
-    description: "The full Tunwal E-Motors range at Balaji EV Motors, an authorised Tunwal dealer: ex-showroom prices, range, battery options, comparison and test rides.",
+    description: "The full Tunwal E-Motors range at Balaji EV Motors, authorised distributor of Tunwal E-Motors Limited: range, battery, specifications, comparison and test rides.",
     path: '/electric-vehicles'
   })
 };

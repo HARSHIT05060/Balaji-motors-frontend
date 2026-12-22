@@ -32,7 +32,10 @@ const GROUPS = [
       {
         key: 'builds',
         label: 'Builds & prices',
-        value: (p) => (builds(p).length ? builds(p).map((c) => `${c.name}: ${formatINR(c.exShowroomPrice)}`).join('\n') : null)
+        value: (p) => {
+          const priced = builds(p).filter((c) => num(c.exShowroomPrice));
+          return priced.length ? priced.map((c) => `${c.name}: ${formatINR(c.exShowroomPrice)}`).join('\n') : null;
+        }
       },
       { key: 'onroad', label: 'On-road (indicative)', value: (p) => (num(p.pricing?.onRoadPrice) ? formatINR(p.pricing.onRoadPrice) : null) }
     ]
@@ -263,7 +266,7 @@ function CompareInner() {
       <PageHero
         eyebrow="Side by side"
         title="Compare electric vehicles"
-        subtitle="Pick up to three models to see price, range, speed, battery and ownership details next to each other."
+        subtitle="Pick up to three models to see range, speed, battery and ownership details next to each other."
         crumbs={[{ label: 'Vehicles', href: '/electric-vehicles' }, { label: 'Compare' }]}
       />
 
@@ -390,7 +393,7 @@ function CompareInner() {
         {filled > 0 && unconfirmed && (
           <p className="mt-8 flex gap-2 text-xs text-[#5C6661] leading-relaxed max-w-3xl">
             <Check className="w-4 h-4 shrink-0 text-[#087B45]" aria-hidden="true" />
-            Figures are as listed by the showroom. “{ASK}” means the value hasn’t been confirmed yet — our advisors will give you the official figure. Prices are indicative; final on-road price is confirmed at the showroom.
+            Figures are as listed by the showroom. “{ASK}” means the value hasn’t been confirmed yet — our advisors will give you the official figure. For prices and offers, ask the showroom.
           </p>
         )}
       </div>
