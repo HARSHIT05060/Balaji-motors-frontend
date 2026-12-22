@@ -1,7 +1,7 @@
 'use client';
 import { useCallback, useEffect, useState } from 'react';
 import Link from 'next/link';
-import { Edit, Plus, Search, Trash2, ExternalLink } from 'lucide-react';
+import { Edit, Plus, Search, Trash2, ExternalLink, Eye, EyeOff } from 'lucide-react';
 import AdminShell from '@/components/admin/AdminShell';
 import StatusBadge from '@/components/admin/StatusBadge';
 import { adminApi } from '@/services/adminApi';
@@ -14,6 +14,31 @@ export default function AdminProductsPage() {
   const [loading, setLoading] = useState(true);
   const [search, setSearch] = useState('');
   const [statusFilter, setStatusFilter] = useState('');
+  // Website-wide switch: are prices shown to visitors? (Admin always sees them.)
+  const [showPrices, setShowPrices] = useState(null);
+  const [savingPrices, setSavingPrices] = useState(false);
+
+  useEffect(() => {
+    adminApi.settings.get().then((res) => setShowPrices(!!res.data?.showPrices)).catch(() => setShowPrices(false));
+  }, []);
+
+  const togglePrices = async () => {
+    const next = !showPrices;
+    const msg = next
+      ? 'Show prices on the website?\n\nVisitors will see the starting price on vehicle cards, product pages and compare.'
+      : 'Hide prices on the website?\n\nVisitors will be asked to call or visit the showroom for the price. Prices stay here in Admin.';
+    if (!confirm(msg)) return;
+    setSavingPrices(true);
+    try {
+      await adminApi.settings.update({ showPrices: next });
+      setShowPrices(next);
+      toast?.success(next ? 'Prices are now shown on the website' : 'Prices are now hidden on the website');
+    } catch (err) {
+      toast?.error(err.message);
+    } finally {
+      setSavingPrices(false);
+    }
+  };
 
   const load = useCallback(async () => {
     setLoading(true);
@@ -44,9 +69,28 @@ export default function AdminProductsPage() {
       title="All Products"
       subtitle="Manage electric vehicles, batteries, accessories, and colour variants"
       actions={
+        <>
+        <button
+          type="button"
+          onClick={togglePrices}
+          disabled={showPrices === null || savingPrices}
+          role="switch"
+          aria-checked={!!showPrices}
+          title={showPrices ? 'Visitors can see prices. Click to hide them.' : 'Prices are hidden from visitors. Click to show them.'}
+          className={`inline-flex items-center gap-2.5 rounded-full border pl-3 pr-1.5 py-1.5 text-xs font-semibold transition-colors disabled:opacity-50 ${
+            showPrices ? 'border-emerald-600/30 bg-emerald-50 text-emerald-800' : 'border-[#0B2924]/15 bg-white text-[#0B2924]'
+          }`}
+        >
+          {showPrices ? <Eye className="w-4 h-4" /> : <EyeOff className="w-4 h-4" />}
+          Prices on website: {showPrices === null ? '…' : showPrices ? 'Shown' : 'Hidden'}
+          <span className={`relative w-9 h-5 rounded-full transition-colors ${showPrices ? 'bg-emerald-600' : 'bg-[#0B2924]/20'}`}>
+            <span className={`absolute top-0.5 left-0.5 w-4 h-4 rounded-full bg-white shadow transition-transform ${showPrices ? 'translate-x-4' : ''}`} />
+          </span>
+        </button>
         <Link href="/admin/products/new" className="btn-forest !py-2 !px-4 !text-xs">
           <Plus className="w-4 h-4" /> Add Product
         </Link>
+        </>
       }
     >
       <div className="flex flex-wrap items-center gap-3 mb-6">
@@ -68,7 +112,10 @@ export default function AdminProductsPage() {
             <tr className="border-b border-[#0B2924]/10 text-left text-[11px] font-label uppercase tracking-wider text-[#5C6661] bg-[#FAF9F5]">
               <th className="p-4">Product</th>
               <th className="p-4">Category</th>
-              <th className="p-4">Starting Price</th>
+              <th className="p-4">
+                Starting Price
+                {showPrices === false && <span className="ml-1.5 normal-case tracking-normal font-medium text-[10px] text-[#5C6661]/80">(Admin only)</span>}
+              </th>
               <th className="p-4">Variants</th>
               <th className="p-4">Status</th>
               <th className="p-4 text-right">Actions</th>
