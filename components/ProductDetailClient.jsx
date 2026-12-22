@@ -100,7 +100,7 @@ export default function ProductDetailClient({ product, related = [] }) {
   return (
     <div className="bg-[#F4F1E9] min-h-screen">
       {/* ── hero ─────────────────────────────────────────────── */}
-      <section className="relative bg-[#0A0F10] text-white pt-24 sm:pt-28 pb-14 sm:pb-20 overflow-hidden">
+      <section className="relative bg-[#0A0F10] text-white pt-[calc(6rem+var(--bev-bar))] sm:pt-[calc(7rem+var(--bev-bar))] pb-14 sm:pb-20 overflow-hidden">
         <div aria-hidden="true" className="absolute -left-40 top-10 w-[50vw] h-[50vw] rounded-full bg-[#087B45]/[0.10] blur-[140px]" />
         <div className="relative max-w-[1400px] mx-auto px-5 sm:px-8">
           <nav aria-label="Breadcrumb" className="mb-6">

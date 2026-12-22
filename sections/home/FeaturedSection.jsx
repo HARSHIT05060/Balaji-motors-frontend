@@ -18,7 +18,7 @@ function buildChapters(product) {
       key: 'battery',
       icon: BatteryCharging,
       label: 'Battery',
-      value: s.batteryType.replace(/Lithium-ion/g, 'Li-ion'),
+      value: s.batteryType,
       unit: '',
       note: builds.length > 1 ? `Offered in ${builds.length} builds: ${builds.map((c) => c.name).join(', ')}.` : `${s.batteryCapacity || ''} pack on a ${s.operatingVoltage || ''} system.`.trim()
     },

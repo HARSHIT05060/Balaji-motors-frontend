@@ -7,7 +7,7 @@ import { ChevronRight } from 'lucide-react';
  */
 export default function PageHero({ eyebrow, title, subtitle, image, imageAlt = '', crumbs = [], children, lip = '#F4F1E9' }) {
   return (
-    <section className="relative overflow-hidden bg-[#0A0F10] text-white pt-28 sm:pt-32 pb-16 sm:pb-20">
+    <section className="relative overflow-hidden bg-[#0A0F10] text-white pt-[calc(7rem+var(--bev-bar))] sm:pt-[calc(8rem+var(--bev-bar))] pb-16 sm:pb-20">
       {image ? (
         <>
           <img src={image} alt={imageAlt} className="absolute inset-0 w-full h-full object-cover opacity-40" />

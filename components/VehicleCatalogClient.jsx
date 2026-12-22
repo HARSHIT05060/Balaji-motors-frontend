@@ -11,8 +11,7 @@ import { priceFrom } from '@/utils/product';
 
 const BATTERY = [
   { value: '', label: 'Any battery' },
-  { value: 'lead', label: 'Lead-acid' },
-  { value: 'lithium', label: 'Lithium-ion' }
+  { value: 'lead', label: 'Lead-acid' }
 ];
 const PRICE = [
   { value: '', label: 'Any price' },

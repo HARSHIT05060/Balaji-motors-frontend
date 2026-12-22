@@ -8,17 +8,17 @@ import { DISTRIBUTOR_LINE, TUNWAL_BADGE } from '@/lib/brand';
 export default function TunwalMark({ size = 'sm', labelClass = '', className = '' }) {
   if (size === 'lg') {
     return (
-      <span className={`inline-flex items-center gap-3.5 sm:gap-4 ${className}`}>
+      <span className={`inline-flex items-center gap-3 sm:gap-4 ${className}`}>
         <img
           src={TUNWAL_BADGE}
           alt="Tunwal"
           width="297"
           height="360"
-          className="h-[3.4rem] sm:h-16 lg:h-[4.5rem] w-auto shrink-0 drop-shadow-[0_8px_24px_rgba(0,0,0,0.45)]"
+          className="h-11 sm:h-16 lg:h-[4.5rem] w-auto shrink-0 drop-shadow-[0_8px_24px_rgba(0,0,0,0.45)]"
         />
         <span className="leading-tight">
           <span className="block font-label text-[10px] sm:text-[11px] font-bold uppercase tracking-[0.22em] text-[#F5A900]">Authorised Distributor of</span>
-          <span className="block font-label text-[17px] sm:text-[20px] lg:text-[22px] font-extrabold text-white mt-0.5">Tunwal E-Motors Limited</span>
+          <span className="block font-label text-[15px] sm:text-[20px] lg:text-[22px] font-extrabold text-white mt-0.5">Tunwal E-Motors Limited</span>
         </span>
         <span className="sr-only">{DISTRIBUTOR_LINE}</span>
       </span>

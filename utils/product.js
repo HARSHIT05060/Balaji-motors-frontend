@@ -31,10 +31,10 @@ export function rangeText(p) {
 
 export const speedText = (p) => (p?.keySpecs?.maxSpeed ? `${p.keySpecs.maxSpeed} km/h` : '');
 
-/** Battery chemistry, shortened for tight spaces ("Lead-acid / Li-ion"). */
-export function batteryText(p, short = false) {
+/** Battery chemistry, e.g. "Lead-acid". */
+export function batteryText(p) {
   const t = p?.keySpecs?.batteryType || '';
-  return short ? t.replace(/Lithium-ion/g, 'Li-ion') : t;
+  return t;
 }
 
 export const chargeText = (p) => p?.keySpecs?.chargingTime || '';

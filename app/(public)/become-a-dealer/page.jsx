@@ -130,7 +130,7 @@ export default async function BecomeADealerPage() {
       />
 
       {/* 1 — Hero */}
-      <section className="relative overflow-hidden bg-[#0A0F10] text-white pt-28 sm:pt-32 pb-20 sm:pb-24">
+      <section className="relative overflow-hidden bg-[#0A0F10] text-white pt-[calc(7rem+var(--bev-bar))] sm:pt-[calc(8rem+var(--bev-bar))] pb-20 sm:pb-24">
         <div aria-hidden="true" className="absolute -top-40 right-[-10%] w-[620px] h-[620px] rounded-full bg-[#F5A900]/10 blur-[120px]" />
         <div aria-hidden="true" className="absolute -bottom-52 left-[-10%] w-[520px] h-[520px] rounded-full bg-[#087B45]/15 blur-[120px]" />
         <div className="relative max-w-[1400px] mx-auto px-5 sm:px-8 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-6 items-center">

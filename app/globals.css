@@ -31,6 +31,8 @@
    Legacy token names (--forest, --lime …) are kept as aliases so inner pages keep working.
    ========================================================================== */
 :root {
+  /* height of the announcement bar above the navigation (components/AnnouncementBar) */
+  --bev-bar: 34px;
   --bev-red: #D71920;
   --bev-yellow: #F5A900;
   --bev-yellow-hi: #FFBB2E;

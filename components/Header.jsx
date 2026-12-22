@@ -5,6 +5,7 @@ import { usePathname } from 'next/navigation';
 import { ArrowUpRight, ChevronDown, Handshake, Mail, MessageCircle, Phone, X } from 'lucide-react';
 import BrandLogo from './BrandLogo';
 import TunwalMark from './TunwalMark';
+import AnnouncementBar from './AnnouncementBar';
 import { DISTRIBUTOR_LINE } from '@/lib/brand';
 import { useSite } from '@/context/SiteContext';
 import { gsap, useGSAP } from '@/lib/gsap';
@@ -141,19 +142,28 @@ export default function Header() {
     <>
       <header
         data-site-header
-        className={`fixed top-0 inset-x-0 z-50 transition-[transform,background-color,padding,box-shadow] duration-500 ease-[cubic-bezier(.22,1,.36,1)] ${
+        className={`fixed top-0 inset-x-0 z-50 transition-transform duration-500 ease-[cubic-bezier(.22,1,.36,1)] ${
           hidden && !drawerOpen ? '-translate-y-full' : 'translate-y-0'
-        } ${
-          scrolled
-            ? 'bg-[#0A0F10]/85 backdrop-blur-xl border-b border-white/[0.07] py-3 shadow-[0_10px_40px_-20px_rgba(0,0,0,0.7)]'
-            : 'bg-gradient-to-b from-[#0A0F10]/70 to-transparent py-5'
         }`}
       >
+        {/* announcement bar: shown at the top of the page, folds away once you scroll */}
+        <div className={`grid transition-[grid-template-rows] duration-500 ease-[cubic-bezier(.22,1,.36,1)] ${scrolled ? 'grid-rows-[0fr]' : 'grid-rows-[1fr]'}`}>
+          <div className="overflow-hidden min-h-0" inert={scrolled}>
+            <AnnouncementBar settings={settings} />
+          </div>
+        </div>
+        <div
+          className={`transition-[background-color,padding,box-shadow] duration-500 ease-[cubic-bezier(.22,1,.36,1)] ${
+            scrolled
+              ? 'bg-[#0A0F10]/85 backdrop-blur-xl border-b border-white/[0.07] py-3 shadow-[0_10px_40px_-20px_rgba(0,0,0,0.7)]'
+              : 'bg-gradient-to-b from-[#0A0F10]/70 to-transparent py-4'
+          }`}
+        >
         <div className="max-w-[1400px] mx-auto px-5 sm:px-8 flex items-center justify-between gap-4">
           <div className="flex items-center gap-3 sm:gap-4 xl:gap-3 2xl:gap-4 shrink-0">
             <BrandLogo logoUrl={settings?.logo?.url} businessName={settings?.businessName || 'Balaji EV Motors'} variant="light" />
             <span aria-hidden="true" className="h-8 w-px bg-white/15 shrink-0" />
-            <TunwalMark labelClass="hidden sm:block xl:hidden 2xl:block" />
+            <TunwalMark labelClass="hidden" />
           </div>
 
           {/* Desktop navigation */}
@@ -252,6 +262,7 @@ export default function Header() {
               <span className="block h-[1.5px] w-3.5 bg-[#F5A900] rounded-full self-center translate-x-[3px] group-hover:w-5 group-hover:translate-x-0 transition-all" />
             </button>
           </div>
+        </div>
         </div>
       </header>
 

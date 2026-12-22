@@ -165,7 +165,7 @@ export default function HeroSection({ banner, products = [] }) {
 
       {/* vehicle */}
       {!photo && product && (
-        <div ref={stage} className="absolute inset-x-0 top-[72px] h-[38%] lg:inset-x-auto lg:right-[1%] lg:top-auto lg:bottom-[20%] lg:w-[56%] lg:h-[66%] md:px-[8%] lg:px-0 pointer-events-none">
+        <div ref={stage} className="absolute inset-x-0 top-[calc(72px+var(--bev-bar))] h-[38%] lg:inset-x-auto lg:right-[1%] lg:top-auto lg:bottom-[20%] lg:w-[56%] lg:h-[66%] md:px-[8%] lg:px-0 pointer-events-none">
           <p aria-hidden="true" className="hero-ghost absolute right-0 lg:right-[4%] top-0 lg:-top-[6%] display-x text-[22vw] lg:text-[11vw] leading-none text-transparent [-webkit-text-stroke:1px_rgba(255,255,255,0.08)] whitespace-nowrap select-none">
             {product.name.split(' ')[0]}
           </p>
@@ -182,10 +182,10 @@ export default function HeroSection({ banner, products = [] }) {
       )}
 
       {/* content */}
-      <div className="hero-content relative z-10 h-full max-w-[1400px] mx-auto px-5 sm:px-8 flex flex-col justify-end lg:justify-center pb-36 md:pb-44 lg:pb-16 pt-24">
+      <div className="hero-content relative z-10 h-full max-w-[1400px] mx-auto px-5 sm:px-8 flex flex-col justify-end lg:justify-center pb-36 md:pb-44 lg:pb-16 pt-[calc(6rem+var(--bev-bar))]">
         <div ref={copy} className="max-w-[min(980px,92vw)] md:max-w-[560px] lg:max-w-[46%]">
           {/* Tunwal first: the brand customers know, then the banner's own line if it says something else */}
-          <div data-hero-anim className="hero-eyebrow mb-5 sm:mb-7">
+          <div data-hero-anim className="hero-eyebrow mb-4 sm:mb-7">
             <TunwalMark size="lg" />
             {b.eyebrow && !/tunwal/i.test(b.eyebrow) && (
               <p className="eyebrow text-white/75 mt-4">
@@ -205,7 +205,7 @@ export default function HeroSection({ banner, products = [] }) {
             ))}
           </h1>
           {b.subtitle && (
-            <p data-hero-anim className="hero-sub text-[15px] sm:text-[1.0625rem] text-white/70 max-w-md leading-relaxed mb-8">{b.subtitle}</p>
+            <p data-hero-anim className="hero-sub max-sm:[@media(max-height:780px)]:hidden text-[15px] sm:text-[1.0625rem] text-white/70 max-w-md leading-relaxed mb-8">{b.subtitle}</p>
           )}
           <div className="flex flex-wrap items-center gap-3">
             {b.buttonOneText && (
