@@ -6,6 +6,7 @@ import PageHero from '@/components/PageHero';
 import ContactForm from '@/components/ContactForm';
 import { CmsSection, RichText } from '@/components/DynamicCmsPage';
 import { getWhatsAppUrl } from '@/utils/format';
+import { showroomPhones } from '@/lib/brand';
 
 export const metadata = {
   ...pageMeta({
@@ -50,8 +51,8 @@ export default async function ServiceSupportPage() {
       >
         <div className="flex flex-wrap gap-3">
           <a href="#book-service" className="btn-lime">Book a service <ArrowUpRight className="w-4 h-4" /></a>
-          {s.contactPhone && (
-            <a href={`tel:${s.contactPhone.replace(/\s+/g, '')}`} className="btn-outline-light"><Phone className="w-4 h-4" /> {s.contactPhone}</a>
+          {showroomPhones(s)[0] && (
+            <a href={showroomPhones(s)[0].tel} className="btn-outline-light"><Phone className="w-4 h-4" /> {showroomPhones(s)[0].display}</a>
           )}
         </div>
       </PageHero>
@@ -115,11 +116,11 @@ export default async function ServiceSupportPage() {
           <h2 className="font-serif-display text-[clamp(1.8rem,3vw,2.5rem)] leading-[1.05]">Tell us what your EV needs.</h2>
           <p className="text-[#5C6661]">Mention your vehicle model and the issue. Our service desk will confirm a slot.</p>
           <div className="rounded-[24px] bg-white border border-[#101719]/10 p-6 space-y-4 text-sm">
-            {s.contactPhone && (
-              <a href={`tel:${s.contactPhone.replace(/\s+/g, '')}`} className="flex items-center gap-3 hover:text-[#087B45]">
-                <Phone className="w-4 h-4 text-[#087B45]" aria-hidden="true" /> {s.contactPhone}
+            {showroomPhones(s).map((p) => (
+              <a key={p.tel} href={p.tel} className="flex items-center gap-3 hover:text-[#087B45]">
+                <Phone className="w-4 h-4 text-[#087B45]" aria-hidden="true" /> {p.display}
               </a>
-            )}
+            ))}
             {s.whatsappNumber && (
               <a href={getWhatsAppUrl(s.whatsappNumber, 'Hi, I would like to book a service for my EV.')} target="_blank" rel="noopener noreferrer" className="flex items-center gap-3 hover:text-[#087B45]">
                 <MessageCircle className="w-4 h-4 text-[#087B45]" aria-hidden="true" /> WhatsApp the service desk

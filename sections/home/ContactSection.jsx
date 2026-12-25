@@ -3,7 +3,7 @@ import { useRef } from 'react';
 import { ArrowUpRight, Clock, Mail, MapPin, MessageCircle, Navigation, Phone } from 'lucide-react';
 import { useReveal } from '@/components/motion/useReveal';
 import { getWhatsAppUrl } from '@/utils/format';
-import { showroomMapsUrl } from '@/lib/brand';
+import { showroomMapsUrl, showroomPhones } from '@/lib/brand';
 import Picture from '@/components/Picture';
 
 export default function ContactSection({ section = {}, settings = {} }) {
@@ -11,10 +11,9 @@ export default function ContactSection({ section = {}, settings = {} }) {
   useReveal(root);
   const waUrl = getWhatsAppUrl(settings?.whatsappNumber, settings?.whatsappConfig?.defaultMessage);
   const mapsUrl = showroomMapsUrl(settings);
-  const tel = settings.contactPhone ? `tel:${settings.contactPhone.replace(/\s+/g, '')}` : '';
 
   const tiles = [
-    tel && { icon: Phone, label: 'Call the showroom', value: settings.contactPhone, href: tel },
+    ...showroomPhones(settings).map((p) => ({ icon: Phone, label: 'Call the showroom', value: p.display, href: p.tel })),
     waUrl && { icon: MessageCircle, label: 'WhatsApp', value: 'Chat with an advisor', href: waUrl, external: true },
     settings.contactEmail && { icon: Mail, label: 'Email', value: settings.contactEmail, href: `mailto:${settings.contactEmail}` },
     mapsUrl && { icon: Navigation, label: 'Directions', value: 'Open in Google Maps', href: mapsUrl, external: true }

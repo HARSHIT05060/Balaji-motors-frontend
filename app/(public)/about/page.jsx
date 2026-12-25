@@ -5,6 +5,7 @@ import { publicApi } from '@/services/publicApi';
 import PageHero from '@/components/PageHero';
 import { CmsSection, RichText } from '@/components/DynamicCmsPage';
 import Picture from '@/components/Picture';
+import { showroomPhones } from '@/lib/brand';
 
 export const metadata = {
   ...pageMeta({
@@ -130,8 +131,8 @@ export default async function AboutPage() {
             <ul className="space-y-3 text-sm text-white/85 mb-8">
               {s.address && <li className="flex gap-3"><MapPin className="w-4 h-4 mt-0.5 shrink-0" aria-hidden="true" />{s.address}</li>}
               {s.workingHours && <li className="flex gap-3"><Clock className="w-4 h-4 mt-0.5 shrink-0" aria-hidden="true" />{s.workingHours}</li>}
-              {s.contactPhone && (
-                <li className="flex gap-3"><Phone className="w-4 h-4 mt-0.5 shrink-0" aria-hidden="true" /><a href={`tel:${s.contactPhone.replace(/\s+/g, '')}`} className="hover:underline">{s.contactPhone}</a></li>
+              {showroomPhones(s).length > 0 && (
+                <li className="flex gap-3"><Phone className="w-4 h-4 mt-0.5 shrink-0" aria-hidden="true" /><span>{showroomPhones(s).map((p, i) => <span key={p.tel}>{i > 0 && ' / '}<a href={p.tel} className="hover:underline whitespace-nowrap">{p.display}</a></span>)}</span></li>
               )}
             </ul>
             <div className="flex flex-wrap gap-3">

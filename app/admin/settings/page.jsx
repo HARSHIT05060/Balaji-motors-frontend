@@ -63,8 +63,9 @@ export default function SettingsAdminPage() {
 
         <div className="rounded-2xl bg-white border border-[#0B2924]/10 p-6 space-y-4">
           <h2 className="font-serif-display text-2xl text-[#0B2924]">Showroom & Contact</h2>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-            <div><label className="admin-label">Contact Phone</label><input className="admin-input" value={form.contactPhone || ''} onChange={(e) => setForm({ ...form, contactPhone: e.target.value })} /></div>
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div><label className="admin-label">Contact Phone</label><input className="admin-input" placeholder="+91 99786 55591" value={form.contactPhone || ''} onChange={(e) => setForm({ ...form, contactPhone: e.target.value })} /></div>
+            <div><label className="admin-label">Alternate Phone (optional)</label><input className="admin-input" value={form.alternatePhone || ''} onChange={(e) => setForm({ ...form, alternatePhone: e.target.value })} /></div>
             <div><label className="admin-label">WhatsApp Number (digits w/ country code)</label><input className="admin-input" value={form.whatsappNumber || ''} onChange={(e) => setForm({ ...form, whatsappNumber: e.target.value })} /></div>
             <div><label className="admin-label">Contact Email</label><input className="admin-input" value={form.contactEmail || ''} onChange={(e) => setForm({ ...form, contactEmail: e.target.value })} /></div>
           </div>

@@ -15,6 +15,7 @@ import { useSite } from '@/context/SiteContext';
 import { useCompare } from '@/context/CompareContext';
 import { formatDate, formatINR, getWhatsAppUrl, getYoutubeEmbedUrl } from '@/utils/format';
 import { colours, configurations, priceFrom, rangeText } from '@/utils/product';
+import { showroomPhones } from '@/lib/brand';
 
 const UNAVAILABLE = 'Not published by the manufacturer';
 
@@ -63,7 +64,7 @@ export default function ProductDetailClient({ product, related = [] }) {
     settings?.whatsappNumber,
     `Hello Balaji EV Motors, I'm interested in the Tunwal ${product.name}${build ? ` (${build.name})` : ''}${finishes.length > 1 && finish ? ` in ${finish.name}` : ''}. Please share the on-road price and availability.`
   );
-  const phone = settings?.contactPhone;
+  const phone = showroomPhones(settings)[0];
 
   const quick = [
     { icon: Route, label: 'Range (claimed)', value: range },
@@ -209,7 +210,7 @@ export default function ProductDetailClient({ product, related = [] }) {
               </div>
               <div className="flex flex-wrap gap-x-5 gap-y-2 mt-4 text-[13px]">
                 {waUrl && <a href={waUrl} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 text-white/70 hover:text-white"><MessageCircle className="w-4 h-4 text-[#25D366]" /> WhatsApp us</a>}
-                {phone && <a href={`tel:${String(phone).replace(/[^\d+]/g, '')}`} className="inline-flex items-center gap-1.5 text-white/70 hover:text-white"><Phone className="w-4 h-4" /> Call showroom</a>}
+                {phone && <a href={phone.tel} className="inline-flex items-center gap-1.5 text-white/70 hover:text-white"><Phone className="w-4 h-4" /> Call {phone.display}</a>}
                 <button type="button" onClick={() => compare?.toggleCompare(product.slug)} className="inline-flex items-center gap-1.5 text-white/70 hover:text-white">
                   <Scale className="w-4 h-4" /> {compare?.isCompared(product.slug) ? 'Added to compare' : 'Compare'}
                 </button>

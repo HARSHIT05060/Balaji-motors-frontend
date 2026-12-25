@@ -4,6 +4,7 @@ import { ArrowUpRight, Facebook, Instagram, Linkedin, Mail, MapPin, MessageCircl
 import { getWhatsAppUrl } from '@/utils/format';
 import BrandLogo from './BrandLogo';
 import { useSite } from '@/context/SiteContext';
+import { showroomPhones } from '@/lib/brand';
 
 export default function Footer() {
   const { settings = {}, menus = [], categories = [] } = useSite();
@@ -102,10 +103,12 @@ export default function Footer() {
                   <span>{settings.address}</span>
                 </li>
               )}
-              {settings?.contactPhone && (
-                <li className="flex items-center gap-3">
-                  <Phone className="w-4 h-4 text-[#F5A900] shrink-0" />
-                  <a href={`tel:${settings.contactPhone.replace(/\s+/g, '')}`} className="hover:text-white">{settings.contactPhone}</a>
+              {showroomPhones(settings).length > 0 && (
+                <li className="flex items-start gap-3">
+                  <Phone className="w-4 h-4 text-[#F5A900] shrink-0 mt-0.5" />
+                  <span className="flex flex-col gap-1">
+                    {showroomPhones(settings).map((p) => <a key={p.tel} href={p.tel} className="hover:text-white">{p.display}</a>)}
+                  </span>
                 </li>
               )}
               {settings?.whatsappNumber && (

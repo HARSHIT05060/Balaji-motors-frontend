@@ -8,6 +8,7 @@ import ProductCard from '@/components/ProductCard';
 import { getWhatsAppUrl } from '@/utils/format';
 import { PART_COUNT, PART_GROUPS, partImage } from '@/lib/parts';
 import Picture from '@/components/Picture';
+import { showroomPhones } from '@/lib/brand';
 
 export const metadata = {
   ...pageMeta({
@@ -133,8 +134,12 @@ export default async function BatteriesAccessoriesPage() {
             <p className="text-[15px] text-[#4A5356] leading-relaxed mt-4">
               Include the model (and battery, if you know it) and the part you need. We&apos;ll confirm the right part, price and availability — prices vary by model, so we quote per vehicle.
             </p>
-            {s.contactPhone && (
-              <a href={`tel:${s.contactPhone.replace(/[^\d+]/g, '')}`} className="inline-flex items-center gap-2 mt-6 font-semibold"><Phone className="w-4 h-4 text-[#087B45]" /> {s.contactPhone}</a>
+            {showroomPhones(s).length > 0 && (
+              <div className="flex flex-wrap gap-x-6 gap-y-2 mt-6">
+                {showroomPhones(s).map((p) => (
+                  <a key={p.tel} href={p.tel} className="inline-flex items-center gap-2 font-semibold whitespace-nowrap"><Phone className="w-4 h-4 text-[#087B45]" /> {p.display}</a>
+                ))}
+              </div>
             )}
           </div>
           <div className="lg:col-span-7">

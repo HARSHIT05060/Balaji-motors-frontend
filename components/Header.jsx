@@ -6,7 +6,7 @@ import { ArrowUpRight, ChevronDown, Handshake, Mail, MessageCircle, Phone, X } f
 import BrandLogo from './BrandLogo';
 import TunwalMark from './TunwalMark';
 import AnnouncementBar from './AnnouncementBar';
-import { DISTRIBUTOR_LINE } from '@/lib/brand';
+import { DISTRIBUTOR_LINE, showroomPhones } from '@/lib/brand';
 import { useSite } from '@/context/SiteContext';
 import { gsap, useGSAP } from '@/lib/gsap';
 import { getWhatsAppUrl } from '@/utils/format';
@@ -352,11 +352,11 @@ export default function Header() {
             <Link href={ctaUrl} className="m-foot btn-lime w-full col-span-2 sm:col-span-1">
               {ctaText} <ArrowUpRight className="w-4 h-4" />
             </Link>
-            {settings?.contactPhone && (
-              <a href={`tel:${settings.contactPhone.replace(/\s+/g, '')}`} className="m-foot btn-outline-light w-full">
-                <Phone className="w-4 h-4" /> Call
+            {showroomPhones(settings).map((p) => (
+              <a key={p.tel} href={p.tel} className="m-foot btn-outline-light w-full !text-[13px]">
+                <Phone className="w-4 h-4" /> {p.display}
               </a>
-            )}
+            ))}
             {waUrl && (
               <a href={waUrl} target="_blank" rel="noopener noreferrer" className="m-foot btn-outline-light w-full">
                 <MessageCircle className="w-4 h-4 text-[#F5A900]" /> WhatsApp
