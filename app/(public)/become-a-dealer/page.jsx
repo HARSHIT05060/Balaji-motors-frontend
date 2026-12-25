@@ -28,7 +28,7 @@ const PATH = '/become-a-dealer';
 export const metadata = pageMeta({
   title: 'Become a Dealer — EV Dealership Enquiry',
   description:
-    'Apply to become an electric vehicle dealer with Balaji EV Motors, authorised distributor of Tunwal E-Motors Limited. Electric scooters, three-wheelers and commercial EVs — submit your dealership enquiry online.',
+    'Apply to become an electric vehicle dealer with Balaji EV Motors, official distributor of Tunwal E-Motors Limited for South Gujarat. Electric scooters and three-wheelers — submit your dealership enquiry online.',
   path: PATH,
   image: '/assets/banners/tunwal-range-desktop.webp',
   keywords: ['EV dealership', 'electric scooter dealership', 'Tunwal dealership', 'become an EV dealer', 'electric vehicle dealer enquiry', 'Balaji EV Motors dealer']
@@ -37,7 +37,7 @@ export const metadata = pageMeta({
 // Benefits Balaji EV Motors can actually offer — no promises of profit, sales or territory.
 const BENEFITS = [
   { icon: LineChart, title: 'A growing category', body: 'Electric two- and three-wheelers are a fast-growing part of Indian mobility, and more customers are asking for them every year.' },
-  { icon: Layers, title: 'Several product categories', body: 'Electric scooters, three-wheelers and commercial EVs from one partner, so you can serve commuters, families and small businesses.' },
+  { icon: Layers, title: 'Two product categories', body: 'Electric scooters and three-wheelers from one partner, so you can serve daily commuters, families and senior riders.' },
   { icon: BadgeCheck, title: 'The Tunwal range', body: 'Work with the Tunwal E-Motors range that Balaji EV Motors distributes, with published specifications and manufacturer support.' },
   { icon: Users, title: 'Build a local customer base', body: 'Bring test rides, sales and after-sales advice to customers in your own town or neighbourhood.' },
   { icon: MessagesSquare, title: 'Sales & product support', body: 'Product information, specifications and guidance from our team so you can answer customer questions with confidence.' },
@@ -82,7 +82,7 @@ const FAQS = [
   },
   {
     question: 'Which vehicle categories are available?',
-    answer: 'Electric scooters, electric three-wheelers and commercial / utility EVs from the Tunwal E-Motors range. You can choose one or several categories in the form.'
+    answer: 'Electric scooters and electric three-wheelers from the Tunwal E-Motors range. You can choose one or both in the form.'
   },
   {
     question: 'How long does the application process take?',
@@ -97,8 +97,7 @@ const FAQS = [
 // Real Tunwal studio photographs per category.
 const CATEGORY_CARDS = [
   { slug: 'electric-scooters', title: 'Electric Scooters', image: '/assets/products/lithino-pro/lithino-pro-studio.webp', alt: 'Tunwal Lithino Pro electric scooter' },
-  { slug: 'electric-three-wheelers', title: 'Three-Wheelers', image: '/assets/products/storm-advance-1/storm-advance-1-studio.webp', alt: 'Tunwal Storm Advance 1 electric three-wheeler' },
-  { slug: 'commercial-vehicles', title: 'Commercial EVs', image: '/assets/products/e-boat/e-boat-studio.webp', alt: 'Tunwal E-Boat utility electric vehicle' }
+  { slug: 'electric-three-wheelers', title: 'Three-Wheelers', image: '/assets/products/storm-advance-1/storm-advance-1-studio.webp', alt: 'Tunwal Storm Advance 1 electric three-wheeler' }
 ];
 
 const catSlug = (p) => p?.category?.slug || p?.categorySlug || '';
@@ -150,7 +149,7 @@ export default async function BecomeADealerPage() {
               Partner With Balaji EV Motors. <span className="text-[#F5A900]">Drive the Future of Electric Mobility.</span>
             </h1>
             <p className="mt-5 text-white/70 text-base sm:text-lg max-w-xl leading-relaxed">
-              Join our growing electric mobility business and explore dealership opportunities with Balaji EV Motors, authorised distributor of Tunwal E-Motors Limited.
+              Join our growing electric mobility business and explore dealership opportunities with Balaji EV Motors, official distributor of Tunwal E-Motors Limited for South Gujarat.
             </p>
             <div className="mt-8 flex flex-wrap gap-3">
               <a href="#apply" className="btn-lime">Apply for Dealership <ArrowRight className="w-4 h-4" /></a>
@@ -170,7 +169,7 @@ export default async function BecomeADealerPage() {
                 className="w-full h-full object-cover object-[70%_center]"
               />
               <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-[#0A0F10]/55 via-transparent to-transparent" />
-              <p className="absolute left-5 bottom-4 font-label text-[11px] uppercase tracking-[0.2em] text-white/70">Tunwal E-Motors range · authorised distributor</p>
+              <p className="absolute left-5 bottom-4 font-label text-[11px] uppercase tracking-[0.2em] text-white/70">Tunwal E-Motors range · official distributor</p>
             </div>
           </div>
         </div>
@@ -204,11 +203,11 @@ export default async function BecomeADealerPage() {
             <div className="flex flex-wrap items-end justify-between gap-4">
               <div className="max-w-2xl">
                 <p className="eyebrow text-[#F5A900]">Available product categories</p>
-                <h2 className="display-wide text-[clamp(1.6rem,3vw,2.5rem)] leading-tight mt-3">Three ways to serve your market</h2>
+                <h2 className="display-wide text-[clamp(1.6rem,3vw,2.5rem)] leading-tight mt-3">Two ways to serve your market</h2>
               </div>
               <Link href="/electric-vehicles" className="btn-outline-light !py-2.5">See every model <ArrowUpRight className="w-4 h-4" /></Link>
             </div>
-            <div className="mt-10 grid grid-cols-1 md:grid-cols-3 gap-4">
+            <div className="mt-10 grid grid-cols-1 md:grid-cols-2 gap-4">
               {cards.map((c) => (
                 <Link key={c.slug} href={`/categories/${c.slug}`} className="group relative rounded-[24px] overflow-hidden border border-white/10 bg-gradient-to-b from-[#16201F] to-[#0D1314] p-6 flex flex-col">
                   <div className="aspect-[4/3] flex items-end justify-center">

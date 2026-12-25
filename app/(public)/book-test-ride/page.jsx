@@ -5,7 +5,7 @@ import TestRideForm from '@/components/TestRideForm';
 export const metadata = {
   ...pageMeta({
     title: "Book a Test Ride",
-    description: "Book a free test ride of any Tunwal electric scooter, three-wheeler or utility EV at Balaji EV Motors. Pick a model and a time — an advisor confirms by phone.",
+    description: "Book a free test ride of any Tunwal electric scooter or three-wheeler at Balaji EV Motors. Pick a model and a time — an advisor confirms by phone.",
     path: '/book-test-ride'
   })
 };

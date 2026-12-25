@@ -3,17 +3,18 @@ import { useRef } from 'react';
 import { ArrowUpRight, Clock, Mail, MapPin, MessageCircle, Navigation, Phone } from 'lucide-react';
 import { useReveal } from '@/components/motion/useReveal';
 import { getWhatsAppUrl } from '@/utils/format';
+import { showroomMapsUrl } from '@/lib/brand';
 
 export default function ContactSection({ section = {}, settings = {} }) {
   const root = useRef(null);
   useReveal(root);
   const waUrl = getWhatsAppUrl(settings?.whatsappNumber, settings?.whatsappConfig?.defaultMessage);
-  const mapsUrl = settings.googleMapsLink || (settings.address ? `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${settings.businessName || 'Balaji EV Motors'} ${settings.address}`)}` : '');
+  const mapsUrl = showroomMapsUrl(settings);
   const tel = settings.contactPhone ? `tel:${settings.contactPhone.replace(/\s+/g, '')}` : '';
 
   const tiles = [
     tel && { icon: Phone, label: 'Call the showroom', value: settings.contactPhone, href: tel },
-    { icon: MessageCircle, label: 'WhatsApp', value: 'Chat with an advisor', href: waUrl, external: true },
+    waUrl && { icon: MessageCircle, label: 'WhatsApp', value: 'Chat with an advisor', href: waUrl, external: true },
     settings.contactEmail && { icon: Mail, label: 'Email', value: settings.contactEmail, href: `mailto:${settings.contactEmail}` },
     mapsUrl && { icon: Navigation, label: 'Directions', value: 'Open in Google Maps', href: mapsUrl, external: true }
   ].filter(Boolean);

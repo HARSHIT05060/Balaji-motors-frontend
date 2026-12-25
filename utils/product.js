@@ -42,3 +42,21 @@ export const chargeText = (p) => p?.keySpecs?.chargingTime || '';
 export const configurations = (p) => [...(p?.configurations || [])].sort((a, b) => (a.sortOrder || 0) - (b.sortOrder || 0));
 
 export const brandName = (p) => p?.brand?.name || '';
+
+/**
+ * Colour options (ProductVariant records, Admin → Variants), each with the photos to show
+ * for it. A colour without its own photos uses the product's photos (the default finish).
+ */
+export function colours(p) {
+  const base = [...(p?.images || [])].sort((a, b) => (a.sortOrder || 0) - (b.sortOrder || 0));
+  return (p?.variants || [])
+    .filter((v) => v && v.status !== 'inactive' && v.color?.name)
+    .sort((a, b) => (a.sortOrder || 0) - (b.sortOrder || 0))
+    .map((v) => {
+      const own = [v.mainImage, ...[...(v.images || [])].sort((a, b) => (a.sortOrder || 0) - (b.sortOrder || 0))]
+        .filter((i) => i?.url)
+        .filter((i, k, all) => all.findIndex((j) => j.url === i.url) === k)
+        .map((i) => ({ url: i.url, alt: i.alt || `Tunwal ${p.name} in ${v.color.name}`, type: 'main' }));
+      return { id: v._id || v.sku, name: v.color.name, hex: v.color.hex || '#101719', images: own.length ? own : base, own: own.length > 0 };
+    });
+}

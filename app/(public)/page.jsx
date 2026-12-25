@@ -12,10 +12,10 @@ export async function generateMetadata() {
   } catch (_) {}
   return {
     ...pageMeta({
-      description: seo.defaultDescription || 'Authorised Distributor of Tunwal E-Motors Limited: Tunwal electric scooters, three-wheelers and utility EVs in Surat, with comparison, test rides and after-sales service.',
+      description: seo.defaultDescription || 'Official distributor of Tunwal E-Motors Limited for South Gujarat: Tunwal electric scooters and three-wheelers in Surat, with spare parts, test rides and after-sales service.',
       path: '/'
     }),
-    title: { absolute: seo.siteTitle || 'Balaji EV Motors | Authorised Distributor of Tunwal E-Motors' }
+    title: { absolute: seo.siteTitle || 'Balaji EV Motors | Official Tunwal E-Motors Distributor, South Gujarat' }
   };
 }
 

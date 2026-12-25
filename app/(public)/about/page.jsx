@@ -8,13 +8,13 @@ import { CmsSection, RichText } from '@/components/DynamicCmsPage';
 export const metadata = {
   ...pageMeta({
     title: "About Balaji EV Motors",
-    description: "Balaji EV Motors is an authorised distributor of Tunwal E-Motors Limited in Surat: the full Tunwal range, honest test-ride-first advice, registration help and after-sales service.",
+    description: "Balaji EV Motors is the official distributor of Tunwal E-Motors Limited for South Gujarat, in Surat: the full Tunwal range, honest test-ride-first advice, registration help and after-sales service.",
     path: '/about'
   })
 };
 
 const LINES = [
-  { icon: Bike, title: 'Electric Vehicles', text: 'The Tunwal E-Motors range — electric scooters, three-wheelers and utility EVs — as an authorised Tunwal distributor.', href: '/electric-vehicles', img: '/assets/lifestyle/tunwal-riders-country-road.webp' },
+  { icon: Bike, title: 'Electric Vehicles', text: 'The Tunwal E-Motors range — electric scooters and three-wheelers — as the official Tunwal distributor for South Gujarat.', href: '/electric-vehicles', img: '/assets/lifestyle/tunwal-riders-country-road.webp' },
   { icon: BatteryCharging, title: 'Batteries', text: 'Battery packs and chargers, with guidance on chemistry, care and charging habits.', href: '/batteries-accessories', img: '/assets/lifestyle/tunwal-rider-home.webp' },
   { icon: Wrench, title: 'Service', text: 'Inspections, brake and tyre checks, diagnostics and accessory fitting at our service desk.', href: '/service-support', img: '/assets/lifestyle/tunwal-rider-forest-road.webp' },
   { icon: Zap, title: 'Auto Solutions', text: 'Charging setups, accessories and after-sales help that keep you riding.', href: '/contact', img: '/assets/lifestyle/tunwal-riders-monsoon.webp' }

@@ -6,9 +6,9 @@ import StatusBadge from '@/components/admin/StatusBadge';
 import { adminApi } from '@/services/adminApi';
 import { useToast } from '@/context/ToastContext';
 import { useAuth } from '@/context/AuthContext';
-import { DEALER_CATEGORIES, DEALER_STATUSES, SHOWROOM_OPTIONS } from '@/lib/dealer';
+import { DEALER_CATEGORY_LABELS, DEALER_STATUSES, SHOWROOM_OPTIONS } from '@/lib/dealer';
 
-const CAT = Object.fromEntries(DEALER_CATEGORIES.map((c) => [c.value, c.label]));
+const CAT = DEALER_CATEGORY_LABELS;
 const SHOW = Object.fromEntries(SHOWROOM_OPTIONS.map((c) => [c.value, c.label]));
 const when = (d) => (d ? new Date(d).toLocaleString('en-IN', { day: '2-digit', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' }) : '—');
 const PAGE = 25;

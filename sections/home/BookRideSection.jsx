@@ -65,9 +65,11 @@ export default function BookRideSection({ products = [], settings = {} }) {
           <p data-reveal="up" className="text-[14px] text-white/65 leading-relaxed max-w-md mb-8">
             Pick a model and a date. Our advisor will call to confirm your slot — no obligation, no pressure.
           </p>
-          <a data-reveal="up" data-magnetic href={waUrl} target="_blank" rel="noopener noreferrer" className="btn-outline-light !py-3.5 !px-6">
-            <MessageCircle className="w-4 h-4 text-[#25D366]" /> Prefer WhatsApp? Message us
-          </a>
+          {waUrl && (
+            <a data-reveal="up" data-magnetic href={waUrl} target="_blank" rel="noopener noreferrer" className="btn-outline-light !py-3.5 !px-6">
+              <MessageCircle className="w-4 h-4 text-[#25D366]" /> Prefer WhatsApp? Message us
+            </a>
+          )}
         </div>
 
         <div data-reveal="up" className="lg:col-span-6 lg:col-start-7">

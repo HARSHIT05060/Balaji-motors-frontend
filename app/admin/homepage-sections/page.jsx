@@ -21,7 +21,8 @@ const SECTION_TYPES = [
   'contact_cta',
   'smart_ecosystem',
   'showroom_experience',
-  'image_text'
+  'image_text',
+  'video_section'
 ];
 
 export default function HomepageSectionsAdminPage() {

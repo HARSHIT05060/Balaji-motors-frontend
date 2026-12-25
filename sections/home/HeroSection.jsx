@@ -12,7 +12,7 @@ import { DISTRIBUTOR_LINE, SHOWROOM_MAPS_URL } from '@/lib/brand';
 const DEFAULT_BANNER = {
   eyebrow: DISTRIBUTOR_LINE,
   heading: 'The Future Moves Electric.',
-  subtitle: 'The full Tunwal range of electric scooters, three-wheelers and utility EVs — with test rides, honest advice and service under one roof.',
+  subtitle: 'The full Tunwal range of electric scooters and three-wheelers — with test rides, honest advice and service under one roof.',
   buttonOneText: 'Explore Vehicles',
   buttonOneUrl: '/electric-vehicles',
   buttonTwoText: 'Visit Showroom',

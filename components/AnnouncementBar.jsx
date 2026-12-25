@@ -2,7 +2,7 @@
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { ArrowUpRight, Handshake, MapPin, Phone } from 'lucide-react';
-import { DISTRIBUTOR_LINE, TUNWAL_BADGE, showroomMapsUrl } from '@/lib/brand';
+import { DISTRIBUTOR_LINE, SHOWROOM_AREA, TUNWAL_BADGE, showroomMapsUrl } from '@/lib/brand';
 import { businessFacts } from '@/lib/seo';
 import { DEALER_PATH } from '@/lib/dealer';
 
@@ -16,7 +16,7 @@ const ROTATE_MS = 4200;
 export default function AnnouncementBar({ settings = {} }) {
   const { phone } = businessFacts(settings);
   const maps = showroomMapsUrl(settings);
-  const area = settings.city && !/update/i.test(settings.city) ? `Pandesara, ${settings.city}` : 'Pandesara, Surat';
+  const area = SHOWROOM_AREA;
 
   const messages = [
     { key: 'tunwal', node: <><img src={TUNWAL_BADGE} alt="" className="h-[18px] w-auto" /> <span className="truncate">{DISTRIBUTOR_LINE}</span></> },

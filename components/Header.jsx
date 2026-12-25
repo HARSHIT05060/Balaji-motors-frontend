@@ -24,7 +24,7 @@ const FALLBACK_NAV = [
       { label: 'Technology', url: '/technology', isEnabled: true }
     ]
   },
-  { label: 'Batteries & Accessories', url: '/batteries-accessories', isEnabled: true, children: [] },
+  { label: 'Parts & Accessories', url: '/batteries-accessories', isEnabled: true, children: [] },
   { label: 'Services', url: '/service-support', isEnabled: true, children: [] },
   { label: 'About Us', url: '/about', isEnabled: true, children: [] },
   { label: 'Gallery', url: '/gallery', isEnabled: true, children: [] },
@@ -357,9 +357,11 @@ export default function Header() {
                 <Phone className="w-4 h-4" /> Call
               </a>
             )}
-            <a href={waUrl} target="_blank" rel="noopener noreferrer" className="m-foot btn-outline-light w-full">
-              <MessageCircle className="w-4 h-4 text-[#F5A900]" /> WhatsApp
-            </a>
+            {waUrl && (
+              <a href={waUrl} target="_blank" rel="noopener noreferrer" className="m-foot btn-outline-light w-full">
+                <MessageCircle className="w-4 h-4 text-[#F5A900]" /> WhatsApp
+              </a>
+            )}
             {settings?.contactEmail && (
               <a href={`mailto:${settings.contactEmail}`} className="m-foot col-span-2 sm:col-span-3 inline-flex items-center justify-center gap-2 text-xs text-white/50 hover:text-white pt-1">
                 <Mail className="w-3.5 h-3.5" /> {settings.contactEmail}

@@ -1,14 +1,18 @@
 'use client';
 import Link from 'next/link';
+import { useState } from 'react';
 import { ArrowUpRight, BatteryCharging, Gauge, PlugZap, Route, Scale } from 'lucide-react';
 import { useCompare } from '@/context/CompareContext';
 import ProductStage from './ProductStage';
-import { batteryText, chargeText, hasPrice, mainImage, priceLabel, priceText, rangeText, speedText } from '@/utils/product';
+import { batteryText, chargeText, colours, hasPrice, mainImage, priceLabel, priceText, rangeText, speedText } from '@/utils/product';
 
 export default function ProductCard({ product, dark = false, onEnquire, priority = false }) {
   const compare = useCompare();
   const compared = compare?.isCompared(product.slug);
-  const href = `/electric-vehicles/${product.slug}`;
+  const finishes = colours(product);
+  const [finish, setFinish] = useState(0);
+  const picked = finishes.length > 1 ? finishes[finish] : null;
+  const href = `/electric-vehicles/${product.slug}${picked && finish > 0 ? `?colour=${encodeURIComponent(picked.name)}` : ''}`;
   const specs = [
     { icon: Route, label: 'Range', value: rangeText(product) },
     { icon: Gauge, label: 'Top speed', value: speedText(product) },
@@ -26,8 +30,9 @@ export default function ProductCard({ product, dark = false, onEnquire, priority
     >
       <Link href={href} aria-label={`${product.name} — view details`} className="block">
         <ProductStage
-          src={mainImage(product)}
-          alt={`Tunwal ${product.name}`}
+          key={picked?.images[0]?.url || 'main'}
+          src={picked?.own ? picked.images[0].url : mainImage(product)}
+          alt={`Tunwal ${product.name}${picked ? ` in ${picked.name}` : ''}`}
           tone={dark ? 'dark' : 'light'}
           priority={priority}
           className="aspect-[4/3]"
@@ -58,6 +63,25 @@ export default function ProductCard({ product, dark = false, onEnquire, priority
           <h3 className="display-wide text-xl sm:text-2xl leading-tight">{product.name}</h3>
         </Link>
         {product.shortDescription && <p className={`text-sm mt-1.5 line-clamp-1 ${muted}`}>{product.shortDescription}</p>}
+
+        {finishes.length > 1 && (
+          <div className="flex items-center gap-2 mt-3" role="radiogroup" aria-label={`${product.name} colours`}>
+            {finishes.map((c, i) => (
+              <button
+                key={c.id}
+                type="button"
+                role="radio"
+                aria-checked={i === finish}
+                aria-label={c.name}
+                title={c.name}
+                onClick={() => setFinish(i)}
+                className={`w-5 h-5 rounded-full border transition ${i === finish ? (dark ? 'ring-2 ring-[#F5A900] ring-offset-2 ring-offset-[#121A1C]' : 'ring-2 ring-[#101719] ring-offset-2') : ''} ${dark ? 'border-white/30' : 'border-[#101719]/20'}`}
+                style={{ background: c.hex }}
+              />
+            ))}
+            <span className={`text-xs ml-1 ${muted}`}>{finishes[finish]?.name}</span>
+          </div>
+        )}
 
         {specs.length > 0 && (
           <dl className={`grid grid-cols-2 gap-x-4 gap-y-3 my-5 py-4 border-y ${dark ? 'border-white/10' : 'border-[#101719]/[0.08]'}`}>

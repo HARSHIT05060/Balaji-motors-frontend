@@ -5,7 +5,7 @@ import HeroSection from './home/HeroSection';
 import StatsSection from './home/StatsSection';
 import RangeSection from './home/RangeSection';
 import FeaturedSection from './home/FeaturedSection';
-import TechnologySection from './home/TechnologySection';
+import MediaSection from './home/MediaSection';
 import WhyElectricSection from './home/WhyElectricSection';
 import WhyBalajiSection from './home/WhyBalajiSection';
 import ShowroomSection from './home/ShowroomSection';
@@ -54,7 +54,9 @@ export default function HomepageRenderer({ data }) {
         </div>
       )}
 
-      {on('feature_cards', 'smart_ecosystem') && <TechnologySection section={sectionFor(sections, 'feature_cards')} features={features} />}
+      {/* Photos & videos replaced the Technology & innovation rail (client, 24 Dec 2026) */}
+      {/* takes the old section's slot, so it shows before the video_section record exists */}
+      {on('video_section', 'feature_cards', 'smart_ecosystem') && <MediaSection section={sectionFor(sections, 'video_section')} />}
       <WhyElectricSection />
       {on('why_choose_us') && <WhyBalajiSection section={sectionFor(sections, 'why_choose_us')} features={features} />}
       {on('showroom_experience', 'gallery') && <ShowroomSection section={sectionFor(sections, 'showroom_experience')} gallery={gallery} settings={settings} vehicles={vehicles} />}

@@ -20,8 +20,13 @@ export function formatDate(value) {
   });
 }
 
+/**
+ * wa.me link for the showroom's WhatsApp number, or '' when no real number is set
+ * (callers hide the button then — a placeholder number would reach nobody).
+ */
 export function getWhatsAppUrl(number, message = '') {
-  const digits = String(number || '919876543210').replace(/\D/g, '');
+  const digits = String(number || '').replace(/\D/g, '');
+  if (digits.length < 10 || /9876543210|1234567890|0123456789/.test(digits) || /(\d)\1{5,}/.test(digits)) return '';
   const encoded = encodeURIComponent(message || 'Hello Balaji EV Motors, I would like to enquire about your electric vehicles.');
   return `https://wa.me/${digits}?text=${encoded}`;
 }
