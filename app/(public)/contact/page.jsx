@@ -4,7 +4,7 @@ import { publicApi } from '@/services/publicApi';
 import ContactForm from '@/components/ContactForm';
 import { getWhatsAppUrl } from '@/utils/format';
 import PageHero from '@/components/PageHero';
-import { SHOWROOM_ADDRESS, SHOWROOM_MAPS_EMBED, showroomMapsUrl } from '@/lib/brand';
+import { SHOWROOM_ADDRESS, SHOWROOM_MAPS_EMBED, showroomMapsUrl, showroomPhones } from '@/lib/brand';
 
 export const metadata = {
   ...pageMeta({
@@ -40,12 +40,16 @@ export default async function ContactPage() {
                 </a>
               </div>
             </div>
-            {settings.contactPhone && (
+            {showroomPhones(settings).length > 0 && (
               <div className="flex items-start gap-3.5">
                 <Phone className="w-5 h-5 text-[#F5A900] shrink-0 mt-0.5" />
                 <div>
                   <div className="text-xs uppercase tracking-wider text-white/50 mb-1">Phone</div>
-                  <a href={`tel:${settings.contactPhone.replace(/[^\d+]/g, '')}`} className="text-sm hover:text-[#F5A900]">{settings.contactPhone}</a>
+                  <div className="flex flex-col gap-1">
+                    {showroomPhones(settings).map((p) => (
+                      <a key={p.tel} href={p.tel} className="text-sm hover:text-[#F5A900]">{p.display}</a>
+                    ))}
+                  </div>
                 </div>
               </div>
             )}

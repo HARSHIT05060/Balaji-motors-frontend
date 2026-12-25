@@ -45,7 +45,7 @@ Key facts:
 - The models sold here run on lead-acid batteries that charge from a household socket in about 7–8 hours.
 ${products.some((p) => priceFrom(p)) ? "- Prices below are the manufacturer's ex-showroom prices; on-road price varies — ask the showroom." : '- For prices and current offers, contact or visit the showroom.'}
 - Range figures are manufacturer claims.
-${b.phone ? `- Phone: ${b.phone}\n` : ''}${b.email ? `- Email: ${b.email}\n` : ''}${b.address ? `- Showroom: ${b.address}\n` : ''}
+${b.phones.length ? `- Phone: ${b.phones.join(' / ')}\n` : ''}${b.email ? `- Email: ${b.email}\n` : ''}${b.address ? `- Showroom: ${b.address}\n` : ''}
 ## Models
 
 ${products.map(model).join('')}
