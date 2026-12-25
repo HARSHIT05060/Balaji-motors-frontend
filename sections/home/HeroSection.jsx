@@ -8,11 +8,12 @@ import { energyAt } from './homeUtils';
 import { batteryText, chargeText, hasPrice, mainImage, priceText, rangeText, speedText } from '@/utils/product';
 import TunwalMark from '@/components/TunwalMark';
 import { DISTRIBUTOR_LINE, SHOWROOM_MAPS_URL } from '@/lib/brand';
+import Picture from '@/components/Picture';
 
 const DEFAULT_BANNER = {
   eyebrow: DISTRIBUTOR_LINE,
   heading: 'The Future Moves Electric.',
-  subtitle: 'The full Tunwal range of electric scooters, three-wheelers and utility EVs — with test rides, honest advice and service under one roof.',
+  subtitle: 'The full Tunwal range of electric scooters and three-wheelers — with test rides, honest advice and service under one roof.',
   buttonOneText: 'Explore Vehicles',
   buttonOneUrl: '/electric-vehicles',
   buttonTwoText: 'Visit Showroom',
@@ -169,11 +170,12 @@ export default function HeroSection({ banner, products = [] }) {
           <p aria-hidden="true" className="hero-ghost absolute right-0 lg:right-[4%] top-0 lg:-top-[6%] display-x text-[22vw] lg:text-[11vw] leading-none text-transparent [-webkit-text-stroke:1px_rgba(255,255,255,0.08)] whitespace-nowrap select-none">
             {product.name.split(' ')[0]}
           </p>
-          <img
+          <Picture
             key={product.slug}
             src={mainImage(product)}
             alt={`Tunwal ${product.name}`}
             fetchPriority={idx === 0 ? 'high' : undefined}
+            sizes="(min-width: 1024px) 56vw, 92vw"
             data-hero-anim
             className="hero-vehicle absolute inset-0 w-full h-full object-contain object-bottom drop-shadow-[0_30px_40px_rgba(0,0,0,0.55)]"
           />

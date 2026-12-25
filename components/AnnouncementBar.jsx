@@ -2,9 +2,10 @@
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { ArrowUpRight, Handshake, MapPin, Phone } from 'lucide-react';
-import { DISTRIBUTOR_LINE, TUNWAL_BADGE, showroomMapsUrl } from '@/lib/brand';
+import { DISTRIBUTOR_LINE, SHOWROOM_AREA, TUNWAL_BADGE, showroomMapsUrl } from '@/lib/brand';
 import { businessFacts } from '@/lib/seo';
 import { DEALER_PATH } from '@/lib/dealer';
+import Picture from '@/components/Picture';
 
 const ROTATE_MS = 4200;
 
@@ -16,10 +17,10 @@ const ROTATE_MS = 4200;
 export default function AnnouncementBar({ settings = {} }) {
   const { phone } = businessFacts(settings);
   const maps = showroomMapsUrl(settings);
-  const area = settings.city && !/update/i.test(settings.city) ? `Pandesara, ${settings.city}` : 'Pandesara, Surat';
+  const area = SHOWROOM_AREA;
 
   const messages = [
-    { key: 'tunwal', node: <><img src={TUNWAL_BADGE} alt="" className="h-[18px] w-auto" /> <span className="truncate">{DISTRIBUTOR_LINE}</span></> },
+    { key: 'tunwal', node: <><Picture sizes="20px" src={TUNWAL_BADGE} alt="" className="h-[18px] w-auto" /> <span className="truncate">{DISTRIBUTOR_LINE}</span></> },
     { key: 'visit', href: maps, external: true, node: <><MapPin className="w-3.5 h-3.5 text-[#F5A900] shrink-0" aria-hidden="true" /> <span className="truncate">Visit our showroom · {area}</span></> },
     phone && { key: 'call', href: `tel:${phone.replace(/[^\d+]/g, '')}`, node: <><Phone className="w-3.5 h-3.5 text-[#F5A900] shrink-0" aria-hidden="true" /> <span>Call {phone}</span></> },
     { key: 'dealer', href: DEALER_PATH, node: <><Handshake className="w-3.5 h-3.5 text-[#F5A900] shrink-0" aria-hidden="true" /> <span className="truncate">Dealership enquiries open</span></> }

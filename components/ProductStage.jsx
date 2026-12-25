@@ -1,4 +1,5 @@
 import { isCutout } from '@/utils/product';
+import Picture from '@/components/Picture';
 
 /**
  * Balaji's own presentation for manufacturer studio cut-outs: the vehicle stands on a
@@ -6,7 +7,7 @@ import { isCutout } from '@/utils/product';
  *
  * tone: 'dark' (default) | 'light'
  */
-export default function ProductStage({ src, alt = '', tone = 'dark', className = '', imgClassName = '', priority = false, children, pad = 'p-[7%]' }) {
+export default function ProductStage({ src, alt = '', tone = 'dark', className = '', imgClassName = '', priority = false, children, pad = 'p-[7%]', sizes = '(min-width: 1024px) 40vw, 92vw' }) {
   const cut = isCutout(src);
   const dark = tone === 'dark';
   return (
@@ -28,9 +29,10 @@ export default function ProductStage({ src, alt = '', tone = 'dark', className =
         </>
       )}
       {src && (
-        <img
+        <Picture
           src={src}
           alt={alt}
+          sizes={sizes}
           loading={priority ? 'eager' : 'lazy'}
           fetchPriority={priority ? 'high' : undefined}
           decoding="async"

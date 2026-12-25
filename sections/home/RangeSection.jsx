@@ -32,7 +32,7 @@ export default function RangeSection({ section = {}, categories = [], vehicles =
             <h2 data-split className="display-x text-[clamp(1.95rem,4.28vw,3.87rem)]">{section.heading || 'One showroom. Every journey.'}</h2>
           </div>
           <p data-reveal="up" data-delay="0.15" className="lg:col-span-4 lg:col-start-9 text-[14px] text-[#5E6466] leading-relaxed">
-            {section.subtitle || 'Electric scooters for the daily commute, three-wheelers for independent mobility and utility EVs for work — see them side by side at our showroom.'}
+            {section.subtitle || 'Electric scooters for the daily commute, three-wheelers for independent mobility — see them side by side at our showroom.'}
           </p>
         </div>
 
@@ -54,6 +54,7 @@ export default function RangeSection({ section = {}, categories = [], vehicles =
                   src={img}
                   alt={cat.image?.alt || cat.name}
                   className="absolute inset-0"
+                  sizes="(min-width: 768px) 55vw, 92vw"
                   pad={idx === 0 ? 'px-[8%] pt-[16%] pb-[22%]' : 'pl-[42%] pr-[4%] pt-[12%] pb-[12%]'}
                   imgClassName="transition-transform duration-[1.2s] ease-[cubic-bezier(.22,1,.36,1)] group-hover:scale-[1.05]"
                 />

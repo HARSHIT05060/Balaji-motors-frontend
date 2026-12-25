@@ -5,8 +5,11 @@ import { ArrowUpRight, BatteryCharging, Gauge, Package, PlugZap, Route, Zap } fr
 import { gsap, ScrollTrigger, useGSAP, MOTION_OK } from '@/lib/gsap';
 import { useReveal } from '@/components/motion/useReveal';
 import ProductStage from '@/components/ProductStage';
+import { preloadPicture } from '@/components/Picture';
 import { hasPrice, mainImage, priceLabel, priceText, rangeText } from '@/utils/product';
 import { cleanName, isVerifiedSpec } from './homeUtils';
+
+const STAGE_SIZES = '(min-width: 1024px) 55vw, 92vw';
 
 function buildChapters(product) {
   const s = product?.keySpecs || {};
@@ -41,9 +44,9 @@ export default function FeaturedSection({ section = {}, products = [], onEnquire
   const img = product ? mainImage(product) : '';
   const chapters = product ? buildChapters(product) : [];
 
-  // Preload the other featured models so switching is instant
+  // Preload the other featured models (the size the stage draws them at) so switching is instant
   useEffect(() => {
-    items.forEach((p) => { const u = mainImage(p); if (u) new Image().src = u; });
+    items.forEach((p) => preloadPicture(mainImage(p), STAGE_SIZES));
   }, [items]);
 
   // Image transition whenever the product or colour changes
@@ -111,7 +114,7 @@ export default function FeaturedSection({ section = {}, products = [], onEnquire
             <div className="lg:sticky lg:top-24">
               <div className="relative rounded-[32px] overflow-hidden bg-[#0A0F10] text-white aspect-[4/3.4] sm:aspect-[4/3] lg:aspect-auto lg:h-[calc(100vh-8rem)] lg:max-h-[760px] isolate">
                 <div ref={stageImg} key={img} className="absolute inset-0">
-                  <ProductStage src={img} alt={`Tunwal ${name}`} className="absolute inset-0" pad="pl-[4%] pr-[8%] lg:pr-[26%] pt-[22%] lg:pt-[14%] pb-[20%] lg:pb-[16%]" />
+                  <ProductStage src={img} alt={`Tunwal ${name}`} className="absolute inset-0" sizes={STAGE_SIZES} pad="pl-[4%] pr-[8%] lg:pr-[26%] pt-[22%] lg:pt-[14%] pb-[20%] lg:pb-[16%]" />
                 </div>
                 <div className="absolute inset-0 bg-gradient-to-t from-[#0A0F10]/90 via-transparent to-[#0A0F10]/50" />
                 <div aria-hidden="true" className="absolute -top-6 left-6 display-x text-[16vw] lg:text-[9vw] text-transparent [-webkit-text-stroke:1px_rgba(255,255,255,0.14)] whitespace-nowrap select-none pointer-events-none">

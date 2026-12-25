@@ -4,6 +4,7 @@ import { ArrowUpRight } from 'lucide-react';
 import { publicApi } from '@/services/publicApi';
 import { formatDate } from '@/utils/format';
 import PageHero from '@/components/PageHero';
+import Picture from '@/components/Picture';
 
 export const metadata = {
   ...pageMeta({
@@ -28,7 +29,7 @@ export default async function BlogListPage() {
           {blogs.map((b) => (
             <Link key={b._id} href={`/blog/${b.slug}`} className="group rounded-[26px] bg-white border border-[#101719]/10 overflow-hidden shadow-sm hover:shadow-xl transition flex flex-col">
               <div className="aspect-[16/10] bg-[#101719] overflow-hidden">
-                <img src={b.featuredImage?.url || '/assets/lifestyle/tunwal-rider-forest-road.webp'} alt={b.title} className="w-full h-full object-cover group-hover:scale-105 transition duration-500" />
+                <Picture sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 92vw" src={b.featuredImage?.url || '/assets/lifestyle/tunwal-rider-forest-road.webp'} alt={b.title} className="w-full h-full object-cover group-hover:scale-105 transition duration-500" />
               </div>
               <div className="p-6 flex-1 flex flex-col justify-between">
                 <div>

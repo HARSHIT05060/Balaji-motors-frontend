@@ -5,6 +5,7 @@ import { usePathname } from 'next/navigation';
 import { ArrowRight, Handshake, X } from 'lucide-react';
 import { onIntroDone } from '@/lib/intro';
 import { DEALER_APPLIED_KEY, DEALER_PATH, POPUP_DISMISSED_KEY } from '@/lib/dealer';
+import Picture from '@/components/Picture';
 
 const DELAY_MS = 8000; // of visible time after the page (and any intro) is on screen
 const MAX_INTRO_WAIT_MS = 10000; // the intro's own CSS failsafe removes it at 7.4s
@@ -132,7 +133,7 @@ export default function DealerPopup() {
       >
         {/* visual: real Tunwal photograph */}
         <div className="relative h-44 sm:h-auto sm:min-h-[400px] overflow-hidden">
-          <img
+          <Picture sizes="(min-width: 768px) 420px, 92vw"
             src="/assets/lifestyle/tunwal-riders-country-road.webp"
             alt="Riders on Tunwal electric scooters"
             className="absolute inset-0 w-full h-full object-cover"

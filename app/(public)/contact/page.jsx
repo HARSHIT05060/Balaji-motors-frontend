@@ -4,12 +4,12 @@ import { publicApi } from '@/services/publicApi';
 import ContactForm from '@/components/ContactForm';
 import { getWhatsAppUrl } from '@/utils/format';
 import PageHero from '@/components/PageHero';
-import { SHOWROOM_ADDRESS, showroomMapsUrl } from '@/lib/brand';
+import { SHOWROOM_ADDRESS, SHOWROOM_MAPS_EMBED, showroomMapsUrl } from '@/lib/brand';
 
 export const metadata = {
   ...pageMeta({
     title: "Contact Us",
-    description: "Call, WhatsApp or visit Balaji EV Motors in Pandesara, Surat — authorised distributor of Tunwal E-Motors Limited — for prices, test rides, service and battery support.",
+    description: "Visit Balaji EV Motors in Surat — official distributor of Tunwal E-Motors Limited for South Gujarat — for prices, test rides, service and battery support.",
     path: '/contact'
   })
 };
@@ -40,34 +40,44 @@ export default async function ContactPage() {
                 </a>
               </div>
             </div>
-            <div className="flex items-start gap-3.5">
-              <Phone className="w-5 h-5 text-[#F5A900] shrink-0 mt-0.5" />
-              <div>
-                <div className="text-xs uppercase tracking-wider text-white/50 mb-1">Phone</div>
-                <a href={`tel:${(settings.contactPhone || '').replace(/\s+/g, '')}`} className="text-sm hover:text-[#F5A900]">{settings.contactPhone}</a>
+            {settings.contactPhone && (
+              <div className="flex items-start gap-3.5">
+                <Phone className="w-5 h-5 text-[#F5A900] shrink-0 mt-0.5" />
+                <div>
+                  <div className="text-xs uppercase tracking-wider text-white/50 mb-1">Phone</div>
+                  <a href={`tel:${settings.contactPhone.replace(/[^\d+]/g, '')}`} className="text-sm hover:text-[#F5A900]">{settings.contactPhone}</a>
+                </div>
               </div>
-            </div>
-            <div className="flex items-start gap-3.5">
-              <Mail className="w-5 h-5 text-[#F5A900] shrink-0 mt-0.5" />
-              <div>
-                <div className="text-xs uppercase tracking-wider text-white/50 mb-1">Email</div>
-                <a href={`mailto:${settings.contactEmail}`} className="text-sm hover:text-[#F5A900]">{settings.contactEmail}</a>
+            )}
+            {settings.contactEmail && (
+              <div className="flex items-start gap-3.5">
+                <Mail className="w-5 h-5 text-[#F5A900] shrink-0 mt-0.5" />
+                <div>
+                  <div className="text-xs uppercase tracking-wider text-white/50 mb-1">Email</div>
+                  <a href={`mailto:${settings.contactEmail}`} className="text-sm hover:text-[#F5A900]">{settings.contactEmail}</a>
+                </div>
               </div>
-            </div>
-            <div className="flex items-start gap-3.5">
-              <Clock className="w-5 h-5 text-[#F5A900] shrink-0 mt-0.5" />
-              <div>
-                <div className="text-xs uppercase tracking-wider text-white/50 mb-1">Hours</div>
-                <p className="text-sm text-white/90">{settings.workingHours}</p>
+            )}
+            {settings.workingHours && (
+              <div className="flex items-start gap-3.5">
+                <Clock className="w-5 h-5 text-[#F5A900] shrink-0 mt-0.5" />
+                <div>
+                  <div className="text-xs uppercase tracking-wider text-white/50 mb-1">Hours</div>
+                  <p className="text-sm text-white/90">{settings.workingHours}</p>
+                </div>
               </div>
-            </div>
-            <a href={waUrl} target="_blank" rel="noopener noreferrer" className="btn-lime w-full">
-              <MessageCircle className="w-4 h-4" /> Chat on WhatsApp
-            </a>
+            )}
+            {waUrl ? (
+              <a href={waUrl} target="_blank" rel="noopener noreferrer" className="btn-lime w-full">
+                <MessageCircle className="w-4 h-4" /> Chat on WhatsApp
+              </a>
+            ) : (
+              <p className="text-sm text-white/60 border-t border-white/10 pt-5">Send us a message with the form and our team will call you back.</p>
+            )}
           </div>
           <div className="rounded-[24px] overflow-hidden border border-[#101719]/15 h-64">
             <iframe
-              src={settings.googleMapsEmbedUrl || `https://maps.google.com/maps?q=${encodeURIComponent(`Bhagirath Residency, Pandesara, Surat`)}&z=16&output=embed`}
+              src={settings.googleMapsEmbedUrl || SHOWROOM_MAPS_EMBED}
               width="100%"
               height="100%"
               style={{ border: 0 }}

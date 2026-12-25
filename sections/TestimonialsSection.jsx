@@ -1,5 +1,6 @@
 import { Star, Quote } from 'lucide-react';
 import Reveal from '@/components/Reveal';
+import Picture from '@/components/Picture';
 
 export default function TestimonialsSection({ section, testimonials = [] }) {
   if (!testimonials.length) return null;
@@ -41,7 +42,7 @@ export default function TestimonialsSection({ section, testimonials = [] }) {
 
                 <div className="flex items-center gap-3 pt-4 border-t border-[#101719]/10">
                   {t.photo?.url ? (
-                    <img src={t.photo.url} alt={t.customerName} className="w-11 h-11 rounded-full object-cover" />
+                    <Picture sizes="44px" src={t.photo.url} alt={t.customerName} className="w-11 h-11 rounded-full object-cover" />
                   ) : (
                     <div className="w-11 h-11 rounded-full bg-[#101719] text-[#F5A900] font-label font-bold flex items-center justify-center">
                       {(t.customerName || 'C').charAt(0)}

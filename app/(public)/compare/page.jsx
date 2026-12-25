@@ -10,6 +10,7 @@ import { mainImage } from '@/utils/product';
 import ProductStage from '@/components/ProductStage';
 import { cleanName, isVerifiedSpec } from '@/sections/home/homeUtils';
 import PageHero from '@/components/PageHero';
+import Picture from '@/components/Picture';
 
 const MAX = 3;
 const ASK = 'Ask showroom';
@@ -108,7 +109,7 @@ function Picker({ vehicles, exclude, onPick, onClose }) {
               className="w-full flex items-center gap-3 p-2 rounded-xl text-left hover:bg-[#F4F1E9] focus-visible:bg-[#F4F1E9] transition"
             >
               <span className="w-16 h-12 rounded-lg overflow-hidden bg-[#101719] shrink-0">
-                <img src={mainImage(v)} alt="" className="w-full h-full object-contain p-1" />
+                <Picture sizes="96px" src={mainImage(v)} alt="" className="w-full h-full object-contain p-1" />
               </span>
               <span className="min-w-0">
                 <span className="block text-sm font-semibold text-[#101719] truncate">{cleanName(v.name)}</span>
@@ -169,7 +170,7 @@ function Slot({ product, index, vehicles, selected, onAdd, onRemove }) {
         <X className="w-4 h-4" />
       </button>
       <Link href={`/electric-vehicles/${product.slug}`} className="block">
-        <ProductStage src={mainImage(product)} alt={`Tunwal ${cleanName(product.name)}`} tone="light" className="aspect-[4/3]" />
+        <ProductStage src={mainImage(product)} alt={`Tunwal ${cleanName(product.name)}`} tone="light" className="aspect-[4/3]" sizes="(min-width: 1024px) 22vw, 46vw" />
       </Link>
       <div className="p-4 sm:p-5 flex-1 flex flex-col">
         <p className="eyebrow text-[#087B45] mb-1.5">{product.category?.name || 'Electric vehicle'}</p>

@@ -3,17 +3,19 @@ import { useRef } from 'react';
 import { ArrowUpRight, Clock, Mail, MapPin, MessageCircle, Navigation, Phone } from 'lucide-react';
 import { useReveal } from '@/components/motion/useReveal';
 import { getWhatsAppUrl } from '@/utils/format';
+import { showroomMapsUrl } from '@/lib/brand';
+import Picture from '@/components/Picture';
 
 export default function ContactSection({ section = {}, settings = {} }) {
   const root = useRef(null);
   useReveal(root);
   const waUrl = getWhatsAppUrl(settings?.whatsappNumber, settings?.whatsappConfig?.defaultMessage);
-  const mapsUrl = settings.googleMapsLink || (settings.address ? `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${settings.businessName || 'Balaji EV Motors'} ${settings.address}`)}` : '');
+  const mapsUrl = showroomMapsUrl(settings);
   const tel = settings.contactPhone ? `tel:${settings.contactPhone.replace(/\s+/g, '')}` : '';
 
   const tiles = [
     tel && { icon: Phone, label: 'Call the showroom', value: settings.contactPhone, href: tel },
-    { icon: MessageCircle, label: 'WhatsApp', value: 'Chat with an advisor', href: waUrl, external: true },
+    waUrl && { icon: MessageCircle, label: 'WhatsApp', value: 'Chat with an advisor', href: waUrl, external: true },
     settings.contactEmail && { icon: Mail, label: 'Email', value: settings.contactEmail, href: `mailto:${settings.contactEmail}` },
     mapsUrl && { icon: Navigation, label: 'Directions', value: 'Open in Google Maps', href: mapsUrl, external: true }
   ].filter(Boolean);
@@ -67,7 +69,7 @@ export default function ContactSection({ section = {}, settings = {} }) {
               />
             ) : (
               <>
-                <img src="/assets/lifestyle/tunwal-riders-country-road.webp" alt="Riders on Tunwal electric scooters" loading="lazy" className="absolute inset-0 w-full h-full object-cover opacity-75" />
+                <Picture sizes="(min-width: 1024px) 58vw, 100vw" src="/assets/lifestyle/tunwal-riders-country-road.webp" alt="Riders on Tunwal electric scooters" loading="lazy" className="absolute inset-0 w-full h-full object-cover opacity-75" />
                 <div className="absolute inset-0 bg-gradient-to-t from-[#0A0F10] via-[#0A0F10]/40 to-transparent" />
                 <div className="absolute inset-x-0 bottom-0 p-7 sm:p-10 flex flex-col sm:flex-row sm:items-end justify-between gap-5">
                   <p className="display-wide text-2xl sm:text-3xl max-w-sm leading-tight">Find us, park, and ride one today.</p>

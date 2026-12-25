@@ -1,5 +1,5 @@
 'use client';
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import Link from 'next/link';
 import {
   ArrowUpRight, BatteryCharging, Calendar, Check, ChevronRight, Download, Gauge, MessageCircle,
@@ -14,7 +14,7 @@ import EnquiryModal from '@/components/EnquiryModal';
 import { useSite } from '@/context/SiteContext';
 import { useCompare } from '@/context/CompareContext';
 import { formatDate, formatINR, getWhatsAppUrl, getYoutubeEmbedUrl } from '@/utils/format';
-import { configurations, priceFrom, rangeText } from '@/utils/product';
+import { colours, configurations, priceFrom, rangeText } from '@/utils/product';
 
 const UNAVAILABLE = 'Not published by the manufacturer';
 
@@ -47,12 +47,21 @@ export default function ProductDetailClient({ product, related = [] }) {
   const charge = build?.chargingTime || ks.chargingTime;
 
   const images = useMemo(() => [...(product.images || [])].sort((a, b) => (a.sortOrder || 0) - (b.sortOrder || 0)), [product.images]);
-  const views = images.filter((i) => i.type !== 'detail');
+  const finishes = useMemo(() => colours(product), [product]);
+  const [finishIdx, setFinishIdx] = useState(0);
+  const finish = finishes[finishIdx] || null;
+  // a colour picked on a product card arrives as ?colour=<name>
+  useEffect(() => {
+    const want = new URLSearchParams(window.location.search).get('colour');
+    const i = want ? finishes.findIndex((f) => f.name.toLowerCase() === want.toLowerCase()) : -1;
+    if (i > 0) setFinishIdx(i);
+  }, [finishes]);
+  const views = finish?.own ? finish.images : images.filter((i) => i.type !== 'detail');
   const details = images.filter((i) => i.type === 'detail');
 
   const waUrl = getWhatsAppUrl(
     settings?.whatsappNumber,
-    `Hello Balaji EV Motors, I'm interested in the Tunwal ${product.name}${build ? ` (${build.name})` : ''}. Please share the on-road price and availability.`
+    `Hello Balaji EV Motors, I'm interested in the Tunwal ${product.name}${build ? ` (${build.name})` : ''}${finishes.length > 1 && finish ? ` in ${finish.name}` : ''}. Please share the on-road price and availability.`
   );
   const phone = settings?.contactPhone;
 
@@ -116,7 +125,7 @@ export default function ProductDetailClient({ product, related = [] }) {
 
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
             <div className="lg:col-span-7">
-              <ProductGalleryViewer images={views} productName={`Tunwal ${product.name}`} />
+              <ProductGalleryViewer images={views} productName={`Tunwal ${product.name}${finish ? ` in ${finish.name}` : ''}`} />
             </div>
 
             <div className="lg:col-span-5 lg:pt-2">
@@ -134,6 +143,31 @@ export default function ProductDetailClient({ product, related = [] }) {
                 </div>
               ) : (
                 <p className="mt-6 text-sm text-white/60">Call, WhatsApp or visit the showroom for the current price and offers.</p>
+              )}
+
+              {finishes.length > 0 && (
+                <div className="mt-6">
+                  <p className="text-[10px] font-label uppercase tracking-[0.2em] text-white/50 mb-2">
+                    {finishes.length > 1 ? 'Choose colour' : 'Colour'} · <span className="text-white/85">{finish?.name}</span>
+                  </p>
+                  {finishes.length > 1 && (
+                    <div className="flex flex-wrap gap-2" role="radiogroup" aria-label="Choose a colour">
+                      {finishes.map((c, i) => (
+                        <button
+                          key={c.id}
+                          type="button"
+                          role="radio"
+                          aria-checked={i === finishIdx}
+                          onClick={() => setFinishIdx(i)}
+                          className={`inline-flex items-center gap-2.5 rounded-full border pl-1.5 pr-4 py-1.5 text-sm transition ${i === finishIdx ? 'border-[#F5A900] bg-[#F5A900]/10' : 'border-white/12 hover:border-white/30'}`}
+                        >
+                          <span className="w-7 h-7 rounded-full border border-white/25 shadow-inner" style={{ background: c.hex }} aria-hidden="true" />
+                          {c.name}
+                        </button>
+                      ))}
+                    </div>
+                  )}
+                </div>
               )}
 
               {builds.length > 1 && (
@@ -174,7 +208,7 @@ export default function ProductDetailClient({ product, related = [] }) {
                 <Link href={`/book-test-ride?vehicle=${product.slug}`} className="btn-outline-light !py-3.5"><Calendar className="w-4 h-4" /> Book a test ride</Link>
               </div>
               <div className="flex flex-wrap gap-x-5 gap-y-2 mt-4 text-[13px]">
-                <a href={waUrl} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 text-white/70 hover:text-white"><MessageCircle className="w-4 h-4 text-[#25D366]" /> WhatsApp us</a>
+                {waUrl && <a href={waUrl} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 text-white/70 hover:text-white"><MessageCircle className="w-4 h-4 text-[#25D366]" /> WhatsApp us</a>}
                 {phone && <a href={`tel:${String(phone).replace(/[^\d+]/g, '')}`} className="inline-flex items-center gap-1.5 text-white/70 hover:text-white"><Phone className="w-4 h-4" /> Call showroom</a>}
                 <button type="button" onClick={() => compare?.toggleCompare(product.slug)} className="inline-flex items-center gap-1.5 text-white/70 hover:text-white">
                   <Scale className="w-4 h-4" /> {compare?.isCompared(product.slug) ? 'Added to compare' : 'Compare'}
@@ -183,7 +217,7 @@ export default function ProductDetailClient({ product, related = [] }) {
 
               <p className="flex items-start gap-2 mt-6 pt-5 border-t border-white/10 text-xs text-white/50">
                 <Store className="w-4 h-4 shrink-0 text-[#087B45]" />
-                Sold, registered for warranty and serviced by Balaji EV Motors — authorised distributor of Tunwal E-Motors Limited.
+                Sold, registered for warranty and serviced by Balaji EV Motors — official distributor of Tunwal E-Motors Limited for South Gujarat.
               </p>
             </div>
           </div>
@@ -214,7 +248,7 @@ export default function ProductDetailClient({ product, related = [] }) {
             <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
               {details.map((d) => (
                 <figure key={d.url}>
-                  <ProductStage src={d.url} alt={d.alt} tone="light" className="aspect-[4/3] rounded-[20px]" pad="p-[6%]" />
+                  <ProductStage src={d.url} alt={d.alt} tone="light" className="aspect-[4/3] rounded-[20px]" pad="p-[6%]" sizes="(min-width: 768px) 24vw, 46vw" />
                   <figcaption className="text-xs text-[#5E6466] mt-2 first-letter:uppercase">{(d.alt || '').split('— ')[1] || ''}</figcaption>
                 </figure>
               ))}
@@ -362,7 +396,7 @@ export default function ProductDetailClient({ product, related = [] }) {
         )}
         <aside className={`${product.faqs?.length ? 'lg:col-span-5' : 'lg:col-span-12'}`}>
           <div className="lg:sticky lg:top-28 rounded-[28px] bg-[#101719] text-white overflow-hidden">
-            <ProductStage src={views[0]?.url} alt={`Tunwal ${product.name}`} className="h-48" pad="p-[5%]" />
+            <ProductStage src={views[0]?.url} alt={`Tunwal ${product.name}`} className="h-48" pad="p-[5%]" sizes="(min-width: 1024px) 34vw, 92vw" />
             <div className="p-7">
               <p className="eyebrow text-[#F5A900] mb-2">Enquire</p>
               <h3 className="display-wide text-2xl">Interested in the {product.name}?</h3>
@@ -370,7 +404,7 @@ export default function ProductDetailClient({ product, related = [] }) {
               <div className="grid gap-2.5 mt-6">
                 <button type="button" onClick={() => setEnquire('best_price')} className="btn-lime !py-3.5">Get best price <ArrowUpRight className="w-4 h-4" /></button>
                 <button type="button" onClick={() => setEnquire('callback')} className="btn-outline-light !py-3.5">Request a callback</button>
-                <a href={waUrl} target="_blank" rel="noopener noreferrer" className="btn-outline-light !py-3.5"><MessageCircle className="w-4 h-4" /> WhatsApp</a>
+                {waUrl && <a href={waUrl} target="_blank" rel="noopener noreferrer" className="btn-outline-light !py-3.5"><MessageCircle className="w-4 h-4" /> WhatsApp</a>}
               </div>
             </div>
           </div>
@@ -395,7 +429,7 @@ export default function ProductDetailClient({ product, related = [] }) {
         open={!!enquire}
         intent={enquire || 'best_price'}
         product={product}
-        configuration={build?.name || ''}
+        configuration={[build?.name, finishes.length > 1 && finish ? `Colour: ${finish.name}` : ''].filter(Boolean).join(' · ')}
         source="product_page"
         onClose={() => setEnquire(null)}
       />

@@ -6,6 +6,7 @@ import { useToast } from '@/context/ToastContext';
 import { useReveal } from '@/components/motion/useReveal';
 import { getWhatsAppUrl } from '@/utils/format';
 import { cleanName } from './homeUtils';
+import Picture from '@/components/Picture';
 
 const EMPTY = { name: '', phone: '', product: '', city: '', preferredDate: '', website: '' };
 
@@ -51,7 +52,7 @@ export default function BookRideSection({ products = [], settings = {} }) {
   return (
     <section ref={root} id="book-test-ride" className="relative z-10 -mt-10 rounded-t-[40px] sm:rounded-t-[64px] bg-[#0A0F10] text-white pt-24 sm:pt-32 pb-20 overflow-hidden">
       <div aria-hidden="true" className="absolute right-0 top-0 w-[60vw] h-full pointer-events-none">
-        <img src="/assets/products/storm-xl/storm-xl-studio.webp" alt="" loading="lazy" className="absolute inset-0 w-full h-full object-contain object-right-bottom p-[6%] opacity-30 [mask-image:linear-gradient(90deg,transparent,#000_45%)]" />
+        <Picture sizes="(min-width: 1024px) 50vw, 100vw" src="/assets/products/storm-xl/storm-xl-studio.webp" alt="" loading="lazy" className="absolute inset-0 w-full h-full object-contain object-right-bottom p-[6%] opacity-30 [mask-image:linear-gradient(90deg,transparent,#000_45%)]" />
       </div>
       <div aria-hidden="true" className="absolute left-0 bottom-0 w-[40vw] h-[40vw] rounded-full bg-[#F5A900]/[0.07] blur-[140px]" />
 
@@ -65,9 +66,11 @@ export default function BookRideSection({ products = [], settings = {} }) {
           <p data-reveal="up" className="text-[14px] text-white/65 leading-relaxed max-w-md mb-8">
             Pick a model and a date. Our advisor will call to confirm your slot — no obligation, no pressure.
           </p>
-          <a data-reveal="up" data-magnetic href={waUrl} target="_blank" rel="noopener noreferrer" className="btn-outline-light !py-3.5 !px-6">
-            <MessageCircle className="w-4 h-4 text-[#25D366]" /> Prefer WhatsApp? Message us
-          </a>
+          {waUrl && (
+            <a data-reveal="up" data-magnetic href={waUrl} target="_blank" rel="noopener noreferrer" className="btn-outline-light !py-3.5 !px-6">
+              <MessageCircle className="w-4 h-4 text-[#25D366]" /> Prefer WhatsApp? Message us
+            </a>
+          )}
         </div>
 
         <div data-reveal="up" className="lg:col-span-6 lg:col-start-7">

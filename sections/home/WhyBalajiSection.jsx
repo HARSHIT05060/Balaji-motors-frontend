@@ -3,6 +3,7 @@ import { useRef } from 'react';
 import Link from 'next/link';
 import { ArrowUpRight, BatteryCharging, Calculator, Calendar, Compass, ShieldCheck, Users, Wrench } from 'lucide-react';
 import { useReveal } from '@/components/motion/useReveal';
+import Picture from '@/components/Picture';
 
 const ICONS = { compass: Compass, users: Users, calendar: Calendar, wrench: Wrench, 'battery-charging': BatteryCharging, 'shield-check': ShieldCheck };
 
@@ -39,7 +40,7 @@ export default function WhyBalajiSection({ section = {}, features = [] }) {
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
           {/* showroom image tile */}
           <div data-reveal="clip" className="relative md:col-span-2 lg:row-span-2 min-h-[380px] rounded-[28px] overflow-hidden">
-            <img src="/assets/lifestyle/tunwal-riders-monsoon.webp" alt="Riders on Tunwal electric scooters" loading="lazy" className="absolute inset-0 w-full h-full object-cover" />
+            <Picture sizes="(min-width: 1024px) 50vw, 100vw" src="/assets/lifestyle/tunwal-riders-monsoon.webp" alt="Riders on Tunwal electric scooters" loading="lazy" className="absolute inset-0 w-full h-full object-cover" />
             <div className="absolute inset-0 bg-gradient-to-t from-[#0A0F10] via-[#0A0F10]/30 to-transparent" />
             <div className="absolute bottom-0 inset-x-0 p-7 sm:p-9">
               <p className="font-label text-[11px] uppercase tracking-[0.22em] text-[#F5A900] mb-3">Customer-first</p>

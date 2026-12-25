@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { ArrowUpRight, BatteryCharging, Calendar, CheckCircle2, Compass, MessageCircle, ShieldCheck, Users, Wrench, Zap } from 'lucide-react';
 import PageHero from '@/components/PageHero';
+import Picture from '@/components/Picture';
 
 const ICONS = { compass: Compass, users: Users, calendar: Calendar, wrench: Wrench, 'battery-charging': BatteryCharging, 'shield-check': ShieldCheck, zap: Zap };
 
@@ -99,7 +100,7 @@ export function CmsSection({ sec }) {
     return (
       <section className="grid lg:grid-cols-2 gap-8 lg:gap-14 items-center">
         <div className="rounded-[28px] overflow-hidden aspect-[4/3] bg-[#101719]">
-          <img src={sec.image.url} alt={sec.image.alt || sec.heading || ''} className="w-full h-full object-cover" loading="lazy" />
+          <Picture src={sec.image.url} alt={sec.image.alt || sec.heading || ''} className="w-full h-full object-cover" loading="lazy" />
         </div>
         <div>
           {head}

@@ -6,6 +6,7 @@ import { useReveal } from '@/components/motion/useReveal';
 import LightboxModal from '@/components/LightboxModal';
 import { getYoutubeEmbedUrl } from '@/utils/format';
 import { isCutout, mainImage } from '@/utils/product';
+import Picture from '@/components/Picture';
 
 // Showroom floor line-up: centre model largest, the rest stepping back to each side.
 const SLOTS = [
@@ -67,7 +68,7 @@ export default function ShowroomSection({ section = {}, gallery = [], settings =
           ) : (
             <>
               {section.image?.url ? (
-                <img src={section.image.url} alt={section.image.alt || 'Inside the Balaji EV Motors showroom'} loading="lazy" className="absolute inset-0 w-full h-full object-cover" />
+                <Picture src={section.image.url} alt={section.image.alt || 'Inside the Balaji EV Motors showroom'} loading="lazy" sizes="(min-width: 1400px) 1340px, 96vw" className="absolute inset-0 w-full h-full object-cover" />
               ) : (
                 // Until showroom photographs are added in Admin, the range itself is staged.
                 <div aria-label="The Tunwal range" role="img" className="absolute inset-0 bg-[radial-gradient(70%_60%_at_50%_45%,#1D2B28_0%,#0C1315_55%,#070B0C_100%)]">
@@ -77,11 +78,12 @@ export default function ShowroomSection({ section = {}, gallery = [], settings =
                     {vehicles.filter((v) => mainImage(v)).slice(0, 5).map((v, i) => {
                       const slot = SLOTS[[0, 1, 2, 3, 4][i]];
                       return (
-                        <img
+                        <Picture
                           key={v.slug}
                           src={mainImage(v)}
                           alt=""
                           loading="lazy"
+                          sizes="(min-width: 768px) 32vw, 42vw"
                           className={`absolute bottom-0 h-full object-contain object-bottom drop-shadow-[0_24px_30px_rgba(0,0,0,0.6)] ${i > 2 ? 'hidden md:block' : ''}`}
                           style={{ left: slot.left, width: slot.w, zIndex: slot.z, height: `${slot.s * 100}%`, filter: i ? `brightness(${slot.s})` : undefined }}
                         />
@@ -125,12 +127,12 @@ export default function ShowroomSection({ section = {}, gallery = [], settings =
                 {isCutout(g.image.url) ? (
                   <>
                     <span aria-hidden="true" className="absolute inset-0 bg-[radial-gradient(80%_60%_at_50%_40%,#FBF9F4_0%,#E4DED0_100%)]" />
-                    <img src={g.image.url} alt={g.image.alt || g.title || ''} loading="lazy" draggable="false" className="absolute inset-x-[8%] top-[8%] bottom-[30%] w-[84%] h-[62%] object-contain object-bottom transition-transform duration-[1.2s] ease-[cubic-bezier(.22,1,.36,1)] group-hover:scale-[1.06]" />
+                    <Picture src={g.image.url} alt={g.image.alt || g.title || ''} loading="lazy" draggable="false" sizes="(min-width: 1024px) 22vw, (min-width: 640px) 34vw, 62vw" className="absolute inset-x-[8%] top-[8%] bottom-[30%] w-[84%] h-[62%] object-contain object-bottom transition-transform duration-[1.2s] ease-[cubic-bezier(.22,1,.36,1)] group-hover:scale-[1.06]" />
                     <div className="absolute inset-0 bg-gradient-to-t from-[#0A0F10]/90 via-[#0A0F10]/10 via-35% to-transparent to-50%" />
                   </>
                 ) : (
                   <>
-                    <img src={g.image.url} alt={g.image.alt || g.title || ''} loading="lazy" draggable="false" className="absolute inset-0 w-full h-full object-cover transition-transform duration-[1.2s] ease-[cubic-bezier(.22,1,.36,1)] group-hover:scale-[1.07]" />
+                    <Picture src={g.image.url} alt={g.image.alt || g.title || ''} loading="lazy" draggable="false" sizes="(min-width: 1024px) 26vw, (min-width: 640px) 40vw, 72vw" className="absolute inset-0 w-full h-full object-cover transition-transform duration-[1.2s] ease-[cubic-bezier(.22,1,.36,1)] group-hover:scale-[1.07]" />
                     <div className="absolute inset-0 bg-gradient-to-t from-[#0A0F10]/85 via-transparent to-transparent" />
                   </>
                 )}

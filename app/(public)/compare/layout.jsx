@@ -2,7 +2,7 @@ import { pageMeta } from '@/lib/seo';
 
 export const metadata = pageMeta({
   title: 'Compare Tunwal Electric Vehicles',
-  description: 'Compare up to four Tunwal electric scooters, three-wheelers and utility EVs side by side: claimed range, top speed, battery, charging time and load.',
+  description: 'Compare up to four Tunwal electric scooters and three-wheelers side by side: claimed range, top speed, battery, charging time and load.',
   path: '/compare'
 });
 

@@ -2,6 +2,7 @@
 import { useRef } from 'react';
 import { BatteryCharging, IndianRupee, Leaf, Sparkles, Wrench } from 'lucide-react';
 import { useReveal } from '@/components/motion/useReveal';
+import Picture from '@/components/Picture';
 
 // General, non-numeric benefits of electric two-wheelers — no product claims.
 const REASONS = [
@@ -27,7 +28,7 @@ export default function WhyElectricSection() {
               Electric two-wheelers have changed what a daily commute can feel like. Here is what riders notice first.
             </p>
             <div data-reveal="circle" className="relative aspect-[4/3] rounded-[28px] overflow-hidden bg-[#101719] hidden sm:block">
-              <img src="/assets/lifestyle/tunwal-rider-home.webp" alt="Rider with a Tunwal electric scooter at home" loading="lazy" className="absolute inset-0 w-full h-full object-cover" />
+              <Picture sizes="(min-width: 1024px) 40vw, 100vw" src="/assets/lifestyle/tunwal-rider-home.webp" alt="Rider with a Tunwal electric scooter at home" loading="lazy" className="absolute inset-0 w-full h-full object-cover" />
               <div className="absolute inset-0 bg-gradient-to-t from-[#0A0F10]/60 to-transparent" />
               <span className="absolute left-5 bottom-5 font-label text-[11px] uppercase tracking-[0.22em] text-white/80">Charge at home</span>
             </div>

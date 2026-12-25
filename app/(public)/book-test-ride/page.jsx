@@ -1,11 +1,12 @@
 import { publicApi } from '@/services/publicApi';
 import { pageMeta } from '@/lib/seo';
 import TestRideForm from '@/components/TestRideForm';
+import Picture from '@/components/Picture';
 
 export const metadata = {
   ...pageMeta({
     title: "Book a Test Ride",
-    description: "Book a free test ride of any Tunwal electric scooter, three-wheeler or utility EV at Balaji EV Motors. Pick a model and a time — an advisor confirms by phone.",
+    description: "Book a free test ride of any Tunwal electric scooter or three-wheeler at Balaji EV Motors. Pick a model and a time — an advisor confirms by phone.",
     path: '/book-test-ride'
   })
 };
@@ -30,7 +31,7 @@ export default async function BookTestRidePage({ searchParams }) {
             Feel the silent torque, evaluate seating comfort, inspect colour finishes in daylight, and get honest charging guidance from our showroom specialists.
           </p>
           <div className="rounded-[26px] overflow-hidden border border-white/10 aspect-[4/3]">
-            <img src="/assets/lifestyle/tunwal-rider-highway.webp" alt="Rider on a Tunwal electric scooter" className="w-full h-full object-cover" />
+            <Picture src="/assets/lifestyle/tunwal-rider-highway.webp" alt="Rider on a Tunwal electric scooter" className="w-full h-full object-cover" />
           </div>
         </div>
         <div className="lg:col-span-7">

@@ -3,6 +3,7 @@ import { useEffect, useRef } from 'react';
 import Link from 'next/link';
 import { ArrowUpRight, ChevronLeft, ChevronRight, X } from 'lucide-react';
 import { isCutout } from '@/utils/product';
+import Picture from '@/components/Picture';
 
 export default function LightboxModal({ images = [], index = 0, onClose, onNavigate }) {
   useEffect(() => {
@@ -70,10 +71,10 @@ export default function LightboxModal({ images = [], index = 0, onClose, onNavig
       <div className="max-w-5xl w-full text-center" onClick={(e) => e.stopPropagation()}>
         {cut ? (
           <div className="inline-flex max-w-full rounded-2xl sm:rounded-3xl bg-[radial-gradient(80%_70%_at_50%_42%,#FBF9F4_0%,#E9E4D8_100%)] p-5 sm:p-10 shadow-2xl">
-            <img src={current.url} alt={current.alt || current.title || 'Preview'} className="max-h-[62vh] sm:max-h-[70vh] w-auto max-w-full mx-auto object-contain" />
+            <Picture src={current.url} alt={current.alt || current.title || 'Preview'} className="max-h-[62vh] sm:max-h-[70vh] w-auto max-w-full mx-auto object-contain" />
           </div>
         ) : (
-          <img
+          <Picture
             src={current.url}
             alt={current.alt || current.title || 'Preview'}
             className="max-h-[72vh] sm:max-h-[80vh] w-auto max-w-full mx-auto rounded-2xl object-contain shadow-2xl"
