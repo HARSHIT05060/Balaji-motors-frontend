@@ -248,7 +248,7 @@ export default function ProductDetailClient({ product, related = [] }) {
             <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
               {details.map((d) => (
                 <figure key={d.url}>
-                  <ProductStage src={d.url} alt={d.alt} tone="light" className="aspect-[4/3] rounded-[20px]" pad="p-[6%]" />
+                  <ProductStage src={d.url} alt={d.alt} tone="light" className="aspect-[4/3] rounded-[20px]" pad="p-[6%]" sizes="(min-width: 768px) 24vw, 46vw" />
                   <figcaption className="text-xs text-[#5E6466] mt-2 first-letter:uppercase">{(d.alt || '').split('— ')[1] || ''}</figcaption>
                 </figure>
               ))}
@@ -396,7 +396,7 @@ export default function ProductDetailClient({ product, related = [] }) {
         )}
         <aside className={`${product.faqs?.length ? 'lg:col-span-5' : 'lg:col-span-12'}`}>
           <div className="lg:sticky lg:top-28 rounded-[28px] bg-[#101719] text-white overflow-hidden">
-            <ProductStage src={views[0]?.url} alt={`Tunwal ${product.name}`} className="h-48" pad="p-[5%]" />
+            <ProductStage src={views[0]?.url} alt={`Tunwal ${product.name}`} className="h-48" pad="p-[5%]" sizes="(min-width: 1024px) 34vw, 92vw" />
             <div className="p-7">
               <p className="eyebrow text-[#F5A900] mb-2">Enquire</p>
               <h3 className="display-wide text-2xl">Interested in the {product.name}?</h3>

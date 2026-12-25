@@ -2,6 +2,7 @@
 import { useState } from 'react';
 import { Minus, Plus } from 'lucide-react';
 import Reveal from '@/components/Reveal';
+import Picture from '@/components/Picture';
 
 export default function FaqSection({ section, faqs = [] }) {
   const [openIdx, setOpenIdx] = useState(0);
@@ -18,7 +19,7 @@ export default function FaqSection({ section, faqs = [] }) {
             </h2>
             {section.subtitle && <p className="text-sm sm:text-base text-[#5C6661] leading-relaxed">{section.subtitle}</p>}
             <div className="rounded-[28px] overflow-hidden border border-[#101719]/10 aspect-[4/3] bg-[#EAE4D6] shadow-md">
-              <img
+              <Picture sizes="(min-width: 1024px) 40vw, 100vw"
                 src={section.image?.url || '/assets/lifestyle/tunwal-rider-rain.webp'}
                 alt={section.image?.alt || 'Rider on a Tunwal electric scooter'}
                 className="w-full h-full object-cover"

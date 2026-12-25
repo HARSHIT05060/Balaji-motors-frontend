@@ -4,6 +4,7 @@ import { ArrowUpRight, BatteryCharging, Bike, Clock, MapPin, Phone, Wrench, Zap 
 import { publicApi } from '@/services/publicApi';
 import PageHero from '@/components/PageHero';
 import { CmsSection, RichText } from '@/components/DynamicCmsPage';
+import Picture from '@/components/Picture';
 
 export const metadata = {
   ...pageMeta({
@@ -70,7 +71,7 @@ export default async function AboutPage() {
           <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
             {LINES.map(({ icon: Icon, title, text, href, img }) => (
               <Link key={title} href={href} className="group relative overflow-hidden rounded-[24px] border border-white/10 bg-white/[0.03] min-h-[340px] flex flex-col justify-end p-6">
-                <img src={img} alt="" loading="lazy" className="absolute inset-0 w-full h-full object-cover opacity-45 transition duration-700 group-hover:scale-105 group-hover:opacity-60" />
+                <Picture sizes="(min-width: 1024px) 33vw, 100vw" src={img} alt="" loading="lazy" className="absolute inset-0 w-full h-full object-cover opacity-45 transition duration-700 group-hover:scale-105 group-hover:opacity-60" />
                 <div className="absolute inset-0 bg-gradient-to-t from-[#0A0F10] via-[#0A0F10]/70 to-transparent" />
                 <div className="relative">
                   <span className="mb-4 inline-flex w-11 h-11 rounded-2xl bg-[#F5A900] text-[#101719] items-center justify-center">
@@ -139,7 +140,7 @@ export default async function AboutPage() {
             </div>
           </div>
           <div className="relative min-h-[280px]">
-            <img src="/assets/lifestyle/tunwal-rider-highway.webp" alt="Rider on a Tunwal electric scooter" loading="lazy" className="absolute inset-0 w-full h-full object-cover" />
+            <Picture sizes="(min-width: 1024px) 50vw, 100vw" src="/assets/lifestyle/tunwal-rider-highway.webp" alt="Rider on a Tunwal electric scooter" loading="lazy" className="absolute inset-0 w-full h-full object-cover" />
           </div>
         </div>
       </section>

@@ -3,6 +3,7 @@ import { useRef, useState } from 'react';
 import { gsap, useGSAP } from '@/lib/gsap';
 import { setIntroState } from '@/lib/intro';
 import ScooterArt, { SCOOTER_VIEWBOX, SCOOTER_WHEELS, UNDRAWN } from './ScooterArt';
+import Picture from '@/components/Picture';
 
 // Scooter width on screen; the SVG adds a reflection band (260 units) below the ground line.
 const STAGE_W = 'min(86vw, 78vh, 760px)';
@@ -264,7 +265,7 @@ export default function IntroLoader() {
       />
 
       {/* brand */}
-      <img
+      <Picture sizes="90px"
         src="/images/brand/emblem-dark.png"
         alt=""
         width="360"

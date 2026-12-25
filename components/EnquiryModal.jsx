@@ -78,7 +78,7 @@ export default function EnquiryModal({ open, onClose, product = null, variant = 
         </button>
 
         {product && (
-          <ProductStage src={mainImage(product)} alt={`Tunwal ${product.name}`} tone="light" className="h-36 sm:h-44 rounded-t-[28px]" pad="p-[4%]" />
+          <ProductStage src={mainImage(product)} alt={`Tunwal ${product.name}`} tone="light" className="h-36 sm:h-44 rounded-t-[28px]" pad="p-[4%]" sizes="(min-width: 640px) 520px, 92vw" />
         )}
 
         <div className="p-6 sm:p-8">

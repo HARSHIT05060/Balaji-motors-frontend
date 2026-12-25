@@ -54,6 +54,7 @@ export default function RangeSection({ section = {}, categories = [], vehicles =
                   src={img}
                   alt={cat.image?.alt || cat.name}
                   className="absolute inset-0"
+                  sizes="(min-width: 768px) 55vw, 92vw"
                   pad={idx === 0 ? 'px-[8%] pt-[16%] pb-[22%]' : 'pl-[42%] pr-[4%] pt-[12%] pb-[12%]'}
                   imgClassName="transition-transform duration-[1.2s] ease-[cubic-bezier(.22,1,.36,1)] group-hover:scale-[1.05]"
                 />

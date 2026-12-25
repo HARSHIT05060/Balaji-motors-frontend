@@ -4,6 +4,7 @@ import { ArrowUpRight, Clock, Mail, MapPin, MessageCircle, Navigation, Phone } f
 import { useReveal } from '@/components/motion/useReveal';
 import { getWhatsAppUrl } from '@/utils/format';
 import { showroomMapsUrl } from '@/lib/brand';
+import Picture from '@/components/Picture';
 
 export default function ContactSection({ section = {}, settings = {} }) {
   const root = useRef(null);
@@ -68,7 +69,7 @@ export default function ContactSection({ section = {}, settings = {} }) {
               />
             ) : (
               <>
-                <img src="/assets/lifestyle/tunwal-riders-country-road.webp" alt="Riders on Tunwal electric scooters" loading="lazy" className="absolute inset-0 w-full h-full object-cover opacity-75" />
+                <Picture sizes="(min-width: 1024px) 58vw, 100vw" src="/assets/lifestyle/tunwal-riders-country-road.webp" alt="Riders on Tunwal electric scooters" loading="lazy" className="absolute inset-0 w-full h-full object-cover opacity-75" />
                 <div className="absolute inset-0 bg-gradient-to-t from-[#0A0F10] via-[#0A0F10]/40 to-transparent" />
                 <div className="absolute inset-x-0 bottom-0 p-7 sm:p-10 flex flex-col sm:flex-row sm:items-end justify-between gap-5">
                   <p className="display-wide text-2xl sm:text-3xl max-w-sm leading-tight">Find us, park, and ride one today.</p>

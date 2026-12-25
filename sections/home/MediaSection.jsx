@@ -5,6 +5,7 @@ import { ArrowUpRight, Expand, Instagram, Play } from 'lucide-react';
 import { useReveal } from '@/components/motion/useReveal';
 import LightboxModal from '@/components/LightboxModal';
 import { PHOTOS, TUNWAL_INSTAGRAM, VIDEOS } from '@/lib/media';
+import Picture from '@/components/Picture';
 
 /**
  * Photos & videos from the showroom and Tunwal's films. Replaced the "Technology &
@@ -26,16 +27,19 @@ function VideoCard({ video, className = '' }) {
       {playing ? (
         <video
           ref={ref}
-          src={video.src}
           poster={video.poster}
           controls
           playsInline
           preload="metadata"
           className="absolute inset-0 w-full h-full object-cover bg-black"
-        />
+        >
+          {/* AV1 (about half the size) where supported, H.264 everywhere else */}
+          {video.av1 && <source src={video.av1} type='video/webm; codecs="av01.0.05M.08, opus"' />}
+          <source src={video.src} type="video/mp4" />
+        </video>
       ) : (
         <button type="button" onClick={play} className="absolute inset-0 w-full h-full text-left" aria-label={`Play video: ${video.title}`}>
-          <img src={video.poster} alt="" loading="lazy" className="absolute inset-0 w-full h-full object-cover transition-transform duration-[1.2s] ease-[cubic-bezier(.22,1,.36,1)] group-hover:scale-[1.05]" />
+          <Picture src={video.poster} alt="" loading="lazy" sizes={portrait ? '(min-width: 768px) 34vw, 92vw' : '(min-width: 768px) 62vw, 92vw'} className="absolute inset-0 w-full h-full object-cover transition-transform duration-[1.2s] ease-[cubic-bezier(.22,1,.36,1)] group-hover:scale-[1.05]" />
           <span className="absolute inset-0 bg-gradient-to-t from-[#0A0F10]/90 via-[#0A0F10]/10 to-transparent" />
           <span className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-16 h-16 sm:w-20 sm:h-20 rounded-full bg-[#F5A900] text-[#101719] flex items-center justify-center shadow-[0_12px_40px_rgba(0,0,0,0.45)] transition-transform duration-500 group-hover:scale-110">
             <Play className="w-6 h-6 sm:w-7 sm:h-7 ml-1" fill="currentColor" />
@@ -102,7 +106,7 @@ export default function MediaSection({ section = {} }) {
                   className="group relative aspect-[4/3] rounded-[22px] overflow-hidden bg-[#121A1C] text-left"
                   aria-label={`Open photo: ${p.title}`}
                 >
-                  <img src={p.url} alt={p.alt} loading="lazy" className="absolute inset-0 w-full h-full object-cover transition-transform duration-[1.2s] ease-[cubic-bezier(.22,1,.36,1)] group-hover:scale-[1.07]" />
+                  <Picture src={p.url} alt={p.alt} loading="lazy" sizes="(min-width: 1024px) 20vw, (min-width: 768px) 28vw, 46vw" className="absolute inset-0 w-full h-full object-cover transition-transform duration-[1.2s] ease-[cubic-bezier(.22,1,.36,1)] group-hover:scale-[1.07]" />
                   <span className="absolute inset-0 bg-gradient-to-t from-[#0A0F10]/85 via-transparent to-transparent" />
                   <span className="absolute inset-x-0 bottom-0 p-3.5 sm:p-4 flex items-end justify-between gap-2">
                     <span>

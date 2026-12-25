@@ -35,6 +35,7 @@ export default function ProductCard({ product, dark = false, onEnquire, priority
           alt={`Tunwal ${product.name}${picked ? ` in ${picked.name}` : ''}`}
           tone={dark ? 'dark' : 'light'}
           priority={priority}
+          sizes="(min-width: 1024px) 30vw, (min-width: 640px) 46vw, 92vw"
           className="aspect-[4/3]"
           imgClassName="transition-transform duration-700 ease-[cubic-bezier(.22,1,.36,1)] group-hover:scale-[1.045]"
         >

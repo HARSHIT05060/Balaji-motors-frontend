@@ -5,6 +5,7 @@ import { ArrowUpRight, ChevronDown, Expand } from 'lucide-react';
 import LightboxModal from '@/components/LightboxModal';
 import Reveal from '@/components/Reveal';
 import { isCutout } from '@/utils/product';
+import Picture from '@/components/Picture';
 
 // Category order and the names visitors see. Categories with no photos are not shown.
 const CATS = [
@@ -82,13 +83,14 @@ function Tile({ g, onOpen, delay }) {
         >
           {cut && <span aria-hidden="true" className="block" style={{ paddingTop: `${stageRatio(g) * 100}%` }} />}
           {cut && !detail && <span aria-hidden="true" className="absolute left-1/2 -translate-x-1/2 bottom-[6%] w-[62%] h-[5%] rounded-[50%] bg-black/20 blur-md" />}
-          <img
+          <Picture
             src={url}
             alt={g.image?.alt || g.title}
             width={w || undefined}
             height={h || undefined}
             loading="lazy"
             decoding="async"
+            sizes="(min-width: 1024px) 32vw, (min-width: 640px) 48vw, 92vw"
             className={`block transition-transform duration-[900ms] ease-[cubic-bezier(.22,1,.36,1)] group-hover:scale-[1.045] ${cut ? `absolute w-auto h-auto max-w-[84%] max-h-[80%] m-auto inset-0 object-contain ${detail ? 'drop-shadow-[0_18px_24px_rgba(0,0,0,0.5)]' : 'translate-y-[2%]'}` : 'relative w-full h-auto'}`}
           />
           <span className="absolute top-2.5 right-2.5 sm:top-3 sm:right-3 w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-[#0A0F10]/55 text-white backdrop-blur-md flex items-center justify-center opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100 transition">

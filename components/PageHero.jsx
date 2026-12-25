@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import { ChevronRight } from 'lucide-react';
+import Picture from '@/components/Picture';
 
 /**
  * Shared dark page header for inner pages. Sits under the transparent site
@@ -10,7 +11,7 @@ export default function PageHero({ eyebrow, title, subtitle, image, imageAlt = '
     <section className="relative overflow-hidden bg-[#0A0F10] text-white pt-[calc(7rem+var(--bev-bar))] sm:pt-[calc(8rem+var(--bev-bar))] pb-16 sm:pb-20">
       {image ? (
         <>
-          <img src={image} alt={imageAlt} className="absolute inset-0 w-full h-full object-cover opacity-40" />
+          <Picture src={image} alt={imageAlt} className="absolute inset-0 w-full h-full object-cover opacity-40" />
           <div className="absolute inset-0 bg-gradient-to-r from-[#0A0F10] via-[#0A0F10]/85 to-[#0A0F10]/30" />
         </>
       ) : (

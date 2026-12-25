@@ -3,6 +3,7 @@ import { notFound } from 'next/navigation';
 import { ArrowLeft } from 'lucide-react';
 import { publicApi } from '@/services/publicApi';
 import { formatDate } from '@/utils/format';
+import Picture from '@/components/Picture';
 
 
 export default async function BlogDetailPage({ params }) {
@@ -32,7 +33,7 @@ export default async function BlogDetailPage({ params }) {
       <div className="max-w-4xl mx-auto px-5 sm:px-8 py-12">
         {blog.featuredImage?.url && (
           <div className="rounded-[28px] overflow-hidden mb-10 aspect-[16/9] bg-[#101719] shadow-lg">
-            <img src={blog.featuredImage.url} alt={blog.title} className="w-full h-full object-cover" />
+            <Picture src={blog.featuredImage.url} alt={blog.title} className="w-full h-full object-cover" />
           </div>
         )}
         <div className="rounded-[28px] bg-white border border-[#101719]/10 p-7 sm:p-12 text-[#2E3934] text-base leading-relaxed whitespace-pre-line">

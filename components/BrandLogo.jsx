@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import Picture from '@/components/Picture';
 
 /**
  * Balaji EV Motors lockup: the official "B" emblem (bolt + wheel) with a
@@ -12,10 +13,10 @@ export default function BrandLogo({ logoUrl = '', businessName = 'Balaji EV Moto
   const emblemH = size === 'lg' ? 'h-12 md:h-14' : 'h-9 md:h-10';
 
   const content = logoUrl ? (
-    <img src={logoUrl} alt={businessName} className="h-10 md:h-11 w-auto object-contain" />
+    <Picture sizes="160px" src={logoUrl} alt={businessName} className="h-10 md:h-11 w-auto object-contain" />
   ) : (
     <span className="inline-flex items-center gap-2.5 select-none">
-      <img
+      <Picture sizes="120px"
         src={onDark ? '/images/brand/emblem-dark.png' : '/images/brand/emblem.png'}
         alt=""
         width="360"

@@ -7,6 +7,7 @@ import ContactForm from '@/components/ContactForm';
 import ProductCard from '@/components/ProductCard';
 import { getWhatsAppUrl } from '@/utils/format';
 import { PART_COUNT, PART_GROUPS, partImage } from '@/lib/parts';
+import Picture from '@/components/Picture';
 
 export const metadata = {
   ...pageMeta({
@@ -76,7 +77,7 @@ export default async function BatteriesAccessoriesPage() {
                   return (
                     <li key={part.name} className="group rounded-[22px] bg-white border border-[#101719]/[0.08] overflow-hidden flex flex-col hover:border-[#101719]/20 hover:shadow-[0_24px_50px_-30px_rgba(16,23,25,0.35)] transition">
                       <div className="relative aspect-[4/3] bg-white border-b border-[#101719]/[0.06]">
-                        <img src={partImage(part.slug)} alt={`${part.name} — Tunwal spare part`} loading="lazy" className="absolute inset-0 w-full h-full object-contain p-4 transition-transform duration-500 group-hover:scale-[1.05]" />
+                        <Picture src={partImage(part.slug)} alt={`${part.name} — Tunwal spare part`} loading="lazy" sizes="(min-width: 1280px) 15vw, (min-width: 1024px) 20vw, (min-width: 640px) 28vw, 44vw" className="absolute inset-0 w-full h-full object-contain p-4 transition-transform duration-500 group-hover:scale-[1.05]" />
                       </div>
                       <div className="p-4 flex flex-col gap-2 flex-1">
                         <p className="font-semibold text-sm leading-snug">{part.name}</p>

@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { ArrowUpRight, Battery, Gauge, Leaf, ShieldCheck, Wrench, Zap } from 'lucide-react';
 import Reveal from '@/components/Reveal';
+import Picture from '@/components/Picture';
 
 const ICONS = { battery: Battery, zap: Zap, gauge: Gauge, wrench: Wrench, leaf: Leaf, shield: ShieldCheck };
 
@@ -37,9 +38,11 @@ export default function TechnologyFeaturesSection({ section, features = [] }) {
                   <div>
                     {item.image?.url ? (
                       <div className="rounded-2xl overflow-hidden aspect-[16/10] mb-5 bg-[#0A0F10]">
-                        <img
+                        <Picture
                           src={item.image.url}
                           alt={item.image.alt || item.heading}
+                          sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 92vw"
+                          loading="lazy"
                           className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
                         />
                       </div>

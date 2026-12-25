@@ -4,6 +4,7 @@ import Link from 'next/link';
 import { ArrowLeft, ArrowRight, ArrowUpRight, Star } from 'lucide-react';
 import { gsap, useGSAP } from '@/lib/gsap';
 import { useReveal } from '@/components/motion/useReveal';
+import Picture from '@/components/Picture';
 
 export default function StoriesSection({ section = {}, testimonials = [] }) {
   const root = useRef(null);
@@ -58,11 +59,12 @@ export default function StoriesSection({ section = {}, testimonials = [] }) {
         <div data-reveal="up" className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-stretch">
           {/* visual */}
           <div className="lg:col-span-4 relative rounded-[28px] overflow-hidden bg-[#101719] min-h-[300px] lg:min-h-[460px]">
-            <img
+            <Picture
               key={t._id || idx}
               src={t.photo?.url || t.deliveryPhoto?.url || '/assets/lifestyle/tunwal-riders-country-road.webp'}
               alt={t.photo?.url ? t.customerName : 'Riders on Tunwal electric scooters'}
               loading="lazy"
+              sizes="(min-width: 1024px) 33vw, 100vw"
               className="absolute inset-0 w-full h-full object-cover animate-[fadeIn_.8s_ease]"
             />
             <div className="absolute inset-0 bg-gradient-to-t from-[#0A0F10]/85 to-transparent" />
@@ -90,7 +92,7 @@ export default function StoriesSection({ section = {}, testimonials = [] }) {
               </blockquote>
               <div className="flex items-center gap-4 mt-10">
                 {t.photo?.url ? (
-                  <img src={t.photo.url} alt="" className="w-12 h-12 rounded-full object-cover" />
+                  <Picture sizes="48px" src={t.photo.url} alt="" className="w-12 h-12 rounded-full object-cover" />
                 ) : (
                   <span className="w-12 h-12 rounded-full bg-[#101719] text-[#F5A900] font-label font-bold flex items-center justify-center">{(t.customerName || 'C').charAt(0)}</span>
                 )}

@@ -28,7 +28,7 @@ export default function ProductGalleryViewer({ images = [], productName = 'Vehic
         }}
       >
         <button type="button" onClick={() => setLightbox(true)} className="block w-full cursor-zoom-in" aria-label={`Open ${current.alt || productName} full screen`}>
-          <ProductStage key={current.url} src={current.url} alt={current.alt || productName} tone={tone} priority className="aspect-[4/3] animate-[fadeIn_.45s_ease]" pad="p-[6%]" />
+          <ProductStage key={current.url} src={current.url} alt={current.alt || productName} tone={tone} priority sizes="(min-width: 1024px) 56vw, 92vw" className="aspect-[4/3] animate-[fadeIn_.45s_ease]" pad="p-[6%]" />
         </button>
 
         <span className={`pointer-events-none absolute bottom-4 left-4 text-[11px] font-label tracking-[0.14em] uppercase ${dark ? 'text-white/45' : 'text-[#101719]/45'}`}>
@@ -66,7 +66,7 @@ export default function ProductGalleryViewer({ images = [], productName = 'Vehic
               onClick={() => setIdx(i)}
               className={`shrink-0 w-[88px] sm:w-[104px] rounded-2xl overflow-hidden border-2 transition ${i === idx ? 'border-[#F5A900]' : 'border-transparent opacity-60 hover:opacity-100'}`}
             >
-              <ProductStage src={img.url} alt="" tone={tone} className="aspect-[4/3]" pad="p-[8%]" />
+              <ProductStage src={img.url} alt="" tone={tone} className="aspect-[4/3]" pad="p-[8%]" sizes="104px" />
             </button>
           ))}
         </div>

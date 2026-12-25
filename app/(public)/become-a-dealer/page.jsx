@@ -22,6 +22,7 @@ import { publicApi } from '@/services/publicApi';
 import { pageMeta, businessFacts, breadcrumbJsonLd, faqJsonLd } from '@/lib/seo';
 import JsonLd from '@/components/JsonLd';
 import DealerForm from '@/components/dealer/DealerForm';
+import Picture from '@/components/Picture';
 
 const PATH = '/become-a-dealer';
 
@@ -160,11 +161,12 @@ export default async function BecomeADealerPage() {
           </div>
           <div className="lg:col-span-6 xl:col-span-7">
             <div className="relative rounded-[28px] overflow-hidden border border-white/10 aspect-[2/1] shadow-2xl">
-              <img
+              <Picture
                 src="/assets/banners/tunwal-range-desktop.webp"
                 alt="Tunwal Lithino Pro, Storm XL and Roma N electric scooters"
                 width="2400"
                 height="1200"
+                sizes="(min-width: 1280px) 56vw, (min-width: 1024px) 50vw, 100vw"
                 fetchPriority="high"
                 className="w-full h-full object-cover object-[70%_center]"
               />
@@ -211,7 +213,7 @@ export default async function BecomeADealerPage() {
               {cards.map((c) => (
                 <Link key={c.slug} href={`/categories/${c.slug}`} className="group relative rounded-[24px] overflow-hidden border border-white/10 bg-gradient-to-b from-[#16201F] to-[#0D1314] p-6 flex flex-col">
                   <div className="aspect-[4/3] flex items-end justify-center">
-                    <img src={c.image} alt={c.alt} loading="lazy" className="max-h-full w-auto object-contain transition duration-500 group-hover:scale-[1.04]" />
+                    <Picture sizes="(min-width: 768px) 40vw, 80vw" src={c.image} alt={c.alt} loading="lazy" className="max-h-full w-auto object-contain transition duration-500 group-hover:scale-[1.04]" />
                   </div>
                   <div className="mt-5 flex items-end justify-between gap-3">
                     <div>
@@ -277,7 +279,7 @@ export default async function BecomeADealerPage() {
               <h2 className="display-wide text-[clamp(1.6rem,3vw,2.5rem)] leading-tight mt-3">Apply for a dealership</h2>
               <p className="mt-4 text-[#5C6661] leading-relaxed">Tell us about yourself, your business and where you would like to operate. Fields marked * are required.</p>
               <div className="mt-8 rounded-[24px] overflow-hidden border border-[#101719]/10 aspect-[4/3] hidden lg:block">
-                <img src="/assets/lifestyle/tunwal-riders-country-road.webp" alt="Riders on Tunwal electric scooters" loading="lazy" className="w-full h-full object-cover" />
+                <Picture sizes="(min-width: 1024px) 33vw, 100vw" src="/assets/lifestyle/tunwal-riders-country-road.webp" alt="Riders on Tunwal electric scooters" loading="lazy" className="w-full h-full object-cover" />
               </div>
               <p className="mt-5 flex items-center gap-2 text-sm text-[#5C6661]"><MapPin className="w-4 h-4" aria-hidden="true" /> Applications from across India are welcome.</p>
             </div>
