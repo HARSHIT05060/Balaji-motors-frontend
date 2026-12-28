@@ -6,14 +6,14 @@ import PageHero from '@/components/PageHero';
 import ContactForm from '@/components/ContactForm';
 import ProductCard from '@/components/ProductCard';
 import { getWhatsAppUrl } from '@/utils/format';
-import { PART_COUNT, PART_GROUPS, partImage } from '@/lib/parts';
-import Picture from '@/components/Picture';
+import { PART_COUNT } from '@/lib/parts';
+import PartsCatalogue from '@/components/PartsCatalogue';
 import { showroomPhones } from '@/lib/brand';
 
 export const metadata = {
   ...pageMeta({
     title: "Spare Parts, Batteries & Accessories",
-    description: "Genuine Tunwal spare parts — converters, harnesses, switches, brake parts, cables, seats, mirrors and more — plus replacement batteries and chargers at Balaji EV Motors, Surat.",
+    description: "Genuine Tunwal spare parts catalogue for the Alfa Lite and Mini Lithino — body panels, lights, brakes, stands, electricals and more — plus replacement batteries and chargers at Balaji EV Motors, Surat.",
     path: '/batteries-accessories'
   })
 };
@@ -34,7 +34,6 @@ export default async function BatteriesAccessoriesPage() {
   const products = [...(pRes?.data || []), ...(aRes?.data || [])];
   const s = sRes?.data?.settings || {};
   const wa = getWhatsAppUrl(s.whatsappNumber, 'Hello Balaji EV Motors, I need a spare part / battery / charger for my electric vehicle.');
-  const askFor = (name) => getWhatsAppUrl(s.whatsappNumber, `Hello Balaji EV Motors, I need a ${name} for my Tunwal scooter. Model: `);
 
   return (
     <div className="bg-[#F4F1E9] text-[#101719]">
@@ -53,50 +52,14 @@ export default async function BatteriesAccessoriesPage() {
       </PageHero>
 
       <section id="spare-parts" className="max-w-[1400px] mx-auto px-5 sm:px-8 pt-10 pb-16 scroll-mt-28">
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
-          <div>
-            <p className="eyebrow text-[#087B45] mb-3">Spare parts</p>
-            <h2 className="display-wide text-[clamp(1.5rem,2.6vw,2.25rem)] leading-tight">Genuine parts for your Tunwal</h2>
-            <p className="text-[15px] text-[#4A5356] leading-relaxed mt-3 max-w-2xl">
-              {PART_COUNT} parts we keep for the Tunwal range. Tell us your model and we&apos;ll confirm the right part, price and availability — and fit it at our workshop if you like.
-            </p>
-          </div>
-          <nav aria-label="Part groups" className="flex flex-wrap gap-2">
-            {PART_GROUPS.map((g) => (
-              <a key={g.key} href={`#parts-${g.key}`} className="px-3.5 py-2 rounded-full border border-[#101719]/15 text-xs font-semibold hover:bg-[#101719] hover:text-white transition">{g.title}</a>
-            ))}
-          </nav>
+        <div className="mb-8">
+          <p className="eyebrow text-[#087B45] mb-3">Spare parts catalogue</p>
+          <h2 className="display-wide text-[clamp(1.5rem,2.6vw,2.25rem)] leading-tight">Genuine parts for your Tunwal</h2>
+          <p className="text-[15px] text-[#4A5356] leading-relaxed mt-3 max-w-2xl">
+            {PART_COUNT} parts in stock, listed by model. Pick your scooter, find the part and ask us: we&apos;ll confirm the right part, price and availability, and fit it at our workshop if you like.
+          </p>
         </div>
-
-        <div className="space-y-12">
-          {PART_GROUPS.map((g) => (
-            <div key={g.key} id={`parts-${g.key}`} className="scroll-mt-28">
-              <h3 className="font-label text-[11px] uppercase tracking-[0.2em] text-[#5E6466] mb-4">{g.title}</h3>
-              <ul className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-3 sm:gap-4">
-                {g.parts.map((part) => {
-                  const ask = askFor(part.name);
-                  return (
-                    <li key={part.name} className="group rounded-[22px] bg-white border border-[#101719]/[0.08] overflow-hidden flex flex-col hover:border-[#101719]/20 hover:shadow-[0_24px_50px_-30px_rgba(16,23,25,0.35)] transition">
-                      <div className="relative aspect-[4/3] bg-white border-b border-[#101719]/[0.06]">
-                        <Picture src={partImage(part.slug)} alt={`${part.name} — Tunwal spare part`} loading="lazy" sizes="(min-width: 1280px) 15vw, (min-width: 1024px) 20vw, (min-width: 640px) 28vw, 44vw" className="absolute inset-0 w-full h-full object-contain p-4 transition-transform duration-500 group-hover:scale-[1.05]" />
-                      </div>
-                      <div className="p-4 flex flex-col gap-2 flex-1">
-                        <p className="font-semibold text-sm leading-snug">{part.name}</p>
-                        <a
-                          href={ask || '#enquire'}
-                          {...(ask ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
-                          className="mt-auto inline-flex items-center gap-1 text-xs font-semibold text-[#087B45] hover:gap-1.5 transition-all"
-                        >
-                          Ask for this part <ArrowUpRight className="w-3.5 h-3.5" />
-                        </a>
-                      </div>
-                    </li>
-                  );
-                })}
-              </ul>
-            </div>
-          ))}
-        </div>
+        <PartsCatalogue whatsappNumber={s.whatsappNumber || ''} />
         <p className="text-xs text-[#5E6466] mt-8">Photos show the part type; the exact fit depends on your model and year. We confirm the right part before you buy.</p>
       </section>
 
