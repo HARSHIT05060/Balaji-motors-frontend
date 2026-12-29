@@ -60,12 +60,12 @@ export default function BannersAdminPage() {
 
   const patch = (fields) => setEditing((prev) => ({ ...prev, ...fields }));
 
-  // An uploaded photo only shows in "Full photo" style, so switch to it.
+  // An uploaded photo (computer or phone) only shows in "Full photo" style, so switch to it.
   const setImage = (key, file) =>
     setEditing((prev) => ({
       ...prev,
       [key]: { url: file.url, publicId: file.publicId || '', alt: prev.heading || prev.title || '' },
-      ...(key === 'desktopImage' && prev.heroStyle === 'studio' ? { heroStyle: 'photo' } : {})
+      ...(prev.heroStyle === 'studio' ? { heroStyle: 'photo' } : {})
     }));
 
   // Publish this banner and put it before every other one, so it is the one the homepage shows.
@@ -167,6 +167,7 @@ export default function BannersAdminPage() {
                 <div className="min-w-0">
                   <h3 className="font-serif-display text-xl text-[#0B2924]">{b.heading}</h3>
                   <p className="text-xs text-[#5C6661] mt-0.5">{b.title}</p>
+                  {b.heroStyle === 'studio' && <p className="text-xs text-[#5C6661] mt-1.5">The homepage rotates your featured vehicles. This picture is only a preview.</p>}
                   {!live && (
                     <button disabled={busy} onClick={() => makeLive(b)} className="mt-3 inline-flex items-center gap-1.5 rounded-full bg-[#0B2924] text-[#C7F000] px-3.5 py-1.5 text-xs font-semibold hover:bg-[#123B32] disabled:opacity-50">
                       <Radio className="w-3.5 h-3.5" /> Show on homepage
@@ -207,7 +208,7 @@ export default function BannersAdminPage() {
                 <option value="studio">Rotating models — the featured vehicles with their specs</option>
               </select>
               {editing.heroStyle === 'studio' && (
-                <p className="mt-2 flex gap-2 text-xs text-[#5C6661]"><Info className="w-3.5 h-3.5 shrink-0 mt-0.5" /> The image below is only used as the preview here. To show your own photo on the homepage, choose "Full photo".</p>
+                <p className="mt-2 flex gap-2 text-xs text-[#5C6661]"><Info className="w-3.5 h-3.5 shrink-0 mt-0.5" /> The images below are only a preview here. Upload a new one, or choose "Full photo", to show your own photo on the homepage.</p>
               )}
             </div>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">

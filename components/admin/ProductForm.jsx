@@ -197,7 +197,7 @@ export default function ProductForm({ productId = null }) {
       if (productId) {
         const res = await adminApi.products.update(productId, payload);
         setForm((prev) => ({ ...prev, status: res.data.status, slug: res.data.slug, sku: res.data.sku, seo: { ...prev.seo, ...(res.data.seo || {}) } }));
-        toast?.success(`Product ${overrideStatus === 'published' ? 'published' : 'saved'}!`);
+        toast?.success(overrideStatus === 'archived' ? 'Product archived — it is no longer on the website' : `Product ${overrideStatus === 'published' ? 'published' : 'saved'}!`);
       } else {
         const res = await adminApi.products.create(payload);
         toast?.success('Product created! You can now add colour variants.');
@@ -305,6 +305,11 @@ export default function ProductForm({ productId = null }) {
           <button disabled={saving} onClick={() => handleSave('draft')} className="btn-outline-dark !py-2 !px-4 !text-xs">
             Save Draft
           </button>
+          {form.status === 'archived' && (
+            <button disabled={saving} onClick={() => handleSave('archived')} className="btn-outline-dark !py-2 !px-4 !text-xs">
+              Save as Archived
+            </button>
+          )}
           <button disabled={saving} onClick={() => handleSave('published')} className="btn-forest !py-2 !px-4 !text-xs">
             <Save className="w-3.5 h-3.5" /> {saving ? 'Saving...' : 'Save & Publish'}
           </button>

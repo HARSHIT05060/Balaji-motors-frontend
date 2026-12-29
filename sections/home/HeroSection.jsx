@@ -21,6 +21,8 @@ const DEFAULT_BANNER = {
 };
 
 const EXTERNAL = /^https?:\/\//i;
+// the distributor line is already shown beside the Tunwal badge, so don't repeat it
+const REPEATS_BADGE = /tunwal.*(distributor|dealer)|(distributor|dealer).*tunwal/i;
 const PLACE = /showroom|visit|map|direction|locat/i;
 
 const CHIP_POS = ['lg:top-[24%] lg:right-[38%]', 'lg:top-[34%] lg:right-[3%]', 'lg:bottom-[30%] lg:right-[40%]', 'lg:bottom-[22%] lg:right-[6%]'];
@@ -35,24 +37,17 @@ export default function HeroSection({ banner, products = [] }) {
   const stage = useRef(null);
   const copy = useRef(null);
 
-  // Phones: the vehicle fills the space between the header and the text block, whatever
-  // the screen height or however the copy wraps (offsetTop ignores GSAP transforms).
-  useEffect(() => {
-    const el = stage.current, text = copy.current;
-    if (!el || !text) return;
-    const fit = () => {
-      if (window.innerWidth >= 1024) { el.style.height = ''; return; }
-      const textTop = text.offsetTop + (text.offsetParent?.offsetTop || 0);
-      el.style.height = `${Math.max(110, textTop - el.offsetTop - 14)}px`;
-    };
-    fit();
-    const ro = new ResizeObserver(fit);
-    ro.observe(text); ro.observe(root.current);
-    return () => ro.disconnect();
-  }, []);
   const b = { ...DEFAULT_BANNER, ...(banner || {}) };
   // studio style stages the featured models; photo style (or no models to show) uses the image
-  const photo = b.desktopImage?.url && (b.heroStyle !== 'studio' || !(products || []).length) ? b.desktopImage.url : '';
+  const [photoFailed, setPhotoFailed] = useState(false);
+  const photoRef = useRef(null);
+  const wanted = b.heroStyle !== 'studio' || !(products || []).length ? b.desktopImage?.url || b.mobileImage?.url || '' : '';
+  // a photo that can't be loaded gives way to the featured models rather than an empty hero
+  const photo = photoFailed && (products || []).length ? '' : wanted;
+  useEffect(() => {
+    // it may have failed before React attached onError
+    if (photoRef.current?.complete && !photoRef.current.naturalWidth) setPhotoFailed(true);
+  }, []);
   const models = products.filter((p) => mainImage(p)).slice(0, 4);
   const [idx, setIdx] = useState(0);
   const [paused, setPaused] = useState(false);
@@ -69,6 +64,22 @@ export default function HeroSection({ banner, products = [] }) {
 
   const words = String(b.heading || '').trim().split(/\s+/);
 
+  // Phones: the vehicle fills the space between the header and the text block, whatever
+  // the screen height or however the copy wraps (offsetTop ignores GSAP transforms).
+  useEffect(() => {
+    const el = stage.current, text = copy.current;
+    if (!el || !text) return;
+    const fit = () => {
+      if (window.innerWidth >= 1024) { el.style.height = ''; return; }
+      const textTop = text.offsetTop + (text.offsetParent?.offsetTop || 0);
+      el.style.height = `${Math.max(110, textTop - el.offsetTop - 14)}px`;
+    };
+    fit();
+    const ro = new ResizeObserver(fit);
+    ro.observe(text); ro.observe(root.current);
+    return () => ro.disconnect();
+  }, [photo]);
+
   // rotate through the featured models
   useEffect(() => {
     if (photo || models.length < 2 || paused) return undefined;
@@ -77,7 +88,7 @@ export default function HeroSection({ banner, products = [] }) {
     return () => clearTimeout(t);
   }, [idx, paused, photo, models.length]);
 
-  // model change: the vehicle drives in, the chips refresh
+  // model change (or the models standing in for a failed photo): the vehicle drives in, the chips refresh
   useGSAP(
     () => {
       if (!root.current.dataset.started || !window.matchMedia(MOTION_OK).matches) return;
@@ -85,8 +96,9 @@ export default function HeroSection({ banner, products = [] }) {
       gsap.fromTo(q('.hero-vehicle'), { xPercent: 8, autoAlpha: 0 }, { xPercent: 0, autoAlpha: 1, duration: 1.1, ease: 'expo.out' });
       gsap.fromTo(q('.hero-ghost'), { autoAlpha: 0, x: 40 }, { autoAlpha: 1, x: 0, duration: 1.2, ease: 'expo.out' });
       gsap.fromTo(q('.hero-chip'), { autoAlpha: 0, y: 10 }, { autoAlpha: 1, y: 0, duration: 0.6, stagger: 0.06, ease: 'power2.out', delay: 0.2 });
+      if (photoFailed) gsap.set(q('.hero-foot'), { autoAlpha: 1 });
     },
-    { dependencies: [idx], scope: root }
+    { dependencies: [idx, photoFailed], scope: root }
   );
 
   useGSAP(
@@ -147,7 +159,7 @@ export default function HeroSection({ banner, products = [] }) {
           <>
             <picture>
               <source media="(max-width: 767px)" srcSet={b.mobileImage?.url || photo} />
-              <img src={photo} alt={b.desktopImage?.alt || ''} fetchPriority="high" className="absolute inset-0 w-full h-full object-cover object-[64%_center]" />
+              <img ref={photoRef} onError={() => setPhotoFailed(true)} src={photo} alt={b.desktopImage?.alt || ''} fetchPriority="high" className="absolute inset-0 w-full h-full object-cover object-[64%_center]" />
             </picture>
             <div className="absolute inset-0 bg-[linear-gradient(95deg,rgba(7,11,12,0.94)_0%,rgba(7,11,12,0.7)_36%,rgba(7,11,12,0.1)_66%)] max-md:bg-[linear-gradient(180deg,rgba(7,11,12,0.5)_0%,rgba(7,11,12,0.92)_75%)]" />
           </>
@@ -189,7 +201,7 @@ export default function HeroSection({ banner, products = [] }) {
           {/* Tunwal first: the brand customers know, then the banner's own line if it says something else */}
           <div data-hero-anim className="hero-eyebrow mb-4 sm:mb-7">
             <TunwalMark size="lg" />
-            {b.eyebrow && !/tunwal/i.test(b.eyebrow) && (
+            {b.eyebrow && !REPEATS_BADGE.test(b.eyebrow) && (
               <p className="eyebrow text-white/75 mt-4">
                 <span className="tri-stripe"><i /><i /><i /></span>
                 {b.eyebrow}

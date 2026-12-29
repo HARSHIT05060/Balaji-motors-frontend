@@ -40,7 +40,7 @@ export default function ContactSection({ section = {}, settings = {} }) {
                 const Icon = t.icon;
                 return (
                   <a
-                    key={t.label}
+                    key={t.href}
                     href={t.href}
                     {...(t.external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
                     className="spotlight spotlight-border group rounded-[22px] bg-[#121A1C] border border-white/[0.07] p-5 flex items-start justify-between gap-3"
