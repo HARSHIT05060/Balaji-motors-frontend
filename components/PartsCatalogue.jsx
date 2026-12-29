@@ -36,11 +36,12 @@ export default function PartsCatalogue({ whatsappNumber = '' }) {
   );
   const shown = groups.reduce((n, g) => n + g.parts.length, 0);
   const forModel = catalogue.productSlug ? `Tunwal ${catalogue.model}` : 'Tunwal scooter';
+  const noun = catalogue.noun || `${catalogue.model} parts`;
   const askFor = (name) => getWhatsAppUrl(whatsappNumber, `Hello Balaji EV Motors, I need a ${name} for my ${forModel}.${catalogue.productSlug ? '' : ' Model: '}`);
 
   return (
     <div>
-      <div role="tablist" aria-label="Choose your model" className="flex flex-wrap gap-2 mb-5">
+      <div role="tablist" aria-label="Choose your model, or batteries and chargers" className="flex flex-wrap gap-2 mb-5">
         {PART_CATALOGUES.map((c) => {
           const on = c.key === catalogue.key;
           return (
@@ -61,13 +62,13 @@ export default function PartsCatalogue({ whatsappNumber = '' }) {
 
       <div className="flex flex-col lg:flex-row lg:items-center gap-3 mb-8">
         <label className="relative flex-1 max-w-md">
-          <span className="sr-only">Search {catalogue.model} parts</span>
+          <span className="sr-only">Search {noun}</span>
           <Search className="w-4 h-4 absolute left-4 top-1/2 -translate-y-1/2 text-[#5E6466]" aria-hidden="true" />
           <input
             type="search"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
-            placeholder={`Search ${catalogue.parts.length} ${catalogue.model} parts…`}
+            placeholder={`Search ${catalogue.parts.length} ${noun}…`}
             className="w-full rounded-full border border-[#101719]/15 bg-white pl-11 pr-10 py-3 text-sm outline-none focus:border-[#101719]/50"
           />
           {query && (
@@ -87,7 +88,7 @@ export default function PartsCatalogue({ whatsappNumber = '' }) {
         )}
       </div>
 
-      <div id="parts-panel" role="tabpanel" aria-label={`${catalogue.model} parts`} className="space-y-12">
+      <div id="parts-panel" role="tabpanel" aria-label={noun} className="space-y-12">
         {catalogue.productSlug && (
           <p className="text-sm text-[#4A5356] -mt-4">
             Parts for the{' '}
@@ -97,7 +98,7 @@ export default function PartsCatalogue({ whatsappNumber = '' }) {
         )}
         {groups.length === 0 && (
           <p className="text-sm text-[#4A5356]">
-            No {catalogue.model} part called &ldquo;{query}&rdquo;. <a href="#enquire" className="font-semibold text-[#087B45] hover:underline">Ask us</a>, we may still have it.
+            Nothing in {noun} called &ldquo;{query}&rdquo;. <a href="#enquire" className="font-semibold text-[#087B45] hover:underline">Ask us</a>, we may still have it.
           </p>
         )}
         {groups.map((g) => (
