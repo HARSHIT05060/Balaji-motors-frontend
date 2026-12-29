@@ -30,18 +30,27 @@ const POSTERS = {
     ],
     light: 0.735
   },
-  'tunwal-utility': {
+  'tunwal-three-wheelers': {
     desktop: [
-      { slug: 'storm-advance-1', x: 0.6, y: 0.79, h: 0.38, b: 0.78, z: 1 },
-      { slug: 'e-boat', x: 0.865, y: 0.79, h: 0.42, b: 0.78, z: 1 },
-      { slug: 'storm-advance-2', x: 0.74, y: 0.85, h: 0.5, b: 1, z: 2 }
+      { slug: 'storm-advance-1', x: 0.82, y: 0.79, h: 0.42, b: 0.85, z: 1 },
+      { slug: 'storm-advance-2', x: 0.64, y: 0.86, h: 0.53, b: 1, z: 2 }
     ],
     mobile: [
-      { slug: 'storm-advance-1', x: 0.23, y: 0.4, h: 0.18, b: 0.78, z: 1 },
-      { slug: 'e-boat', x: 0.78, y: 0.4, h: 0.21, b: 0.78, z: 1 },
-      { slug: 'storm-advance-2', x: 0.5, y: 0.44, h: 0.25, b: 1, z: 2 }
+      { slug: 'storm-advance-1', x: 0.75, y: 0.4, h: 0.23, b: 0.85, z: 1 },
+      { slug: 'storm-advance-2', x: 0.36, y: 0.44, h: 0.27, b: 1, z: 2 }
     ],
-    light: 0.74
+    light: 0.72
+  }
+};
+
+// Photo banners: crops of a lifestyle photo. On computers the scenery is mirrored
+// out to the left (`extendLeft`), under the hero's dark text side, so the heading doesn't
+// cover the riders, and shaded there so the join doesn't show. Values are fractions of the source photo.
+const PHOTOS = {
+  'tunwal-riders': {
+    src: 'public/assets/lifestyle/tunwal-riders-country-road.webp',
+    desktop: { left: 0, top: 0, width: 1, height: 1, extendLeft: 0.35 },
+    mobile: { left: 0.485, top: 0.05, width: 0.42, height: 0.875 }
   }
 };
 
@@ -105,6 +114,24 @@ async function vehicle(v, W, H) {
         .webp({ quality: 86 })
         .toFile(file);
       console.log(path.relative(ROOT, file), `${W}x${H}`, `${Math.round(fs.statSync(file).size / 1024)} KB`);
+    }
+  }
+  for (const [name, photo] of Object.entries(PHOTOS)) {
+    const src = path.join(ROOT, photo.src);
+    const { width: w, height: h } = await sharp(src).metadata();
+    for (const kind of ['desktop', 'mobile']) {
+      const c = photo[kind];
+      const file = path.join(OUT, `${name}-${kind}.webp`);
+      const pad = Math.round(w * (c.extendLeft || 0));
+      const crop = sharp(src)
+        .extract({ left: Math.round(w * c.left), top: Math.round(h * c.top), width: Math.round(w * c.width), height: Math.round(h * c.height) })
+        .extend({ left: pad, extendWith: 'mirror' });
+      const { data, info } = await crop.png().toBuffer({ resolveWithObject: true });
+      const shade = Buffer.from(`<svg xmlns="http://www.w3.org/2000/svg" width="${info.width}" height="${info.height}">
+  <defs><linearGradient id="s"><stop offset="0" stop-color="#070B0C" stop-opacity="0.97"/><stop offset="0.26" stop-color="#070B0C" stop-opacity="0.8"/><stop offset="0.46" stop-color="#070B0C" stop-opacity="0"/></linearGradient></defs>
+  <rect width="100%" height="100%" fill="url(#s)"/></svg>`);
+      await sharp(data).composite(pad ? [{ input: shade }] : []).webp({ quality: 86 }).toFile(file);
+      console.log(path.relative(ROOT, file), `${Math.round(fs.statSync(file).size / 1024)} KB`);
     }
   }
 })().catch((e) => { console.error(e); process.exit(1); });
