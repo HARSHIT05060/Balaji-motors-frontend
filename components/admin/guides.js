@@ -53,7 +53,7 @@ const PRODUCT_STEPS = [
     tips: [
       'The website updates within a few seconds of saving.',
       'Search engine details (title, description, keywords, share image) are created automatically from the product — there is nothing to fill in.',
-      'To take a product off the website without deleting it, set the status to "Archived".'
+      'To take a product off the website without deleting it, set the status to "Archived" and click "Save as Archived" at the top.'
     ]
   }
 ];
@@ -65,7 +65,7 @@ export const GUIDES = {
     steps: [
       { title: 'Check new leads every day', body: 'The dashboard shows the newest enquiries and test-ride bookings. Open Enquiries or Test Ride Bookings in the menu to call customers back and record what happened.' },
       { title: 'Keep the catalogue up to date', body: 'Products holds every vehicle on the website: prices, specifications, photos. Categories and Brands are the groups products belong to — create those first when you add something new.' },
-      { title: 'Change the homepage banner', body: 'Banners controls the big hero at the top of the homepage and the test-ride promotion.' },
+      { title: 'Change the homepage banner', body: 'Homepage Banners controls the big banner at the top of the homepage.' },
       { title: 'Need help on a page?', body: 'Every page has a ? button at the top right with step-by-step instructions for that page.' }
     ]
   },
@@ -90,9 +90,9 @@ export const GUIDES = {
     before: [{ text: 'To add a product, its Category and Brand must already exist.', href: '/admin/categories', link: 'Open Categories' }],
     steps: [
       { title: 'Add a product', body: 'Click "Add Product" at the top right and follow the guide on that page (it has its own ? button).' },
-      { title: 'Find and edit', body: 'Search by name or SKU, or filter by status. Click a product to edit it.' },
-      { title: 'Show or hide', body: 'Published products are on the website. Draft and Archived products are hidden. You can select several products and change their status together.' },
-      { title: 'Delete only by mistake', body: 'Deleting removes the product and its colours for good. To stop selling a model, set it to Archived instead.' }
+      { title: 'Find and edit', body: 'Search by name or SKU, or filter by status. Click the pencil to edit a product, or the arrow to see it on the website.' },
+      { title: 'Show or hide', body: 'Published products are on the website. Draft and Archived products are hidden. Change the status in the Publish tab of the product.' },
+      { title: 'Delete only by mistake', body: 'Deleting removes the product and its colours for good. To stop selling a model, open it, set its status to Archived in the Publish tab and click "Save as Archived".' }
     ]
   },
   '/admin/categories': {
@@ -134,7 +134,7 @@ export const GUIDES = {
       {
         title: 'Choose what it shows',
         body: '"Full photo" shows your uploaded image behind the text. "Rotating models" shows the featured vehicles one by one with their specs — your image is then only a preview here.',
-        tips: ['Uploading a computer image switches the banner to "Full photo" for you.', 'Featured vehicles are chosen in each product\'s Publish tab.']
+        tips: ['Uploading an image switches the banner to "Full photo" for you.', 'Featured vehicles are chosen in each product\'s Publish tab.']
       },
       {
         title: 'Upload the images',
