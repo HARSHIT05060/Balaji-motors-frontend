@@ -161,7 +161,7 @@ export default function HeroSection({ banner, products = [] }) {
               <source media="(max-width: 767px)" srcSet={b.mobileImage?.url || photo} />
               <img ref={photoRef} onError={() => setPhotoFailed(true)} src={photo} alt={b.desktopImage?.alt || ''} fetchPriority="high" className="absolute inset-0 w-full h-full object-cover object-[64%_center]" />
             </picture>
-            <div className="absolute inset-0 bg-[linear-gradient(95deg,rgba(7,11,12,0.94)_0%,rgba(7,11,12,0.7)_36%,rgba(7,11,12,0.1)_66%)] max-md:bg-[linear-gradient(180deg,rgba(7,11,12,0.5)_0%,rgba(7,11,12,0.92)_75%)]" />
+            <div className="absolute inset-0 bg-[linear-gradient(95deg,rgba(7,11,12,0.94)_0%,rgba(7,11,12,0.7)_36%,rgba(7,11,12,0.1)_66%)] max-md:bg-[linear-gradient(180deg,rgba(7,11,12,0.5)_0%,rgba(7,11,12,0.08)_18%,rgba(7,11,12,0.25)_32%,rgba(7,11,12,0.88)_52%,rgba(7,11,12,0.95)_100%)]" />
           </>
         ) : (
           <>
@@ -202,7 +202,7 @@ export default function HeroSection({ banner, products = [] }) {
           <div data-hero-anim className="hero-eyebrow mb-4 sm:mb-7">
             <TunwalMark size="lg" />
             {b.eyebrow && !REPEATS_BADGE.test(b.eyebrow) && (
-              <p className="eyebrow text-white/75 mt-4">
+              <p className="eyebrow !flex text-white/75 mt-4">
                 <span className="tri-stripe"><i /><i /><i /></span>
                 {b.eyebrow}
               </p>

@@ -7,18 +7,31 @@ import ProductStage from '@/components/ProductStage';
 import { formatINR } from '@/utils/format';
 import { mainImage, priceFrom } from '@/utils/product';
 
-const LAYOUT = [
-  'md:col-span-7 md:row-span-2 min-h-[440px] md:min-h-[620px]',
-  'md:col-span-5 min-h-[300px]',
-  'md:col-span-5 min-h-[300px]',
-  'md:col-span-6 min-h-[300px]',
-  'md:col-span-6 min-h-[300px]'
-];
+// Card layouts by number of categories, so the grid is always filled with no empty corner.
+// `tall` cards stage the vehicle above the text; the others put it on the right.
+const TALL = 'min-h-[440px] md:min-h-[560px]';
+const WIDE = 'min-h-[300px]';
+const LAYOUTS = {
+  1: [{ tall: true, className: `md:col-span-12 ${TALL}` }],
+  2: [
+    { tall: true, pad: 'px-[8%] pt-[16%] pb-[22%] lg:pt-[8%] lg:pb-[15%]', className: `md:col-span-6 lg:col-span-7 ${TALL}` },
+    { tall: true, className: `md:col-span-6 lg:col-span-5 ${TALL}` }
+  ],
+  3: [
+    { tall: true, className: `md:col-span-7 md:row-span-2 ${TALL} md:min-h-[620px]` },
+    { className: `md:col-span-5 ${WIDE}` },
+    { className: `md:col-span-5 ${WIDE}` }
+  ],
+  4: Array(4).fill({ className: `md:col-span-6 ${WIDE}` })
+};
+LAYOUTS[5] = [...LAYOUTS[3], ...LAYOUTS[4].slice(0, 2)];
 
 export default function RangeSection({ section = {}, categories = [], vehicles = [] }) {
   const root = useRef(null);
   useReveal(root, [categories.length]);
   if (!categories.length) return null;
+  const shown = categories.slice(0, 5);
+  const layout = LAYOUTS[shown.length];
 
   return (
     <section ref={root} id="ev-range" className="relative z-10 -mt-16 rounded-t-[40px] sm:rounded-t-[64px] bg-[#F4F1E9] text-[#101719] pt-20 sm:pt-28 pb-20 sm:pb-28">
@@ -37,7 +50,8 @@ export default function RangeSection({ section = {}, categories = [], vehicles =
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-12 gap-4 sm:gap-5">
-          {categories.slice(0, 5).map((cat, idx) => {
+          {shown.map((cat, idx) => {
+            const { tall, pad, className } = layout[idx];
             const models = vehicles.filter((p) => p.category?.slug === cat.slug);
             const hero = models[0];
             const img = cat.image?.url || (hero && mainImage(hero));
@@ -48,14 +62,14 @@ export default function RangeSection({ section = {}, categories = [], vehicles =
                 href={`/categories/${cat.slug}`}
                 data-reveal="clip"
                 data-delay={(idx % 3) * 0.08}
-                className={`group relative overflow-hidden rounded-[28px] text-white isolate flex ${LAYOUT[idx] || 'md:col-span-6 min-h-[300px]'}`}
+                className={`group relative overflow-hidden rounded-[28px] text-white isolate flex ${className}`}
               >
                 <ProductStage
                   src={img}
                   alt={cat.image?.alt || cat.name}
                   className="absolute inset-0"
                   sizes="(min-width: 768px) 55vw, 92vw"
-                  pad={idx === 0 ? 'px-[8%] pt-[16%] pb-[22%]' : 'pl-[42%] pr-[4%] pt-[12%] pb-[12%]'}
+                  pad={pad || (tall ? 'px-[8%] pt-[16%] pb-[22%]' : 'pl-[42%] pr-[4%] pt-[12%] pb-[12%]')}
                   imgClassName="transition-transform duration-[1.2s] ease-[cubic-bezier(.22,1,.36,1)] group-hover:scale-[1.05]"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-[#0A0F10]/90 via-transparent to-[#0A0F10]/40" />
@@ -69,7 +83,7 @@ export default function RangeSection({ section = {}, categories = [], vehicles =
                   </div>
                   <div className="flex items-end justify-between gap-4">
                     <div className="max-w-md">
-                      <h3 className={`display-wide leading-[1.02] ${idx === 0 ? 'text-3xl sm:text-5xl' : 'text-2xl sm:text-3xl'}`}>{cat.name}</h3>
+                      <h3 className={`display-wide leading-[1.02] ${tall ? 'text-3xl lg:text-5xl' : 'text-2xl sm:text-3xl'}`}>{cat.name}</h3>
                       {models.length > 0 && <p className="text-[13px] text-white/60 mt-2">{models.map((m) => m.name).join(' · ')}</p>}
                       {from && Number.isFinite(from) && <p className="text-[13px] mt-1"><span className="text-white/50">From </span><span className="font-semibold">{formatINR(from)}</span><span className="text-white/50"> ex-showroom</span></p>}
                     </div>

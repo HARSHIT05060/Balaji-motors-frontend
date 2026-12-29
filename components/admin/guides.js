@@ -5,7 +5,7 @@
 const PRODUCT_STEPS = [
   {
     title: 'Basic Info',
-    body: 'Type the Product Name exactly as the manufacturer writes it (e.g. "Lithino Pro" — the website adds "Tunwal" in front). Choose the Category and the Brand, and keep Product Type as "Vehicle" for scooters, three-wheelers and utility EVs.',
+    body: 'Type the Product Name exactly as the manufacturer writes it (e.g. "Lithino Pro" — the website adds "Tunwal" in front). Choose the Category and the Brand, and keep Product Type as "Vehicle" for scooters and three-wheelers.',
     tips: [
       'Leave URL Slug and SKU empty — they are created automatically from the name.',
       'Short Description: one line shown under the name, e.g. "Lightweight, efficient, city-ready."',
@@ -125,7 +125,7 @@ export const GUIDES = {
   },
   '/admin/banners': {
     title: 'Homepage banners',
-    intro: 'The big banner at the top of the homepage. Only one is shown at a time — the one marked "Live on homepage".',
+    intro: 'The big banner at the top of the homepage. Three are ready to use (Hero 1, 2 and 3) and you can add more. Only one is shown at a time — the one marked "Live on homepage".',
     steps: [
       {
         title: 'Add a banner',
