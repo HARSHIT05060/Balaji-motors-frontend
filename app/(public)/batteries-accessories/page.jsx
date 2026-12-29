@@ -56,7 +56,7 @@ export default async function BatteriesAccessoriesPage() {
           <p className="eyebrow text-[#087B45] mb-3">Spare parts catalogue</p>
           <h2 className="display-wide text-[clamp(1.5rem,2.6vw,2.25rem)] leading-tight">Genuine parts for your Tunwal</h2>
           <p className="text-[15px] text-[#4A5356] leading-relaxed mt-3 max-w-2xl">
-            {PART_COUNT} parts in stock, listed by model. Pick your scooter, find the part and ask us: we&apos;ll confirm the right part, price and availability, and fit it at our workshop if you like.
+            {PART_COUNT} items in stock: parts listed by model, plus batteries and chargers. Find what you need and ask us: we&apos;ll confirm the right part, price and availability, and fit it at our workshop if you like.
           </p>
         </div>
         <PartsCatalogue whatsappNumber={s.whatsappNumber || ''} />
