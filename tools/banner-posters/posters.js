@@ -16,6 +16,7 @@ fs.mkdirSync(OUT, { recursive: true });
 
 // Vehicles: slug, centre x (0–1 of width), bottom y (0–1), height (0–1 of canvas height),
 // brightness (back rows a little darker), z order (higher in front).
+// Phones and laptops crop the sides: keep vehicles inside x 0.23–0.87 (mobile) and 0.13–0.93 (desktop).
 const POSTERS = {
   'tunwal-range': {
     desktop: [
@@ -32,15 +33,22 @@ const POSTERS = {
   },
   'tunwal-three-wheelers': {
     desktop: [
-      { slug: 'storm-advance-1', x: 0.82, y: 0.79, h: 0.42, b: 0.85, z: 1 },
-      { slug: 'storm-advance-2', x: 0.64, y: 0.86, h: 0.53, b: 1, z: 2 }
+      { slug: 'storm-advance-2', shot: 'three-quarter-front', x: 0.592, y: 0.765, h: 0.395, b: 1, z: 1 },
+      { slug: 'storm-advance-1', shot: 'three-quarter-front', x: 0.792, y: 0.81, h: 0.395, b: 1, z: 2 }
     ],
     mobile: [
-      { slug: 'storm-advance-1', x: 0.75, y: 0.4, h: 0.23, b: 0.85, z: 1 },
-      { slug: 'storm-advance-2', x: 0.36, y: 0.44, h: 0.27, b: 1, z: 2 }
+      { slug: 'storm-advance-2', shot: 'three-quarter-front', x: 0.398, y: 0.343, h: 0.205, b: 1, z: 1 },
+      { slug: 'storm-advance-1', shot: 'three-quarter-front', x: 0.7, y: 0.363, h: 0.205, b: 1, z: 2 }
     ],
-    light: 0.72
+    light: 0.695
   }
+};
+
+// Where the tyres touch the ground (fractions of the trimmed cut-out: x, y, half-width), so
+// three-wheelers get a shadow under each wheel. Others get one shadow across both wheels.
+const WHEELS = {
+  'storm-advance-1': [[0.125, 0.99, 0.1], [0.86, 0.885, 0.09]],
+  'storm-advance-2': [[0.115, 0.99, 0.1], [0.915, 0.855, 0.075], [0.62, 0.8, 0.05]]
 };
 
 // Photo banners: crops of a lifestyle photo. On computers the scenery is mirrored
@@ -58,7 +66,7 @@ const SIZES = { desktop: [2400, 1200], mobile: [1080, 1500] };
 
 // Lit studio: radial key light behind the vehicles, a soft light cone, floor and horizon.
 function stageSvg(W, H, kind, lightX) {
-  const floorY = kind === 'desktop' ? 0.66 : 0.37;
+  const floorY = kind === 'desktop' ? 0.66 : 0.31;
   const cx = kind === 'desktop' ? lightX : 0.5;
   const cy = kind === 'desktop' ? 0.42 : 0.24;
   return Buffer.from(`<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}">
@@ -77,9 +85,10 @@ function stageSvg(W, H, kind, lightX) {
     <linearGradient id="cone" x1="0" y1="0" x2="0" y2="1">
       <stop offset="0" stop-color="#FFF4DC" stop-opacity="0.10"/><stop offset="1" stop-color="#FFF4DC" stop-opacity="0"/>
     </linearGradient>
+    <filter id="soft" x="-50%" y="-20%" width="200%" height="140%"><feGaussianBlur stdDeviation="${W * 0.03}"/></filter>
   </defs>
   <rect width="${W}" height="${H}" fill="url(#key)"/>
-  <polygon points="${W * cx - W * 0.05},0 ${W * cx + W * 0.05},0 ${W * cx + W * 0.24},${H * floorY} ${W * cx - W * 0.24},${H * floorY}" fill="url(#cone)"/>
+  <polygon points="${W * cx - W * 0.05},0 ${W * cx + W * 0.05},0 ${W * cx + W * 0.24},${H * floorY} ${W * cx - W * 0.24},${H * floorY}" fill="url(#cone)" filter="url(#soft)"/>
   <ellipse cx="${W * 0.08}" cy="${H * 0.4}" rx="${W * 0.32}" ry="${H * 0.4}" fill="url(#warm)"/>
   <rect y="${H * floorY}" width="${W}" height="${H * (1 - floorY)}" fill="url(#floor)"/>
   <rect y="${H * floorY}" width="${W}" height="2" fill="url(#horizon)"/>
@@ -88,12 +97,28 @@ function stageSvg(W, H, kind, lightX) {
 }
 
 async function vehicle(v, W, H) {
-  const src = path.join(PRODUCTS, v.slug, `${v.slug}-studio.webp`);
+  const src = path.join(PRODUCTS, v.slug, `${v.slug}-${v.shot || 'studio'}.webp`);
   const h = Math.round(H * v.h);
-  const img = await sharp(src).resize({ height: h }).modulate({ brightness: v.b }).png().toBuffer();
+  const cut = await sharp(src).trim({ background: '#0000', threshold: 10 }).toBuffer();
+  const img = await sharp(cut).resize({ height: h }).modulate({ brightness: v.b }).png().toBuffer();
   const { width: w } = await sharp(img).metadata();
   const left = Math.round(W * v.x - w / 2);
   const top = Math.round(H * v.y - h);
+  const wheels = WHEELS[v.slug];
+  if (wheels) {
+    const pad = 120;
+    const at = ([x, y]) => [pad + x * w, pad + y * h];
+    const [front, rear] = wheels.map(at);
+    const svg = (body) => Buffer.from(`<svg xmlns="http://www.w3.org/2000/svg" width="${w + pad * 2}" height="${h + pad * 2}">${body}</svg>`);
+    // soft shade under the body, then a tight dark patch under each tyre
+    const body = await sharp(svg(`<polygon points="${front[0]},${front[1]} ${rear[0]},${rear[1]} ${pad + w * 0.62},${pad + h * 0.8} ${pad + w * 0.25},${pad + h * 0.84}" fill="#000" fill-opacity="0.8" stroke="#000" stroke-opacity="0.8" stroke-width="${h * 0.05}" stroke-linejoin="round"/>`)).blur(h * 0.03).png().toBuffer();
+    const tyres = await sharp(svg(wheels.map((c) => `<ellipse cx="${at(c)[0]}" cy="${at(c)[1]}" rx="${c[2] * w}" ry="${h * 0.014}" fill="#000" fill-opacity="0.95"/>`).join(''))).blur(Math.max(2, h * 0.008)).png().toBuffer();
+    return [
+      { input: body, left: left - pad, top: top - pad, z: v.z - 0.5 },
+      { input: tyres, left: left - pad, top: top - pad, z: v.z - 0.4 },
+      { input: img, left, top, z: v.z }
+    ];
+  }
   // contact shadow: a squashed, blurred ellipse under the wheels
   const sw = Math.round(w * 0.9), sh = Math.max(12, Math.round(h * 0.07));
   const shadow = await sharp(Buffer.from(`<svg xmlns="http://www.w3.org/2000/svg" width="${sw + 80}" height="${sh + 80}"><ellipse cx="${(sw + 80) / 2}" cy="${(sh + 80) / 2}" rx="${sw / 2}" ry="${sh / 2}" fill="#000" fill-opacity="0.75"/></svg>`)).blur(Math.max(6, sh / 2.2)).png().toBuffer();
