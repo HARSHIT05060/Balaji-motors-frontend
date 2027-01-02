@@ -147,13 +147,11 @@ export default function DealerEnquiriesAdminPage() {
       </div>
 
       <div className="rounded-2xl bg-white border border-[#0B2924]/10 overflow-x-auto shadow-sm">
-        <table className="w-full min-w-[860px] text-sm">
+        <table className="w-full min-w-[640px] text-sm">
           <thead>
             <tr className="border-b border-[#0B2924]/10 bg-[#FAF9F5] text-left text-[11px] font-label uppercase tracking-wider text-[#5C6661]">
               <th className="p-4">Applicant</th>
-              <th className="p-4">Business</th>
               <th className="p-4">Location</th>
-              <th className="p-4">Interested in</th>
               <th className="p-4">Submitted</th>
               <th className="p-4">Status</th>
               <th className="p-4 text-right">Actions</th>
@@ -167,9 +165,7 @@ export default function DealerEnquiriesAdminPage() {
                   <div className="text-xs text-[#5C6661]">{e.phone}</div>
                   <div className="font-mono text-[10px] text-[#5C6661]/80 mt-0.5">{e.enquiryId}</div>
                 </td>
-                <td className="p-4 text-xs">{e.businessName || '—'}<div className="text-[#5C6661]">{e.businessType}</div></td>
                 <td className="p-4 text-xs">{e.city}<div className="text-[#5C6661]">{e.state}</div></td>
-                <td className="p-4 text-xs">{(e.categories || []).map((c) => CAT[c] || c).join(', ')}</td>
                 <td className="p-4 text-xs text-[#5C6661] whitespace-nowrap">{when(e.createdAt)}</td>
                 <td className="p-4"><StatusBadge status={e.status} /></td>
                 <td className="p-4 text-right whitespace-nowrap" onClick={(ev) => ev.stopPropagation()}>
@@ -180,7 +176,7 @@ export default function DealerEnquiriesAdminPage() {
             ))}
             {!items.length && (
               <tr>
-                <td colSpan={7} className="p-10 text-center text-sm text-[#5C6661]">
+                <td colSpan={5} className="p-10 text-center text-sm text-[#5C6661]">
                   {loading ? 'Loading…' : search || statusFilter ? 'No applications match this search.' : 'No dealer applications yet. They appear here as soon as someone submits the form on /become-a-dealer.'}
                 </td>
               </tr>
@@ -218,27 +214,27 @@ export default function DealerEnquiriesAdminPage() {
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-x-8">
               <dl>
-                <h3 className="text-[11px] font-bold uppercase tracking-wider text-[#5C6661] mb-1">Business</h3>
-                <Row label="Firm name" value={active.businessName} />
-                <Row label="Business type" value={active.businessType} />
-                <Row label="Experience" value={active.experience} />
-                <Row label="Current category" value={active.businessCategory} />
-                <h3 className="text-[11px] font-bold uppercase tracking-wider text-[#5C6661] mt-5 mb-1">Location</h3>
+                <h3 className="text-[11px] font-bold uppercase tracking-wider text-[#5C6661] mb-1">Location</h3>
                 <Row label="State" value={active.state} />
                 <Row label="City" value={active.city} />
                 <Row label="Area" value={active.area} />
                 <Row label="Address" value={active.address} />
                 <Row label="PIN code" value={active.pincode} />
+                <Row label="Consent" value={active.consent ? `Given ${when(active.consentAt || active.createdAt)}` : 'No'} />
               </dl>
-              <dl>
-                <h3 className="text-[11px] font-bold uppercase tracking-wider text-[#5C6661] mb-1 mt-5 md:mt-0">Requirements</h3>
+              {/* asked only by the longer form used before 30 Dec 2026 */}
+              {(active.businessName || active.businessType || active.experience || active.businessCategory || active.showroom || active.categories?.length > 0) && <dl>
+                <h3 className="text-[11px] font-bold uppercase tracking-wider text-[#5C6661] mb-1 mt-5 md:mt-0">Business &amp; requirements</h3>
+                <Row label="Firm name" value={active.businessName} />
+                <Row label="Business type" value={active.businessType} />
+                <Row label="Experience" value={active.experience} />
+                <Row label="Current category" value={active.businessCategory} />
                 <Row label="Categories" value={(active.categories || []).map((c) => CAT[c] || c).join(', ')} />
                 <Row label="Owns showroom" value={SHOW[active.showroom] || active.showroom} />
                 <Row label="Space available" value={active.spaceAvailable} />
                 <Row label="Investment" value={active.investmentRange} />
                 <Row label="Preferred location" value={active.preferredLocation} />
-                <Row label="Consent" value={active.consent ? `Given ${when(active.consentAt || active.createdAt)}` : 'No'} />
-              </dl>
+              </dl>}
             </div>
             {active.message && (
               <div className="rounded-xl bg-[#F5F2E9] p-4 text-sm whitespace-pre-line"><strong className="block text-xs uppercase tracking-wider text-[#5C6661] mb-1">Message</strong>{active.message}</div>

@@ -6,6 +6,7 @@ import {
   CalendarCheck,
   ExternalLink,
   FolderTree,
+  Images,
   Inbox,
   Layers,
   LayoutDashboard,
@@ -28,7 +29,10 @@ const NAV_GROUPS = [
   },
   {
     label: 'Website',
-    items: [{ label: 'Homepage Banners', href: '/admin/banners', icon: Layers }]
+    items: [
+      { label: 'Homepage Banners', href: '/admin/banners', icon: Layers },
+      { label: 'Gallery Photos', href: '/admin/gallery', icon: Images }
+    ]
   },
   {
     label: 'Catalogue',
