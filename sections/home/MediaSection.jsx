@@ -4,7 +4,8 @@ import Link from 'next/link';
 import { ArrowUpRight, Expand, Instagram, Play } from 'lucide-react';
 import { useReveal } from '@/components/motion/useReveal';
 import LightboxModal from '@/components/LightboxModal';
-import { PHOTOS, TUNWAL_INSTAGRAM, VIDEOS } from '@/lib/media';
+import { PHOTOS, VIDEOS } from '@/lib/media';
+import { BALAJI_INSTAGRAM } from '@/lib/brand';
 import Picture from '@/components/Picture';
 
 /**
@@ -80,8 +81,8 @@ export default function MediaSection({ section = {} }) {
             <p className="text-white/65 text-[14px] leading-relaxed">
               {section.subtitle || 'A look inside our showroom and out on the road with the Tunwal range — then come in and see every model in person.'}
             </p>
-            <a href={TUNWAL_INSTAGRAM} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 text-[13px] font-label font-bold text-[#F5A900] hover:gap-3 transition-all">
-              <Instagram className="w-4 h-4" /> More on Tunwal&apos;s Instagram <ArrowUpRight className="w-4 h-4" />
+            <a href={BALAJI_INSTAGRAM} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 text-[13px] font-label font-bold text-[#F5A900] hover:gap-3 transition-all">
+              <Instagram className="w-4 h-4" /> Follow us on Instagram <ArrowUpRight className="w-4 h-4" />
             </a>
           </div>
         </div>

@@ -3,21 +3,11 @@ import { useRef, useState } from 'react';
 import Link from 'next/link';
 import { AlertCircle, ArrowRight, CheckCircle2, Loader2 } from 'lucide-react';
 import { publicApi } from '@/services/publicApi';
-import {
-  BUSINESS_TYPES,
-  DEALER_CATEGORIES,
-  EXPERIENCE_OPTIONS,
-  INDIAN_STATES,
-  INVESTMENT_RANGES,
-  SHOWROOM_OPTIONS,
-  markDealerApplied
-} from '@/lib/dealer';
+import { INDIAN_STATES, markDealerApplied } from '@/lib/dealer';
 
 const EMPTY = {
   name: '', phone: '', whatsapp: '', sameAsPhone: true, email: '',
-  businessName: '', businessType: '', experience: '', businessCategory: '',
   state: '', city: '', area: '', address: '', pincode: '',
-  categories: [], showroom: '', spaceAvailable: '', investmentRange: '', preferredLocation: '', message: '',
   consent: false, website: ''
 };
 
@@ -37,8 +27,6 @@ function validate(f) {
   if (!f.state) e.state = 'Please select your state.';
   if (!f.city.trim()) e.city = 'Please enter your city.';
   if (f.pincode && !/^[1-9]\d{5}$/.test(f.pincode)) e.pincode = 'PIN code must be 6 digits.';
-  if (!f.categories.length) e.categories = 'Choose at least one product category.';
-  if (!f.showroom) e.showroom = 'Please tell us whether you have a showroom.';
   if (!f.consent) e.consent = 'Please agree so we can contact you about your application.';
   return e;
 }
@@ -88,17 +76,6 @@ export default function DealerForm() {
     if (errors[key]) setErrors((x) => ({ ...x, [key]: undefined }));
   };
   const digits = (key, max) => (e) => set(key)(e.target.value.replace(/[^\d+\s-]/g, '').slice(0, max));
-
-  const toggleCategory = (value) => {
-    setForm((f) => {
-      let next = f.categories.includes(value) ? f.categories.filter((c) => c !== value) : [...f.categories, value];
-      // "Multiple" stands on its own; picking a single category clears it
-      if (value === 'multiple' && next.includes('multiple')) next = ['multiple'];
-      else next = next.filter((c) => c !== 'multiple');
-      return { ...f, categories: next };
-    });
-    if (errors.categories) setErrors((x) => ({ ...x, categories: undefined }));
-  };
 
   const a11y = (key) => ({ 'aria-invalid': !!errors[key] || undefined, 'aria-describedby': errors[key] ? `dl-${key}-error` : undefined });
 
@@ -204,30 +181,7 @@ export default function DealerForm() {
         </div>
       </Section>
 
-      <Section n="2" title="Business information">
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-          <Field id="dl-businessName" label="Business / Firm Name">
-            <input id="dl-businessName" name="businessName" autoComplete="organization" className="admin-input" value={form.businessName} onChange={set('businessName')} />
-          </Field>
-          <Field id="dl-businessType" label="Business Type">
-            <select id="dl-businessType" name="businessType" className="admin-input" value={form.businessType} onChange={set('businessType')}>
-              <option value="">Select</option>
-              {BUSINESS_TYPES.map((t) => <option key={t}>{t}</option>)}
-            </select>
-          </Field>
-          <Field id="dl-experience" label="Existing Business Experience">
-            <select id="dl-experience" name="experience" className="admin-input" value={form.experience} onChange={set('experience')}>
-              <option value="">Select</option>
-              {EXPERIENCE_OPTIONS.map((t) => <option key={t}>{t}</option>)}
-            </select>
-          </Field>
-          <Field id="dl-businessCategory" label="Current Business Category">
-            <input id="dl-businessCategory" name="businessCategory" placeholder="e.g. Two-wheeler dealership, retail, logistics" className="admin-input" value={form.businessCategory} onChange={set('businessCategory')} />
-          </Field>
-        </div>
-      </Section>
-
-      <Section n="3" title="Location">
+      <Section n="2" title="Location">
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <Field id="dl-state" label="State" required error={errors.state}>
             <select id="dl-state" name="state" autoComplete="address-level1" className="admin-input" value={form.state} onChange={set('state')} {...a11y('state')}>
@@ -247,67 +201,6 @@ export default function DealerForm() {
           <div className="sm:col-span-2">
             <Field id="dl-address" label="Full Address">
               <textarea id="dl-address" name="address" rows={2} autoComplete="street-address" className="admin-input" value={form.address} onChange={set('address')} />
-            </Field>
-          </div>
-        </div>
-      </Section>
-
-      <Section n="4" title="Dealership requirements">
-        <div>
-          <p className="admin-label" id="dl-categories-label">
-            Interested Product Category <span className="text-[#C8102E]" aria-hidden="true">*</span>
-          </p>
-          <div role="group" aria-labelledby="dl-categories-label" aria-describedby={errors.categories ? "dl-categories-error" : undefined} className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-            {DEALER_CATEGORIES.map((c) => {
-              const on = form.categories.includes(c.value);
-              return (
-                <label key={c.value} className={`flex items-center gap-3 rounded-2xl border px-4 py-3 cursor-pointer transition ${on ? 'border-[#087B45] bg-[#087B45]/[0.06]' : 'border-[#101719]/12 hover:border-[#101719]/30'}`}>
-                  <input type="checkbox" name="categories" className="accent-[#087B45] w-4 h-4" checked={on} onChange={() => toggleCategory(c.value)} />
-                  <span className="text-sm font-semibold">{c.label}</span>
-                </label>
-              );
-            })}
-          </div>
-          {errors.categories && (
-            <p id="dl-categories-error" className="mt-1.5 flex items-center gap-1.5 text-xs font-medium text-[#B3261E]"><AlertCircle className="w-3.5 h-3.5" /> {errors.categories}</p>
-          )}
-        </div>
-
-        <div>
-          <p className="admin-label" id="dl-showroom-label">
-            Do you currently own a showroom? <span className="text-[#C8102E]" aria-hidden="true">*</span>
-          </p>
-          <div role="radiogroup" aria-labelledby="dl-showroom-label" aria-required="true" aria-describedby={errors.showroom ? "dl-showroom-error" : undefined} className="flex flex-wrap gap-2.5">
-            {SHOWROOM_OPTIONS.map((o) => (
-              <label key={o.value} className={`flex items-center gap-2.5 rounded-full border px-4 py-2.5 cursor-pointer text-sm font-semibold transition ${form.showroom === o.value ? 'border-[#087B45] bg-[#087B45]/[0.06]' : 'border-[#101719]/12 hover:border-[#101719]/30'}`}>
-                <input type="radio" name="showroom" value={o.value} className="accent-[#087B45]" checked={form.showroom === o.value} onChange={set('showroom')} />
-                {o.label}
-              </label>
-            ))}
-          </div>
-          {errors.showroom && (
-            <p id="dl-showroom-error" className="mt-1.5 flex items-center gap-1.5 text-xs font-medium text-[#B3261E]"><AlertCircle className="w-3.5 h-3.5" /> {errors.showroom}</p>
-          )}
-        </div>
-
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-          <Field id="dl-spaceAvailable" label="Available Showroom / Commercial Space">
-            <input id="dl-spaceAvailable" name="spaceAvailable" placeholder="e.g. 800 sq ft on main road" className="admin-input" value={form.spaceAvailable} onChange={set('spaceAvailable')} />
-          </Field>
-          <Field id="dl-investmentRange" label="Approximate Investment Capacity">
-            <select id="dl-investmentRange" name="investmentRange" className="admin-input" value={form.investmentRange} onChange={set('investmentRange')}>
-              <option value="">Select</option>
-              {INVESTMENT_RANGES.map((r) => <option key={r}>{r}</option>)}
-            </select>
-          </Field>
-          <div className="sm:col-span-2">
-            <Field id="dl-preferredLocation" label="Preferred Dealership Location">
-              <input id="dl-preferredLocation" name="preferredLocation" placeholder="Town / area where you would like to operate" className="admin-input" value={form.preferredLocation} onChange={set('preferredLocation')} />
-            </Field>
-          </div>
-          <div className="sm:col-span-2">
-            <Field id="dl-message" label="Additional Message">
-              <textarea id="dl-message" name="message" rows={3} maxLength={2000} className="admin-input" placeholder="Tell us about your plans or any questions" value={form.message} onChange={set('message')} />
             </Field>
           </div>
         </div>

@@ -2,8 +2,9 @@ import manifest from '@/lib/image-manifest.json';
 
 /**
  * <img> that serves the responsive AVIF / WebP copies made by tools/image-variants
- * (browsers pick AVIF, else WebP, at the width `sizes` asks for). Images without copies
- * (Admin uploads, external URLs) render as a plain <img>.
+ * (browsers pick AVIF, else WebP, at the width `sizes` asks for). Photos uploaded in Admin
+ * are resized by the API on request (/uploads/...?w=640, see backend/config/storage.js).
+ * Anything else (external URLs, SVGs) renders as a plain <img>.
  *
  * `sizes` should describe how wide the image is drawn, e.g. "(min-width: 1024px) 33vw, 100vw".
  * Width and height come from the manifest so the browser reserves space (no layout shift).
@@ -18,14 +19,25 @@ export function pictureSources(src) {
   return { avif: set('avif'), webp: set('webp'), width: m.w, height: m.h, largestWebp: `${base}-${m.w}.webp` };
 }
 
+// Widths the API makes (WIDTHS in backend/utils/imageOptimizer.js). The original is at most 2400 px.
+const UPLOAD_WIDTHS = [320, 640, 960, 1600];
+const isUploadedPhoto = (src = '') => /^\/uploads\/[^?]+\.(jpe?g|png|webp)$/i.test(src);
+/** A small copy of an uploaded photo, e.g. for thumbnails; other images are returned as they are. */
+export const uploadAt = (src, w) => (isUploadedPhoto(src) ? `${src}?w=${w}` : src);
+const uploadSet = (src, natural) => {
+  const widths = natural ? UPLOAD_WIDTHS.filter((w) => w < natural) : UPLOAD_WIDTHS;
+  return [...widths.map((w) => `${src}?w=${w} ${w}w`), ...(natural ? [`${src} ${natural}w`] : [])].join(', ');
+};
+
 export default function Picture({ src, alt = '', sizes = '100vw', className = '', loading, fetchPriority, decoding = 'async', draggable, style, width, height, ...rest }) {
   if (!src) return null;
   const s = pictureSources(src);
+  const upload = !s && isUploadedPhoto(src) ? uploadSet(src, Number(width) || 0) : undefined;
   const img = (
     <img
       src={s ? s.largestWebp : src}
-      srcSet={s ? s.webp : undefined}
-      sizes={s ? sizes : undefined}
+      srcSet={s ? s.webp : upload}
+      sizes={s || upload ? sizes : undefined}
       width={width || s?.width}
       height={height || s?.height}
       alt={alt}
@@ -65,6 +77,9 @@ export function preloadPicture(src, sizes = '100vw') {
     if (s) {
       link.type = 'image/avif';
       link.setAttribute('imagesrcset', s.avif);
+      link.setAttribute('imagesizes', sizes);
+    } else if (isUploadedPhoto(src)) {
+      link.setAttribute('imagesrcset', uploadSet(src, 0));
       link.setAttribute('imagesizes', sizes);
     } else {
       link.href = src;

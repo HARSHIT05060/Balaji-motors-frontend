@@ -151,6 +151,31 @@ export const GUIDES = {
       }
     ]
   },
+  '/admin/gallery': {
+    title: 'Gallery photos',
+    intro: 'The photos on the Gallery page. The first 12 also appear on the homepage. The gallery holds up to 100 photos.',
+    steps: [
+      {
+        title: 'Add photos',
+        body: 'Choose what the photos show (Showroom, Delivery…), then drop the photos on the upload box or click it. You can select many at once.',
+        tips: ['Large phone photos are made smaller automatically, so the website stays fast.', 'New photos go to the front, just after the pinned ones.']
+      },
+      {
+        title: 'Change the order',
+        body: 'Drag a photo to its new place, or use the arrows under it. The order is saved by itself.'
+      },
+      {
+        title: 'Pin the best ones',
+        body: 'Click the pin on a photo to keep it at the very front. Click it again to unpin. Pinned photos can be reordered among themselves.'
+      },
+      {
+        title: 'Delete or hide several at once',
+        body: 'Tick the photos (or "Select all"), then use the bar that appears: Pin, Unpin, Show, Hide or Delete. To select a range, tick the first one, then hold Shift and tick the last one.',
+        tips: ['Hidden photos still count towards the 100.', 'Deleting cannot be undone.']
+      },
+      { title: 'When the gallery is full', body: 'At 100 photos, uploading stops. Delete photos you no longer need to make room.' }
+    ]
+  },
   '/admin/enquiries': {
     title: 'Enquiries (leads)',
     intro: 'Every "Get best price", contact and callback request from the website.',
@@ -164,13 +189,13 @@ export const GUIDES = {
     title: 'Dealer applications',
     intro: 'Every dealership application sent from the "Become a Dealer" page on the website.',
     steps: [
-      { title: 'Review new applications', body: 'New applications have the status "New". Click a row to see the applicant\'s contact details, business, location and requirements.' },
+      { title: 'Review new applications', body: 'New applications have the status "New". Click a row to see the applicant\'s contact details and location. Older applications also show the business details that the form used to ask for.' },
       {
         title: 'Call and record it',
         body: 'Use the Call, WhatsApp or email buttons. Then set the Status — Contacted, Under Discussion, Approved, Rejected or Closed — and add an Internal Note about the conversation. Notes and every status change are kept in the History.',
         tips: ['Applicants never see notes or statuses.']
       },
-      { title: 'Search and filter', body: 'Search by name, mobile number, city, firm name or application ID, or use the status buttons at the top (each shows how many applications it has).' },
+      { title: 'Search and filter', body: 'Search by name, mobile number, city or application ID, or use the status buttons at the top (each shows how many applications it has).' },
       { title: 'Export to Excel', body: '"Export to Excel (CSV)" downloads the applications in the current view — all of them, or only the filtered status / search — as a file Excel opens directly.' }
     ]
   },

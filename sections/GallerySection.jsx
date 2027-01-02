@@ -1,5 +1,5 @@
 'use client';
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import Link from 'next/link';
 import { ArrowUpRight, ChevronDown, Expand } from 'lucide-react';
 import LightboxModal from '@/components/LightboxModal';
@@ -19,6 +19,9 @@ const CATS = [
   ['events', 'Events'],
   ['team', 'Team']
 ];
+
+// Photos drawn at first, and added each time the visitor nears the end of the page.
+const BATCH = 16;
 
 const slugOf = (url = '') => (url.match(/^\/assets\/products\/([^/]+)\//) || [])[1] || '';
 
@@ -59,11 +62,13 @@ function distribute(items, cols) {
   return columns.map((c) => c.items);
 }
 
-function Tile({ g, onOpen, delay }) {
+function Tile({ g, onOpen, delay, eager }) {
   const url = g.image?.url;
   const cut = isCutout(url);
   const detail = g.category === 'details';
   const w = g.image?.width, h = g.image?.height;
+  // photos of unknown size get a fixed shape, so the page doesn't jump as they load
+  const fixed = !cut && !(w && h);
   return (
     <Reveal delay={delay} className="mb-2.5 sm:mb-4">
       <button
@@ -81,17 +86,17 @@ function Tile({ g, onOpen, delay }) {
               : 'bg-[#0A0F10]'
           }`}
         >
-          {cut && <span aria-hidden="true" className="block" style={{ paddingTop: `${stageRatio(g) * 100}%` }} />}
+          {(cut || fixed) && <span aria-hidden="true" className="block" style={{ paddingTop: `${(cut ? stageRatio(g) : 1.2) * 100}%` }} />}
           {cut && !detail && <span aria-hidden="true" className="absolute left-1/2 -translate-x-1/2 bottom-[6%] w-[62%] h-[5%] rounded-[50%] bg-black/20 blur-md" />}
           <Picture
             src={url}
             alt={g.image?.alt || g.title}
             width={w || undefined}
             height={h || undefined}
-            loading="lazy"
+            loading={eager ? 'eager' : 'lazy'}
             decoding="async"
-            sizes="(min-width: 1024px) 32vw, (min-width: 640px) 48vw, 92vw"
-            className={`block transition-transform duration-[900ms] ease-[cubic-bezier(.22,1,.36,1)] group-hover:scale-[1.045] ${cut ? `absolute w-auto h-auto max-w-[84%] max-h-[80%] m-auto inset-0 object-contain ${detail ? 'drop-shadow-[0_18px_24px_rgba(0,0,0,0.5)]' : 'translate-y-[2%]'}` : 'relative w-full h-auto'}`}
+            sizes="(min-width: 1400px) 325px, (min-width: 1024px) 24vw, (min-width: 640px) 32vw, 48vw"
+            className={`block transition-transform duration-[900ms] ease-[cubic-bezier(.22,1,.36,1)] group-hover:scale-[1.045] ${cut ? `absolute w-auto h-auto max-w-[84%] max-h-[80%] m-auto inset-0 object-contain ${detail ? 'drop-shadow-[0_18px_24px_rgba(0,0,0,0.5)]' : 'translate-y-[2%]'}` : fixed ? 'absolute inset-0 w-full h-full object-cover' : 'relative w-full h-auto'}`}
           />
           <span className="absolute top-2.5 right-2.5 sm:top-3 sm:right-3 w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-[#0A0F10]/55 text-white backdrop-blur-md flex items-center justify-center opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100 transition">
             <Expand className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
@@ -110,6 +115,8 @@ export default function GallerySection({ section = {}, gallery = [] }) {
   const [cat, setCat] = useState('all');
   const [model, setModel] = useState('');
   const [open, setOpen] = useState(null);
+  const [limit, setLimit] = useState(BATCH);
+  const more = useRef(null);
   const cols = useColumns();
 
   const items = useMemo(() => gallery.filter((g) => g.image?.url), [gallery]);
@@ -127,6 +134,17 @@ export default function GallerySection({ section = {}, gallery = [] }) {
   const shown = items.filter((g) => (cat === 'all' || g.category === cat) && (!model || slugOf(g.image.url) === model));
   const modelOk = cat !== 'on_the_road' && models.length > 1;
   const lightboxItems = shown.map((g) => ({ url: g.image.url, title: g.title, caption: g.caption, alt: g.image.alt, href: slugOf(g.image.url) ? `/electric-vehicles/${slugOf(g.image.url)}` : '' }));
+
+  const drawn = shown.slice(0, limit);
+
+  // start again at the first batch when the filter changes; add a batch near the end of the page
+  useEffect(() => setLimit(BATCH), [cat, model]);
+  useEffect(() => {
+    if (!more.current) return undefined;
+    const io = new IntersectionObserver(([e]) => e.isIntersecting && setLimit((n) => n + BATCH), { rootMargin: '900px 0px' });
+    io.observe(more.current);
+    return () => io.disconnect();
+  }, [limit, shown.length, cat, model]);
 
   const choose = (c) => { setCat(c); if (c === 'on_the_road') setModel(''); };
 
@@ -191,10 +209,10 @@ export default function GallerySection({ section = {}, gallery = [] }) {
           </p>
         ) : cols ? (
           <div key={`${cat}-${model}-${cols}`} className="flex gap-2.5 sm:gap-4 items-start">
-            {distribute(shown, cols).map((col, ci) => (
+            {distribute(drawn, cols).map((col, ci) => (
               <div key={ci} className="flex-1 min-w-0">
                 {col.map(({ g, i }) => (
-                  <Tile key={g._id || g.image.url} g={g} delay={Math.min(i, 8) * 40} onOpen={() => setOpen(i)} />
+                  <Tile key={g._id || g.image.url} g={g} delay={Math.min(i % BATCH, 8) * 40} eager={i < 4} onOpen={() => setOpen(i)} />
                 ))}
               </div>
             ))}
@@ -202,13 +220,14 @@ export default function GallerySection({ section = {}, gallery = [] }) {
         ) : (
           // before hydration: CSS columns give the same look without the balancing
           <div className="columns-2 sm:columns-3 lg:columns-4 gap-2.5 sm:gap-4">
-            {shown.map((g, i) => (
+            {drawn.map((g, i) => (
               <div key={g._id || g.image.url} className="break-inside-avoid">
-                <Tile g={g} delay={0} onOpen={() => setOpen(i)} />
+                <Tile g={g} delay={0} eager={i < 4} onOpen={() => setOpen(i)} />
               </div>
             ))}
           </div>
         )}
+        {limit < shown.length && <div ref={more} aria-hidden="true" className="h-24" />}
       </div>
 
       {/* next step */}

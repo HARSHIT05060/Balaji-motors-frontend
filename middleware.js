@@ -2,7 +2,7 @@ import { NextResponse } from 'next/server';
 
 // Admin screens removed from the simplified panel. Their data is still used by the
 // website; they are managed by the developers, so the screens redirect to the dashboard.
-const HIDDEN = ['homepage-sections', 'features', 'testimonials', 'gallery', 'faqs', 'blogs', 'pages', 'navigation', 'media', 'seo', 'settings', 'users', 'activity-logs'];
+const HIDDEN = ['homepage-sections', 'features', 'testimonials', 'faqs', 'blogs', 'pages', 'navigation', 'media', 'seo', 'settings', 'users', 'activity-logs'];
 const RX = new RegExp(`^/admin/(${HIDDEN.join('|')})(/|$)`);
 
 export function middleware(request) {

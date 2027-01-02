@@ -54,7 +54,7 @@ const APPLICANTS = [
 ];
 
 const STEPS = [
-  { title: 'Submit your enquiry', body: 'Fill in the dealership form below — it takes about three minutes.' },
+  { title: 'Submit your enquiry', body: 'Fill in the dealership form below — it takes about a minute.' },
   { title: 'We review your application', body: 'Our team looks at your location, experience and requirements.' },
   { title: 'Discuss the opportunity', body: 'We talk through business requirements and how a partnership could work.' },
   { title: 'Complete the partnership', body: 'If both sides agree and the application is approved, we complete the formalities together.' }
@@ -75,15 +75,15 @@ const FAQS = [
   },
   {
     question: 'Is an existing showroom necessary?',
-    answer: 'You can apply without one — choose "No" or "Planning to open one" in the form. Premises are part of the discussion with our team.'
+    answer: 'You can apply without one. Premises are part of the discussion with our team.'
   },
   {
     question: 'What investment is required?',
-    answer: 'It depends on the location, the scale of the business and the product mix, so we do not publish a fixed figure. Share your approximate capacity in the form and our team will discuss the details with you.'
+    answer: 'It depends on the location, the scale of the business and the product mix, so we do not publish a fixed figure. Our team will discuss the details with you after you apply.'
   },
   {
     question: 'Which vehicle categories are available?',
-    answer: 'Electric scooters and electric three-wheelers from the Tunwal E-Motors range. You can choose one or both in the form.'
+    answer: 'Electric scooters and electric three-wheelers from the Tunwal E-Motors range. You can tell our team which you are interested in when they contact you.'
   },
   {
     question: 'How long does the application process take?',
@@ -277,7 +277,7 @@ export default async function BecomeADealerPage() {
             <div className="lg:col-span-4 lg:sticky lg:top-28 self-start">
               <p className="eyebrow text-[#087B45]">Dealership enquiry</p>
               <h2 className="display-wide text-[clamp(1.6rem,3vw,2.5rem)] leading-tight mt-3">Apply for a dealership</h2>
-              <p className="mt-4 text-[#5C6661] leading-relaxed">Tell us about yourself, your business and where you would like to operate. Fields marked * are required.</p>
+              <p className="mt-4 text-[#5C6661] leading-relaxed">Tell us who you are and where you are based. Our team will contact you to discuss the rest. Fields marked * are required.</p>
               <div className="mt-8 rounded-[24px] overflow-hidden border border-[#101719]/10 aspect-[4/3] hidden lg:block">
                 <Picture sizes="(min-width: 1024px) 33vw, 100vw" src="/assets/lifestyle/tunwal-riders-country-road.webp" alt="Riders on Tunwal electric scooters" loading="lazy" className="w-full h-full object-cover" />
               </div>

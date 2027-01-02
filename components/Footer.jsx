@@ -4,7 +4,7 @@ import { ArrowUpRight, Facebook, Instagram, Linkedin, Mail, MapPin, MessageCircl
 import { getWhatsAppUrl } from '@/utils/format';
 import BrandLogo from './BrandLogo';
 import { useSite } from '@/context/SiteContext';
-import { showroomPhones } from '@/lib/brand';
+import { instagramUrl, showroomPhones } from '@/lib/brand';
 
 export default function Footer() {
   const { settings = {}, menus = [], categories = [] } = useSite();
@@ -25,7 +25,7 @@ export default function Footer() {
     { label: 'Warranty Policy', url: '/warranty-policy' }
   ];
 
-  const social = settings?.social || {};
+  const social = { ...settings?.social, instagram: instagramUrl(settings) };
 
   return (
     <footer className="bg-[#0A0F10] text-white relative overflow-hidden border-t border-white/[0.06]">

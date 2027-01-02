@@ -41,7 +41,18 @@ export const adminApi = {
   homepageSections: makeResource('homepage-sections'),
   features: makeResource('features'),
   testimonials: makeResource('testimonials'),
-  gallery: makeResource('gallery'),
+  gallery: {
+    ...makeResource('gallery'),
+    upload: (file, { category, title = '' }) => {
+      const fd = new FormData();
+      fd.append('category', category);
+      fd.append('title', title);
+      fd.append('files', file);
+      return apiRequest('/admin/gallery/upload', { method: 'POST', body: fd, isFormData: true, includeAuth: true });
+    },
+    bulkUpdate: (ids, changes) => apiRequest('/admin/gallery/bulk-update', { method: 'PUT', body: { ids, ...changes }, includeAuth: true }),
+    bulkRemove: (ids) => apiRequest('/admin/gallery/bulk-delete', { method: 'POST', body: { ids }, includeAuth: true })
+  },
   faqs: makeResource('faqs'),
   blogs: makeResource('blogs'),
   blogCategories: makeResource('blog-categories'),

@@ -8,7 +8,21 @@ import { energyAt } from './homeUtils';
 import { batteryText, chargeText, hasPrice, mainImage, priceText, rangeText, speedText } from '@/utils/product';
 import TunwalMark from '@/components/TunwalMark';
 import { DISTRIBUTOR_LINE, SHOWROOM_MAPS_URL } from '@/lib/brand';
-import Picture from '@/components/Picture';
+import Picture, { pictureSources, uploadAt } from '@/components/Picture';
+
+// Banner photo as AVIF / WebP copies at the screen's size, when it has them (see Picture).
+const heroSources = (url, media) => {
+  const s = pictureSources(url);
+  if (s) {
+    return (
+      <>
+        <source media={media} type="image/avif" srcSet={s.avif} sizes="100vw" />
+        <source media={media} type="image/webp" srcSet={s.webp} sizes="100vw" />
+      </>
+    );
+  }
+  return media ? <source media={media} srcSet={uploadAt(url, 1600)} /> : null;
+};
 
 const DEFAULT_BANNER = {
   eyebrow: DISTRIBUTOR_LINE,
@@ -158,7 +172,8 @@ export default function HeroSection({ banner, products = [] }) {
         {photo ? (
           <>
             <picture>
-              <source media="(max-width: 1023px)" srcSet={b.mobileImage?.url || photo} />
+              {heroSources(b.mobileImage?.url || photo, '(max-width: 1023px)')}
+              {heroSources(photo)}
               <img ref={photoRef} onError={() => setPhotoFailed(true)} src={photo} alt={b.desktopImage?.alt || ''} fetchPriority="high" className="absolute inset-0 w-full h-full object-cover object-[64%_center]" />
             </picture>
             <div className="absolute inset-0 bg-[linear-gradient(95deg,rgba(7,11,12,0.94)_0%,rgba(7,11,12,0.7)_32%,rgba(7,11,12,0)_54%)] max-lg:bg-[linear-gradient(180deg,rgba(7,11,12,0.5)_0%,rgba(7,11,12,0.08)_18%,rgba(7,11,12,0.25)_32%,rgba(7,11,12,0.88)_52%,rgba(7,11,12,0.95)_100%)]" />
